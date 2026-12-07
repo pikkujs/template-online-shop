@@ -1,0 +1,23 @@
+{
+  "order-status": {
+    "name": "order-status",
+    "route": "/orders/status",
+    "input": null,
+    "connect": {
+      "pikkuFuncId": "onConnect"
+    },
+    "disconnect": {
+      "pikkuFuncId": "onDisconnect"
+    },
+    "message": null,
+    "messageWirings": {
+      "type": {
+        "subscribe": {
+          "pikkuFuncId": "subscribeToOrder"
+        }
+      }
+    },
+    "binary": null,
+    "auth": true
+  }
+}

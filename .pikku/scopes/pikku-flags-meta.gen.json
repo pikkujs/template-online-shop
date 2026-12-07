@@ -1,0 +1,16 @@
+{
+  "sandboxes": {
+    "name": "sandboxes",
+    "description": "Per-user sandbox environments",
+    "sourceFile": "packages/functions/src/flags.ts"
+  },
+  "calendar": {
+    "name": "calendar",
+    "description": "The shared calendar",
+    "anyOf": [
+      "catalogue:read",
+      "orders:read"
+    ],
+    "sourceFile": "packages/functions/src/flags.ts"
+  }
+}

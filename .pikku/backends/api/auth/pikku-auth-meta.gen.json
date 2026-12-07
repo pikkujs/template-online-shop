@@ -1,0 +1,15 @@
+{
+  "basePath": "/api/auth",
+  "hasCredentials": true,
+  "providers": [],
+  "plugins": [
+    {
+      "id": "pikkuVirtualUser",
+      "displayName": "VirtualUser"
+    },
+    {
+      "id": "pikkuBan",
+      "displayName": "Ban"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "name": "checkoutWorkflow",
+  "pikkuFuncId": "checkoutWorkflow",
+  "source": "dsl",
+  "expose": true,
+  "nodes": {
+    "Validate basket": {
+      "nodeId": "Validate basket",
+      "rpcName": "validateBasket",
+      "next": "Create order",
+      "input": {
+        "basketId": {
+          "$ref": "trigger",
+          "path": "basketId"
+        }
+      },
+      "outputVar": "basket",
+      "stepHash": "4aad9f8b729b"
+    },
+    "Create order": {
+      "nodeId": "Create order",
+      "rpcName": "createOrderRecord",
+      "next": "Process payment",
+      "input": {
+        "userId": {
+          "$ref": "trigger",
+          "path": "userId"
+        },
+        "totalCents": {
+          "$ref": "basket",
+          "path": "totalCents"
+        },
+        "shippingAddress": {
+          "$ref": "trigger",
+          "path": "shippingAddress"
+        },
+        "items": {
+          "$ref": "basket",
+          "path": "items"
+        }
+      },
+      "outputVar": "order",
+      "stepHash": "1768d9a6771b"
+    },
+    "Process payment": {
+      "nodeId": "Process payment",
+      "rpcName": "chargeCard",
+      "next": "step_3",
+      "input": {
+        "orderId": {
+          "$ref": "order",
+          "path": "orderId"
+        },
+        "totalCents": {
+          "$ref": "basket",
+          "path": "totalCents"
+        },
+        "cardToken": {
+          "$ref": "trigger",
+          "path": "cardToken"
+        }
+      },
+      "outputVar": "payment",
+      "stepHash": "4b23501abd50"
+    },
+    "step_3": {
+      "nodeId": "step_3",
+      "flow": "branch",
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "payment.status === 'succeeded'"
+          },
+          "entry": "Finalize"
+        }
+      ],
+      "next": "Finalize failed payment"
+    },
+    "Finalize": {
+      "nodeId": "Finalize",
+      "rpcName": "finalizeOrder",
+      "next": "step_3_branch0_1",
+      "input": {
+        "orderId": {
+          "$ref": "order",
+          "path": "orderId"
+        },
+        "basketId": {
+          "$ref": "trigger",
+          "path": "basketId"
+        },
+        "userId": {
+          "$ref": "trigger",
+          "path": "userId"
+        }
+      },
+      "stepHash": "d934097a2178"
+    },
+    "step_3_branch0_1": {
+      "nodeId": "step_3_branch0_1",
+      "flow": "return",
+      "outputs": {
+        "orderId": {
+          "from": "outputVar",
+          "name": "order",
+          "path": "orderId"
+        },
+        "status": {
+          "from": "expression",
+          "expression": "'paid' as const"
+        },
+        "totalCents": {
+          "from": "outputVar",
+          "name": "basket",
+          "path": "totalCents"
+        }
+      }
+    },
+    "Finalize failed payment": {
+      "nodeId": "Finalize failed payment",
+      "rpcName": "finalizeOrder",
+      "next": "step_5",
+      "input": {
+        "orderId": {
+          "$ref": "order",
+          "path": "orderId"
+        },
+        "basketId": {
+          "$ref": "trigger",
+          "path": "basketId"
+        },
+        "userId": {
+          "$ref": "trigger",
+          "path": "userId"
+        }
+      },
+      "stepHash": "78c8cc28c0b4"
+    },
+    "step_5": {
+      "nodeId": "step_5",
+      "flow": "return",
+      "outputs": {
+        "orderId": {
+          "from": "outputVar",
+          "name": "order",
+          "path": "orderId"
+        },
+        "status": {
+          "from": "expression",
+          "expression": "'payment_failed' as const"
+        },
+        "totalCents": {
+          "from": "outputVar",
+          "name": "basket",
+          "path": "totalCents"
+        }
+      }
+    }
+  },
+  "entryNodeIds": [
+    "Validate basket"
+  ],
+  "graphHash": "1b2fc465592a",
+  "deterministic": false,
+  "plannedSteps": [
+    {
+      "stepName": "Validate basket"
+    },
+    {
+      "stepName": "Create order"
+    },
+    {
+      "stepName": "Process payment"
+    },
+    {
+      "stepName": "Finalize"
+    },
+    {
+      "stepName": "Finalize failed payment"
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "get": {
+    "/api/auth{/*splat}": {
+      "pikkuFuncId": "authHandler",
+      "route": "/api/auth{/*splat}",
+      "sourceFile": "packages/functions/src/scaffold/auth/auth.gen.ts",
+      "method": "get",
+      "auth": false,
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/meta/stream": {
+      "pikkuFuncId": "console:streamMetaChanges",
+      "route": "/meta/stream",
+      "sourceFile": "packages/functions/src/scaffold/console/console.gen.ts",
+      "method": "get",
+      "auth": true,
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "sse": true,
+      "requiresSession": true
+    },
+    "/scenario-run/:runId/artifact": {
+      "pikkuFuncId": "console:getScenarioArtifact",
+      "route": "/scenario-run/:runId/artifact",
+      "sourceFile": "packages/functions/src/scaffold/console/console.gen.ts",
+      "method": "get",
+      "auth": true,
+      "params": [
+        "runId"
+      ],
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/workflow/:workflowName/status/:runId": {
+      "pikkuFuncId": "workflowStatusChecker",
+      "route": "/workflow/:workflowName/status/:runId",
+      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "method": "get",
+      "auth": false,
+      "params": [
+        "workflowName",
+        "runId"
+      ],
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/workflow/:workflowName/status/:runId/stream": {
+      "pikkuFuncId": "workflowStatusStream",
+      "route": "/workflow/:workflowName/status/:runId/stream",
+      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "method": "get",
+      "auth": false,
+      "params": [
+        "workflowName",
+        "runId"
+      ],
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "sse": true,
+      "requiresSession": false
+    },
+    "/workflow/:workflowName/status/:runId/stream/full": {
+      "pikkuFuncId": "workflowStatusStreamFull",
+      "route": "/workflow/:workflowName/status/:runId/stream/full",
+      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "method": "get",
+      "auth": false,
+      "params": [
+        "workflowName",
+        "runId"
+      ],
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "sse": true,
+      "requiresSession": false
+    },
+    "/categories": {
+      "pikkuFuncId": "listCategories",
+      "route": "/categories",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": false,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/items": {
+      "pikkuFuncId": "listItems",
+      "route": "/items",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": false,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/items/:itemId": {
+      "pikkuFuncId": "getItem@v2",
+      "route": "/items/:itemId",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": false,
+      "params": [
+        "itemId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/profile": {
+      "pikkuFuncId": "getProfile",
+      "route": "/profile",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/basket": {
+      "pikkuFuncId": "getBasket",
+      "route": "/basket",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": false,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/orders": {
+      "pikkuFuncId": "listOrders",
+      "route": "/orders",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        },
+        {
+          "type": "http",
+          "route": "/orders"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/orders/:orderId": {
+      "pikkuFuncId": "getOrder",
+      "route": "/orders/:orderId",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    }
+  },
+  "post": {
+    "/webhooks/stripe": {
+      "pikkuFuncId": "http:post:/webhooks/stripe",
+      "route": "/webhooks/stripe",
+      "sourceFile": ".pikku/webhooks/pikku-webhook-sources.gen.ts",
+      "method": "post",
+      "auth": false,
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/rpc/agent/:agentName": {
+      "pikkuFuncId": "agentCaller",
+      "route": "/rpc/agent/:agentName",
+      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "method": "post",
+      "auth": false,
+      "params": [
+        "agentName"
+      ],
+      "tags": [
+        "pikku:public"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/rpc/agent/:agentName/stream": {
+      "pikkuFuncId": "agentStreamCaller",
+      "route": "/rpc/agent/:agentName/stream",
+      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "method": "post",
+      "auth": false,
+      "params": [
+        "agentName"
+      ],
+      "tags": [
+        "pikku:public"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "sse": true,
+      "requiresSession": false
+    },
+    "/rpc/agent/:agentName/approve": {
+      "pikkuFuncId": "agentApproveCaller",
+      "route": "/rpc/agent/:agentName/approve",
+      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "method": "post",
+      "auth": false,
+      "params": [
+        "agentName"
+      ],
+      "tags": [
+        "pikku:public"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/rpc/agent/:agentName/resume": {
+      "pikkuFuncId": "agentResumeCaller",
+      "route": "/rpc/agent/:agentName/resume",
+      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "method": "post",
+      "auth": false,
+      "params": [
+        "agentName"
+      ],
+      "tags": [
+        "pikku:public"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "sse": true,
+      "requiresSession": false
+    },
+    "/api/auth{/*splat}": {
+      "pikkuFuncId": "authHandler",
+      "route": "/api/auth{/*splat}",
+      "sourceFile": "packages/functions/src/scaffold/auth/auth.gen.ts",
+      "method": "post",
+      "auth": false,
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/rpc/:rpcName": {
+      "pikkuFuncId": "rpcCaller",
+      "route": "/rpc/:rpcName",
+      "sourceFile": "packages/functions/src/scaffold/rpc/rpc-public.gen.ts",
+      "method": "post",
+      "auth": false,
+      "params": [
+        "rpcName"
+      ],
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/workflow/:workflowName/start": {
+      "pikkuFuncId": "workflowStarter",
+      "route": "/workflow/:workflowName/start",
+      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "method": "post",
+      "auth": false,
+      "params": [
+        "workflowName"
+      ],
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/workflow/:workflowName/approve/:runId": {
+      "pikkuFuncId": "workflowApprover",
+      "route": "/workflow/:workflowName/approve/:runId",
+      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "method": "post",
+      "auth": false,
+      "params": [
+        "workflowName",
+        "runId"
+      ],
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/workflow/:workflowName/run": {
+      "pikkuFuncId": "workflowRunner",
+      "route": "/workflow/:workflowName/run",
+      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "method": "post",
+      "auth": false,
+      "params": [
+        "workflowName"
+      ],
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/analytics": {
+      "pikkuFuncId": "recordAnalyticsEvents",
+      "route": "/analytics",
+      "sourceFile": "packages/functions/src/wires/http/analytics.http.ts",
+      "method": "post",
+      "auth": false,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        },
+        {
+          "type": "wire",
+          "name": "analyticsOriginMiddleware",
+          "inline": false
+        }
+      ],
+      "requiresSession": false
+    },
+    "/checkout": {
+      "pikkuFuncId": "startCheckout",
+      "route": "/checkout",
+      "sourceFile": "packages/functions/src/wirings/checkout.workflow.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/orders/:orderId/refund": {
+      "pikkuFuncId": "startRefund",
+      "route": "/orders/:orderId/refund",
+      "sourceFile": "packages/functions/src/wirings/checkout.workflow.ts",
+      "method": "post",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/agents/shop": {
+      "pikkuFuncId": "http:post:/agents/shop",
+      "route": "/agents/shop",
+      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/agents/shop/stream": {
+      "pikkuFuncId": "http:post:/agents/shop/stream",
+      "route": "/agents/shop/stream",
+      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/agents/ops/approve": {
+      "pikkuFuncId": "http:post:/agents/ops/approve",
+      "route": "/agents/ops/approve",
+      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/agents/ops/resume": {
+      "pikkuFuncId": "http:post:/agents/ops/resume",
+      "route": "/agents/ops/resume",
+      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/agents/ops": {
+      "pikkuFuncId": "http:post:/agents/ops",
+      "route": "/agents/ops",
+      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/agents/checkout": {
+      "pikkuFuncId": "http:post:/agents/checkout",
+      "route": "/agents/checkout",
+      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/categories": {
+      "pikkuFuncId": "createCategory",
+      "route": "/categories",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/items": {
+      "pikkuFuncId": "createItem",
+      "route": "/items",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/basket/items": {
+      "pikkuFuncId": "addToBasket",
+      "route": "/basket/items",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": false,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/orders": {
+      "pikkuFuncId": "createOrder",
+      "route": "/orders",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        },
+        {
+          "type": "http",
+          "route": "/orders"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/orders/:orderId/cancel": {
+      "pikkuFuncId": "cancelOrder",
+      "route": "/orders/:orderId/cancel",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/exports": {
+      "pikkuFuncId": "startExport",
+      "route": "/exports",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/reports/conditional": {
+      "pikkuFuncId": "conditionalReport",
+      "route": "/reports/conditional",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    }
+  },
+  "put": {},
+  "delete": {
+    "/orders/:orderId": {
+      "pikkuFuncId": "deleteOrder",
+      "route": "/orders/:orderId",
+      "sourceFile": "packages/functions/src/wirings/shop.delete-order.http.ts",
+      "method": "delete",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/basket/items/:itemId": {
+      "pikkuFuncId": "removeFromBasket",
+      "route": "/basket/items/:itemId",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "delete",
+      "auth": false,
+      "params": [
+        "itemId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    }
+  },
+  "head": {},
+  "patch": {
+    "/items/:itemId": {
+      "pikkuFuncId": "updateItem",
+      "route": "/items/:itemId",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "patch",
+      "auth": true,
+      "params": [
+        "itemId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    }
+  },
+  "options": {}
+}

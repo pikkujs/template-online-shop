@@ -1,0 +1,84 @@
+{
+  "name": "signedInActorReachesTheAppScenario",
+  "pikkuFuncId": "signedInActorReachesTheAppScenario",
+  "source": "scenario",
+  "scenario": true,
+  "title": "A signed-in user reaches the app",
+  "description": "The session cookie carries into the browser and the route guard admits it",
+  "tags": [
+    "scenario",
+    "auth",
+    "smoke"
+  ],
+  "virtualUsers": [
+    "visitor"
+  ],
+  "nodes": {
+    "step_0": {
+      "nodeId": "step_0",
+      "flow": "branch",
+      "branches": [],
+      "next": "opens the app"
+    },
+    "opens the app": {
+      "nodeId": "opens the app",
+      "rpcName": "opensPage",
+      "stepName": "opens the app",
+      "scenarioStepPhase": "when",
+      "next": "step_2",
+      "virtualUser": "visitor",
+      "input": {
+        "path": "/app"
+      },
+      "outputVar": "landed",
+      "stepHash": "bf1c24899051"
+    },
+    "step_2": {
+      "nodeId": "step_2",
+      "flow": "branch",
+      "branches": [],
+      "next": "stays in the app"
+    },
+    "stays in the app": {
+      "nodeId": "stays in the app",
+      "rpcName": "restsOnPath",
+      "stepName": "stays in the app",
+      "scenarioStepPhase": "then",
+      "next": "reads their own session",
+      "virtualUser": "visitor",
+      "input": {
+        "path": "/app"
+      },
+      "stepHash": "4c824ba1502e"
+    },
+    "reads their own session": {
+      "nodeId": "reads their own session",
+      "rpcName": "getSession",
+      "stepName": "reads their own session",
+      "next": "step_5",
+      "virtualUser": "visitor",
+      "outputVar": "session",
+      "stepHash": "8d8bdc44d242"
+    },
+    "step_5": {
+      "nodeId": "step_5",
+      "flow": "return",
+      "outputs": {
+        "pathname": {
+          "from": "outputVar",
+          "name": "landed",
+          "path": "pathname"
+        },
+        "email": {
+          "from": "outputVar",
+          "name": "session",
+          "path": "email"
+        }
+      }
+    }
+  },
+  "entryNodeIds": [
+    "step_0"
+  ],
+  "graphHash": "f6d1a19464c0"
+}
