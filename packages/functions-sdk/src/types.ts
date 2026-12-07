@@ -3,7 +3,7 @@
 //
 // This file exists because there was previously no way to NAME a record type in
 // the app. `api.gen.ts` imports FlattenedRPCMap but does not re-export it, and
-// the map itself lives in the functions package's `.pikku/`, which the SDK's
+// the map itself lives in the project's `.pikku/`, which the SDK's
 // exports map does not reach. So a component that needed `Resource` had two bad
 // options: import backend zod (`#pikku/db/zod.gen.js`) into the frontend, or
 // hand-declare `interface Resource { … }` — a second source of truth that
@@ -14,7 +14,7 @@
 //
 // The field types then flow from the backend function's `output:` schema, and a
 // schema change breaks the component at compile time instead of at runtime.
-import type { FlattenedRPCMap } from '../../functions/.pikku/rpc/pikku-rpc-wirings-map.gen.d.js'
+import type { FlattenedRPCMap } from '../../../.pikku/rpc/pikku-rpc-wirings-map.gen.d.js'
 
 export type { FlattenedRPCMap }
 

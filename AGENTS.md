@@ -60,7 +60,7 @@ State (already used by the app):
 ## How to build a feature page
 
 1. Implement the backend RPCs (`pikku-rpc` / `pikku-kysely` skills): a `listX` and any mutations, with zod input/output and `auth: true`. Scope rows to the signed-in user (`where('userId','=',session.userId)`).
-2. Fetch with `usePikkuQuery('listX', {})` and mutate with `usePikkuMutation('createX')` (from `@project/functions-sdk/pikku/api.gen`).
+2. Fetch with `usePikkuQuery('listX', {})` and mutate with `usePikkuMutation('createX')` (from `@sdk/api/pikku-react-query.gen`).
 3. Build the page by composing the kit from `@/components/<Name>`: `PageHeader` + `Panel` + `DataTable`/`StatGrid`/`BarChart`. Pass i18n strings (`m.key()`) into the component props.
 
 These are props-only components — they never fetch data themselves. You own the page that wires RPC data into them.

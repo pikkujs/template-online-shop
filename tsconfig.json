@@ -10,6 +10,13 @@
     "noEmit": true,
     "outDir": "dist",
     "rootDir": ".",
+    "resolveJsonModule": true,
+    // The generated output sits beside pikku.config.json, above the package
+    // that imports it, which `package.json` "imports" cannot reach.
+    "paths": {
+      "#pikku/*.js": ["./.pikku/*.ts"],
+      "#pikku/*": ["./.pikku/*/index.ts"]
+    },
     // @pikku/playwright is here for its `declare module` augmentation, not for
     // anything it exports. @pikku/core never imports playwright — it has to stay
     // usable on edge runtimes — so its PikkuBrowserWire declares only `actor`,

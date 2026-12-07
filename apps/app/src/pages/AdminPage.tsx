@@ -2,7 +2,7 @@ import { useState, type FC } from 'react'
 import {
   Alert, Box, Button, Card, Group, NumberInput, Select, Stack, Text, TextInput, Title,
 } from '@pikku/mantine/core'
-import { usePikkuQuery, usePikkuMutation } from '@project/functions-sdk/pikku/api.gen'
+import { usePikkuQuery, usePikkuMutation } from '@sdk/api/pikku-react-query.gen'
 import { LiveFeed } from '@/components/LiveFeed'
 import { AgentChat } from '@/components/AgentChat'
 import { m, asI18n } from '@/i18n/messages'

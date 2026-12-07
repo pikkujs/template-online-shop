@@ -3,7 +3,7 @@
 // reconciled against the database enum columns.
 import { m } from './messages.js'
 import type { I18nString } from '@pikku/react'
-import type { OrderStatus } from '../../../../packages/functions/.pikku/db/enums.gen.js'
+import type { OrderStatus } from '../../../../.pikku/db/enums.gen.js'
 
 /** A message accessor — call it at render time so the label tracks the active locale. */
 export type I18nMessage = () => I18nString

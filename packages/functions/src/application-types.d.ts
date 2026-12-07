@@ -3,8 +3,8 @@ import type { AuditLog, EmailService } from '@pikku/core/services'
 import type { Kysely } from 'kysely'
 import type { SQLiteKyselyWorkflowService } from '@pikku/kysely-sqlite'
 import type { DB } from '#pikku/db/schema.gen.js'
-import type { TypedSecretService } from '../.pikku/secrets/pikku-secrets.gen.js'
-import type { TypedVariablesService } from '../.pikku/variables/pikku-variables.gen.js'
+import type { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
+import type { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
 import type { auth } from './auth.js'
 
 export interface UserSession extends CoreUserSession {

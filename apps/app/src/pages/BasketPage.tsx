@@ -15,7 +15,7 @@ import {
 } from '@pikku/mantine/core'
 import { useNavigate } from '@tanstack/react-router'
 import { QueryErrorCard } from '@/components/QueryErrorCard'
-import { usePikkuQuery, usePikkuMutation } from '@project/functions-sdk/pikku/api.gen'
+import { usePikkuQuery, usePikkuMutation } from '@sdk/api/pikku-react-query.gen'
 import { AgentChat } from '@/components/AgentChat'
 import { m, asI18n } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'

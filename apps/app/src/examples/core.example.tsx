@@ -1,6 +1,6 @@
 import { PikkuProvider, createPikku, createFeatureFlags, useFeatureFlag } from '@pikku/react'
-import { PikkuFetch } from '@project/functions-sdk/pikku/pikku-fetch.gen'
-import { PikkuRPC } from '@project/functions-sdk/pikku/pikku-rpc.gen'
+import { PikkuFetch } from '@sdk/api/pikku-fetch.gen'
+import { PikkuRPC } from '@sdk/api/pikku-rpc.gen'
 import type { ReactNode } from 'react'
 
 // @snippet start co-react-provider

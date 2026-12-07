@@ -5,7 +5,7 @@ import {
 import { Link } from '@tanstack/react-router'
 import { QueryErrorCard } from '@/components/QueryErrorCard'
 import { STATUS_TEXT_COLOR } from '@/lib/status-color'
-import { usePikkuQuery, usePikkuMutation } from '@project/functions-sdk/pikku/api.gen'
+import { usePikkuQuery, usePikkuMutation } from '@sdk/api/pikku-react-query.gen'
 import { m, asI18n } from '@/i18n/messages'
 import { orderStatus } from '@/i18n/i18n-enum.gen'
 import type { OrderStatusKey } from '@/i18n/i18n-enum.gen'

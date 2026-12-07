@@ -13,34 +13,21 @@
     "**/node_modules/**",
     "**/dist/**"
   ],
-  "outDir": "packages/functions/.pikku",
   "emailTemplatesDir": "emails",
-  "clientFiles": {
-    "rpcMapDeclarationFile": "packages/functions-sdk/src/pikku/rpc-map.gen.d.ts",
-    "httpMapDeclarationFile": "packages/functions-sdk/src/pikku/http-map.gen.d.ts",
-    "fetchFile": "packages/functions-sdk/src/pikku/pikku-fetch.gen.ts",
-    "rpcWiringsFile": "packages/functions-sdk/src/pikku/pikku-rpc.gen.ts",
-    "reactQueryFile": "packages/functions-sdk/src/pikku/api.gen.ts",
-    "websocketFile": "packages/functions-sdk/src/pikku/pikku-websocket.gen.ts",
-    "realtimeFile": "packages/functions-sdk/src/pikku/realtime.gen.ts"
-  },
-  "packageMappings": {
-    "packages/functions": "@project/functions"
-  },
   "schema": {
     "supportsImportAttributes": true
   },
-  "dev": {
-    "db": true
+  "db": {
+    "engine": "sqlite"
   },
   "content": {
-    "uploadUrlPrefix": "/upload",
-    "assetUrlPrefix": "/content",
-    "sizeLimit": "10mb"
+    "sizeLimit": "10mb",
+    "buckets": [
+      "shop"
+    ]
   },
   "scaffold": {
     "pikkuDir": "packages/functions/src/scaffold",
-    "console": true,
     "rpc": true,
     "agent": true,
     "workflow": true,
@@ -49,36 +36,49 @@
     "virtualUser": true
   },
   "scenarios": {
-    "emailDomain": "actors.local",
-    "environments": {
-      "local": {
-        "apiUrl": "http://localhost:4011",
-        "appUrl": "http://localhost:7211",
-        "signInPath": "/api/auth/sign-in/actor"
-      },
-      "sandbox": {
-        "apiUrl": "http://localhost:4000",
-        "signInPath": "/api/auth/sign-in/actor"
-      },
-      "coverage": {
-        "apiUrl": "http://localhost:4010",
-        "signInPath": "/api/auth/sign-in/actor"
-      }
-    }
+    "emailDomain": "actors.local"
   },
   "environments": {
     "local": {
-      "apiUrl": "http://localhost:4011",
-      "appUrl": "http://localhost:7211",
-      "signInPath": "/api/auth/sign-in/actor"
+      "backends": {
+        "api": {
+          "signInPath": "/api/auth/sign-in/actor"
+        }
+      },
+      "frontends": {
+        "app": "http://localhost:7211"
+      }
     },
     "sandbox": {
-      "apiUrl": "http://localhost:4000",
-      "signInPath": "/api/auth/sign-in/actor"
+      "backends": {
+        "api": {
+          "signInPath": "/api/auth/sign-in/actor",
+          "url": "http://localhost:4000"
+        }
+      }
     },
     "coverage": {
-      "apiUrl": "http://localhost:4010",
-      "signInPath": "/api/auth/sign-in/actor"
+      "backends": {
+        "api": {
+          "signInPath": "/api/auth/sign-in/actor",
+          "url": "http://localhost:4010"
+        }
+      }
+    }
+  },
+  "backends": {
+    "api": {
+      "filter": {},
+      "dev": {
+        "port": 4011
+      },
+      "content": {
+        "buckets": [
+          "shop"
+        ],
+        "uploadUrlPrefix": "/upload",
+        "assetUrlPrefix": "/content"
+      }
     }
   }
 }

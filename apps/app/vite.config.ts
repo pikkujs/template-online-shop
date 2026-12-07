@@ -22,7 +22,7 @@ export default defineConfig({
     // state the DB allows and the catalog has no label for is a compile error
     // rather than a raw value leaking onto a page.
     paraglideEnums({
-      enumsFile: '../../packages/functions/.pikku/db/enums.gen.ts',
+      enumsFile: '../../.pikku/db/enums.gen.ts',
     }),
     // @snippet end paraglide-enums-vite-config
     tanstackStart(),
@@ -35,6 +35,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // The typed clients `pikku all` generates for the `api` backend.
+      '@sdk/api': fileURLToPath(new URL('../../.pikku/sdk/api/exposed', import.meta.url)),
     },
   },
   server: {

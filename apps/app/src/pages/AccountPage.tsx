@@ -15,7 +15,7 @@ import {
   Text,
   Title,
 } from '@pikku/mantine/core'
-import { usePikkuQuery } from '@project/functions-sdk/pikku/api.gen'
+import { usePikkuQuery } from '@sdk/api/pikku-react-query.gen'
 import { m, asI18n } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
 import { changePassword } from '@/lib/auth'
