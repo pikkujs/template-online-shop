@@ -47,14 +47,7 @@ export const LiveFeed: FC = () => {
     socket.addEventListener('error', () => setConnected(false))
 
     return () => {
-      // Say goodbye before hanging up. Closing the socket drops the connection,
-      // but the event hub keeps the subscription against a channel that is gone
-      // until the disconnect handler tidies it — and `unsubscribeFromOrder` was
-      // wired for exactly this and called by nothing. Guarded on OPEN because a
-      // socket that never connected has nothing to unsubscribe from.
-      if (socket.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({ action: 'unsubscribeFromOrder', orderId: '' }))
-      }
+      // Closing the socket also drops its event hub subscriptions.
       socket.close()
     }
   }, [])

@@ -1,6 +1,6 @@
-import { wireChannel, pikkuChannelFunc, pikkuChannelConnectionFunc, pikkuChannelDisconnectionFunc } from '#pikku/channel/pikku-channel-types.gen.js'
+import { wireChannel, pikkuChannelConnectionFunc, pikkuChannelDisconnectionFunc } from '#pikku/channel/pikku-channel-types.gen.js'
 import { z } from 'zod'
-import { pikkuFunc, pikkuRemoteChannelFunc } from '#pikku/function'
+import { pikkuFunc, pikkuRemoteChannelFunc, pikkuSubscribeFunc } from '#pikku/function'
 
 export const onConnect = pikkuChannelConnectionFunc(
   async ({ logger }, _, { channel }) => {
@@ -16,17 +16,11 @@ export const onDisconnect = pikkuChannelDisconnectionFunc(
 
 // @snippet start orderStatusChannel
 // @snippet start wireChannel
-export const subscribeToOrder = pikkuChannelFunc<{ orderId: string }, void>(
-  async ({ eventHub }, { orderId }, { channel }) => {
-    await eventHub?.subscribe(`order:${orderId}`, channel.channelId)
-  }
-)
-
-export const unsubscribeFromOrder = pikkuChannelFunc<{ orderId: string }, void>(
-  async ({ eventHub }, { orderId }, { channel }) => {
-    await eventHub?.unsubscribe(`order:${orderId}`, channel.channelId)
-  }
-)
+// The function returns the topic the connection should follow. A channel leaves
+// its topics when it disconnects.
+export const subscribeToOrder = pikkuSubscribeFunc<{ orderId: string }, `order:${string}`>({
+  func: async (_services, { orderId }) => `order:${orderId}`,
+})
 // @snippet end wireChannel
 // @snippet end orderStatusChannel
 
@@ -40,7 +34,6 @@ wireChannel({
   onMessageWiring: {
     type: {
       subscribe: subscribeToOrder,
-      unsubscribe: unsubscribeFromOrder,
     },
   },
 })
@@ -57,7 +50,7 @@ export const notifyOrderShipped = pikkuFunc<{ orderId: string }, void>({
       .where('orderId', '=', orderId)
       .execute()
 
-    await eventHub?.publish(`order:${orderId}`, null, { orderId, status: 'shipped' })
+    await eventHub?.publish(`order:${orderId}`, { orderId, status: 'shipped' })
   },
 })
 // @snippet end channelPubSub

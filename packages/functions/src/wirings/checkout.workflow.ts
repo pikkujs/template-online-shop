@@ -3,7 +3,7 @@ import { pikkuFunc, pikkuSessionlessFunc } from '#pikku/function'
 import { wireHTTP } from '#pikku/http'
 import { randomUUID } from 'node:crypto'
 
-type ShippingAddress = {
+export type ShippingAddress = {
   line1: string
   city: string
   postcode: string
@@ -179,16 +179,25 @@ export const checkoutWorkflow = pikkuWorkflowFunc<
       cardToken: data.cardToken,
     })
 
-    const status = payment.status === 'succeeded' ? ('paid' as const) : ('payment_failed' as const)
+    // The outcome is a branch of the graph: if/else shows up as a branch
+    // step, where a ternary would be silently dropped from it.
+    if (payment.status === 'succeeded') {
+      await workflow.do('Finalize', 'finalizeOrder', {
+        orderId: order.orderId,
+        basketId: data.basketId,
+        userId: data.userId,
+        status: 'paid' as const,
+      })
+      return { orderId: order.orderId, status: 'paid' as const, totalCents: basket.totalCents }
+    }
 
-    await workflow.do('Finalize', 'finalizeOrder', {
+    await workflow.do('Finalize failed payment', 'finalizeOrder', {
       orderId: order.orderId,
       basketId: data.basketId,
       userId: data.userId,
-      status,
+      status: 'payment_failed' as const,
     })
-
-    return { orderId: order.orderId, status, totalCents: basket.totalCents }
+    return { orderId: order.orderId, status: 'payment_failed' as const, totalCents: basket.totalCents }
   },
 })
 // @snippet end wireWorkflow

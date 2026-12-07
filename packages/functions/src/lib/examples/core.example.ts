@@ -1,13 +1,18 @@
 import { z } from 'zod'
-import { pikkuFunc, pikkuSessionlessFunc, pikkuVoidFunc } from '#pikku/function'
-import { addHTTPMiddleware, addGlobalMiddleware, cors, pikkuMiddleware } from '#pikku/middleware'
+import {
+  pikkuFunc,
+  pikkuSessionlessFunc,
+  pikkuSubscribeFunc,
+  pikkuVoidFunc,
+} from '#pikku/function'
+import { addHTTPMiddleware, cors, pikkuMiddleware } from '#pikku/middleware'
 import { wireHTTP } from '#pikku/http'
 import { wireChannel } from '#pikku/channel'
 import { wireQueueWorker } from '#pikku/queue'
 import { wireScheduler } from '#pikku/scheduler'
 import { wireCLI, pikkuCLICommand } from '#pikku/cli'
 import { defineSecret } from '#pikku/secrets'
-import { telemetryOuter, telemetryInner } from '@pikku/core/middleware'
+import type { OtlpSinkRegistry } from '@pikku/core/otlp'
 import { betterAuthSession, betterAuthStatelessSession } from '@pikku/better-auth'
 import { test } from 'node:test'
 import * as assert from 'node:assert'
@@ -19,7 +24,6 @@ import {
 } from '#pikku/auth'
 import {
   pikkuChannelConnectionFunc,
-  pikkuChannelDisconnectionFunc,
   pikkuChannelFunc,
 } from '#pikku/channel'
 import { wireTrigger } from '#pikku/trigger'
@@ -27,6 +31,8 @@ import { pikkuScenarioStep } from '#pikku/scenarios'
 import { defineFeatureFlags } from '#pikku/scopes'
 import { assertFeatureAvailable, resolveFlag } from '@pikku/core/flag'
 import { pikkuServerLifecycle } from '@pikku/core/utils'
+import { addGlobalRateLimiter } from '@pikku/core/middleware'
+import { sql } from 'kysely'
 import {
   BadRequestError,
   ConflictError,
@@ -34,7 +40,7 @@ import {
   NotFoundError,
   UnauthorizedError,
 } from '@pikku/core/errors'
-import type { TypedSecretService } from '../../../.pikku/secrets/pikku-secrets.gen.js'
+import type { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import type { FeatureFlagSource } from '@pikku/core/services'
 import type { SingletonServices, UserSession } from '../../application-types.d.js'
 
@@ -601,8 +607,8 @@ export const buysTheItem = pikkuScenarioStep<{ name: string }, { name: string }>
 // @snippet start co-eventhub-broadcast-all
 export const broadcastToRoom = pikkuFunc<{ roomId: string; text: string }, void>({
   func: async ({ eventHub }, { roomId, text }, { session }) => {
-    // channelId null: send to everyone subscribed to the topic
-    await eventHub?.publish(`room:${roomId}`, null, {
+    // send to everyone subscribed to the topic
+    await eventHub?.publish(`room:${roomId}`, {
       type: 'message',
       text,
       userId: session.userId,
@@ -614,25 +620,30 @@ export const broadcastToRoom = pikkuFunc<{ roomId: string; text: string }, void>
 // @snippet start co-eventhub-exclude-sender
 export const announceJoin = pikkuChannelFunc<{ roomId: string; username: string }, void>(
   async ({ eventHub }, { roomId, username }, { channel, session }) => {
-    // Pass the sender's channelId to exclude them from the broadcast
-    await eventHub?.publish(`room:${roomId}`, channel.channelId, {
-      type: 'user_joined',
-      userId: session?.userId,
-      username,
-    })
+    // `except` leaves the sender out of the broadcast
+    await eventHub?.publish(
+      `room:${roomId}`,
+      { type: 'user_joined', userId: session?.userId, username },
+      { except: channel.channelId }
+    )
   }
 )
 // @snippet end co-eventhub-exclude-sender
 
 // @snippet start co-eventhub-room
-// Connection - subscribe to the room
+// Connection - greet the client
 export const joinRoom = pikkuChannelConnectionFunc<{ welcome: string }>(
-  async ({ eventHub }, _data, { channel }) => {
+  async (_services, _data, { channel }) => {
     const room = (channel.openingData as { room: string }).room
-    await eventHub?.subscribe(`room:${room}`, channel.channelId)
     return { welcome: `Welcome to ${room}!` }
   }
 )
+
+// Subscribe - the function returns the topic, after session and permission
+// checks. The channel leaves it again on disconnect.
+export const followRoom = pikkuSubscribeFunc<{ room: string }, `room:${string}`>({
+  func: async (_services, { room }) => `room:${room}`,
+})
 
 // Message - broadcast to the room (excluding the sender)
 export const sendMessage = pikkuChannelFunc<{ message: string }, void>(
@@ -640,22 +651,12 @@ export const sendMessage = pikkuChannelFunc<{ message: string }, void>(
     const room = (channel.openingData as { room: string }).room
     await eventHub?.publish(
       `room:${room}`,
-      channel.channelId, // Don't echo back to sender
       {
         message: data.message,
         userId: session?.userId,
         timestamp: Date.now(),
-      }
-    )
-  }
-)
-
-// Disconnect - cleanup (optional, happens automatically)
-export const leaveRoom = pikkuChannelDisconnectionFunc(
-  async ({ eventHub }, _data, { channel }) => {
-    await eventHub?.unsubscribe(
-      `room:${(channel.openingData as { room: string }).room}`,
-      channel.channelId
+      },
+      { except: channel.channelId } // Don't echo back to sender
     )
   }
 )
@@ -665,7 +666,7 @@ export const leaveRoom = pikkuChannelDisconnectionFunc(
 // Publish presence updates
 export const updatePresence = pikkuFunc<{ status: 'online' | 'away' | 'offline' }, void>({
   func: async ({ eventHub }, data, { session }) => {
-    await eventHub?.publish('presence:updates', null, {
+    await eventHub?.publish('presence:updates', {
       userId: session.userId,
       status: data.status,
       timestamp: Date.now(),
@@ -673,22 +674,18 @@ export const updatePresence = pikkuFunc<{ status: 'online' | 'away' | 'offline' 
   },
 })
 
-// Subscribe to presence on connect
-export const watchPresence = pikkuChannelConnectionFunc(
-  async ({ eventHub }, _data, { channel }) => {
-    await eventHub?.subscribe('presence:updates', channel.channelId)
-  }
-)
+// Follow presence updates
+export const watchPresence = pikkuSubscribeFunc<void, 'presence:updates'>({
+  func: async () => 'presence:updates' as const,
+})
 // @snippet end co-eventhub-presence
 
 // @snippet start co-eventhub-notifications
-// Subscribe the user to their personal notification topic
-export const connectNotifications = pikkuChannelConnectionFunc<void>(
-  async ({ eventHub }, _data, { channel }) => {
-    const userId = (channel.openingData as { userId: string }).userId
-    await eventHub?.subscribe(`notifications:${userId}`, channel.channelId)
-  }
-)
+// The topic comes from the session, so a user can only follow their own
+export const connectNotifications = pikkuSubscribeFunc<void, `notifications:${string}`>({
+  func: async (_services, _data, { session }) =>
+    `notifications:${session.userId}`,
+})
 
 // Trigger a notification from any function
 export const sendNotification = pikkuFunc<
@@ -696,7 +693,7 @@ export const sendNotification = pikkuFunc<
   void
 >({
   func: async ({ eventHub }, data) => {
-    await eventHub?.publish(`notifications:${data.userId}`, null, {
+    await eventHub?.publish(`notifications:${data.userId}`, {
       title: data.title,
       message: data.message,
       timestamp: Date.now(),
@@ -1058,8 +1055,15 @@ export const registerReportRoute = () => {
 // @snippet end co-http-timeout
 
 // @snippet start co-telemetry
-export const registerTelemetry = () => {
-  addGlobalMiddleware([telemetryOuter(), telemetryInner()])
+// The runner records one span per invocation; register a sink to receive them.
+export const registerTelemetry = (otlpSinks: OtlpSinkRegistry) => {
+  otlpSinks.add({
+    exportSpans: (spans) => console.debug('spans', spans.length),
+    exportLogs() {},
+    exportMetrics() {},
+    flush: async () => {},
+    close: async () => {},
+  })
 }
 // @snippet end co-telemetry
 
@@ -1386,3 +1390,79 @@ export const buildPaymentsClient = async (secrets: TypedSecretService) => {
   return new PaymentsClient(stripeKey.reveal())
 }
 // @snippet end co-secret-client
+
+// @snippet start addGlobalRateLimiter
+// The limit every HTTP route and MCP tool falls under, per caller.
+export const registerRateLimit = () => {
+  addGlobalRateLimiter({
+    limit: 100,
+    windowMs: 60_000,
+    ipHeader: 'x-forwarded-for', // where your proxy puts the client address
+  })
+}
+// @snippet end addGlobalRateLimiter
+
+// @snippet start co-rate-limit-func
+export const searchItems = pikkuSessionlessFunc({
+  input: z.object({ query: z.string() }),
+  func: async ({ kysely }, { query }) =>
+    kysely.selectFrom('item').selectAll().where('name', 'like', `%${query}%`).execute(),
+  // this function's own limit, replacing the global one
+  rateLimit: { limit: 10, windowMs: 60_000 },
+})
+// @snippet end co-rate-limit-func
+
+// @snippet start co-rate-limit-exempt
+export const healthCheck = pikkuVoidFunc({
+  func: async () => {},
+  rateLimit: false, // never counted, however often it is polled
+})
+// @snippet end co-rate-limit-exempt
+
+// @snippet start co-func-feature-flag
+export const listCalendarEvents = pikkuFunc({
+  func: async ({ kysely }) => kysely.selectFrom('item').selectAll().execute(),
+  // refused whenever the "calendar" flag is off for this caller
+  featureFlag: 'calendar',
+})
+// @snippet end co-func-feature-flag
+
+// @snippet start co-func-deploy
+export const resizeImage = pikkuSessionlessFunc({
+  input: z.object({ imageId: z.string() }),
+  func: async (_services, { imageId }) => ({ imageId }),
+  // 'serverless', 'server', or 'auto' to let the build decide
+  deploy: 'server',
+})
+// @snippet end co-func-deploy
+
+// @snippet start co-workflow-queued
+export const chargeCard = pikkuSessionlessFunc({
+  input: z.object({ orderId: z.string() }),
+  func: async (_services, { orderId }) => ({ orderId, charged: true }),
+  // as a workflow step, run on its own queue worker instead of inline
+  workflowQueued: true,
+})
+// @snippet end co-workflow-queued
+
+// @snippet start co-workflow-compensate
+export const reserveStock = pikkuSessionlessFunc({
+  input: z.object({ itemId: z.string(), quantity: z.number() }),
+  func: async ({ kysely }, { itemId, quantity }) => {
+    await kysely
+      .updateTable('item')
+      .set({ stock: sql`stock - ${quantity}` })
+      .where('itemId', '=', itemId)
+      .execute()
+    return { itemId, quantity }
+  },
+  // runs when a workflow that called this function unwinds
+  compensate: async ({ kysely }, { itemId, quantity }) => {
+    await kysely
+      .updateTable('item')
+      .set({ stock: sql`stock + ${quantity}` })
+      .where('itemId', '=', itemId)
+      .execute()
+  },
+})
+// @snippet end co-workflow-compensate

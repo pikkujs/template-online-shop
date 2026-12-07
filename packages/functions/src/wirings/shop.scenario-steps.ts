@@ -5,10 +5,10 @@ import {
   pikkuScenarioHook,
   pollUntil,
   postScenarioJson,
-  readScenarioHttpResponse,
+  readVirtualUserHttpResponse,
   requireScenarioEnv,
 } from '#pikku/scenarios'
-import { createScenarioRunner } from '@pikku/core/scenario'
+import { createScenarioRunner } from '@pikku/test/scenario'
 
 // @snippet start addonScenarioStep
 // A step in which a third-party system acts. `addon` names the addon that wraps
@@ -87,7 +87,7 @@ export const startsCheckoutOverHttp = pikkuPlatformScenarioStep<
     // @snippet start scenarioPollUntil
     const finished = await pollUntil(
       async () => {
-        const response = await readScenarioHttpResponse<{ status?: string } | undefined>(
+        const response = await readVirtualUserHttpResponse<{ status?: string } | undefined>(
           await fetch(`${apiUrl}/workflow/checkoutWorkflow/status/${run.runId}`),
         )
         const outcome = response.body?.status
@@ -117,7 +117,7 @@ export const signsUpShopper = pikkuPlatformScenarioStep<
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ email, password, name: email }),
     })
-    const session = await readScenarioHttpResponse<{
+    const session = await readVirtualUserHttpResponse<{
       user?: { email?: string }
     } | null>(await jar.fetch(`${apiUrl}/auth/get-session`))
     // @snippet end scenarioCookieJar

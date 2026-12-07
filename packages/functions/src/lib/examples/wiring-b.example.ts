@@ -1,5 +1,10 @@
 import { z } from 'zod'
-import { pikkuFunc, pikkuSessionlessFunc, pikkuVoidFunc } from '#pikku/function'
+import {
+  pikkuFunc,
+  pikkuSessionlessFunc,
+  pikkuSubscribeFunc,
+  pikkuVoidFunc,
+} from '#pikku/function'
 import { wireQueueWorker } from '#pikku/queue'
 import { wireHTTP } from '#pikku/http'
 import { wireScheduler } from '#pikku/scheduler'
@@ -423,20 +428,16 @@ export const exportProgress = pikkuChannelFunc<{ jobId: string }, StatusUpdate>(
 
 // @snippet start wb-channel-room-connect
 export const joinRoom = pikkuChannelConnectionFunc<{ welcome: string }>({
-  func: async ({ eventHub }, _data, { channel }) => {
+  func: async (_services, _data, { channel }) => {
     const { room } = channel.openingData as { room: string }
-
-    // Subscribe this connection to the room's topic
-    await eventHub?.subscribe(`room:${room}`, channel.channelId)
     return { welcome: `Joined ${room}` }
   },
 })
 
-export const leaveRoom = pikkuChannelDisconnectionFunc({
-  func: async ({ eventHub }, _data, { channel }) => {
-    const { room } = channel.openingData as { room: string }
-    await eventHub?.unsubscribe(`room:${room}`, channel.channelId)
-  },
+// A client subscribes by calling this: it returns the room's topic, and the
+// connection leaves the topic again when it closes.
+export const followRoom = pikkuSubscribeFunc<{ room: string }, `room:${string}`>({
+  func: async (_services, { room }) => `room:${room}`,
 })
 // @snippet end wb-channel-room-connect
 
@@ -447,8 +448,8 @@ export const broadcastToRoom = pikkuFunc({
     data: { room: string; message: string },
     { session }
   ) => {
-    // null = broadcast to every subscriber of the topic
-    await eventHub?.publish(`room:${data.room}`, null, {
+    // broadcast to every subscriber of the topic
+    await eventHub?.publish(`room:${data.room}`, {
       type: 'message',
       message: data.message,
       userId: session.userId,

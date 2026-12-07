@@ -31,6 +31,7 @@ defineScope({
       create: { description: 'Place an order' },
       cancel: { description: 'Cancel an order before it ships' },
       refund: { description: 'Refund a paid order' },
+      delete: { description: 'Delete an order record' },
     },
   },
   payments: {

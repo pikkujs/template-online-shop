@@ -5,7 +5,6 @@ import {
   composeAnalyticsIdentity,
   cookieAnalyticsIdentity,
   anonymousAnalyticsIdentity,
-  fanOutAnalytics,
   mintCookie,
   randomDigits,
   LoggerAnalyticsService,
@@ -16,6 +15,7 @@ import type {
   AnalyticsRecord,
   AnalyticsService,
 } from '#pikku/analytics'
+import { fanOutAnalytics, type AnalyticsSinkRegistry } from '@pikku/core/analytics'
 import type { Logger } from '@pikku/core/services'
 import type { AnalyticsEvent } from '../analytics/registry.js'
 
@@ -114,20 +114,21 @@ export class AdPlatformAnalyticsService implements AnalyticsService {
 // @snippet end analyticsService
 
 // @snippet start analyticsServices
-// Return these from your services factory next to `logger` and the rest
-export const analyticsServices = () => ({
-  analyticsService: new AdPlatformAnalyticsService(),
-  analyticsIdentity: shopAnalyticsIdentity,
-})
+// Register the sink on the registry the runtime creates, naming the events it
+// receives, then return the identity from your services factory
+export const analyticsServices = (analyticsSinks: AnalyticsSinkRegistry) => {
+  analyticsSinks.add(new AdPlatformAnalyticsService(), {
+    checkout_completed: true,
+  })
+  return { analyticsIdentity: shopAnalyticsIdentity }
+}
 // @snippet end analyticsServices
 
 // @snippet start fanOutAnalytics
-export const fanOutShopAnalytics = (logger: Logger) =>
-  fanOutAnalytics([
-    new LoggerAnalyticsService(logger),
-    {
-      service: new AdPlatformAnalyticsService(),
-      accepts: (record) => record.name === 'checkout_completed',
-    },
-  ])
+// Writes go to every registered sink that asked for the event, or to the
+// fallback while none is registered
+export const fanOutShopAnalytics = (
+  analyticsSinks: AnalyticsSinkRegistry,
+  logger: Logger
+) => fanOutAnalytics(analyticsSinks, new LoggerAnalyticsService(logger))
 // @snippet end fanOutAnalytics

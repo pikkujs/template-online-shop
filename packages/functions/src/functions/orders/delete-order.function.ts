@@ -14,6 +14,6 @@ export const deleteOrder = pikkuFunc({
   func: async ({ kysely }, { orderId }: { orderId: string }) => {
     await kysely.deleteFrom('order').where('orderId', '=', orderId).execute()
   },
-  scopes: ['orders'],
+  scopes: ['orders:delete'],
 })
 // @snippet end scopedFunction
