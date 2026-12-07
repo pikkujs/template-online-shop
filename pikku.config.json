@@ -120,5 +120,11 @@
     "envFile": "apps/app/src/pikku/env.gen.ts",
     "rpcFile": "apps/app/src/pikku/rpc.gen.ts",
     "authClientFile": "apps/app/src/pikku/auth-client.gen.ts"
+  },
+  "allowShadowedServices": [
+    "emailService"
+  ],
+  "lint": {
+    "servicesNotDestructured": "error"
   }
 }

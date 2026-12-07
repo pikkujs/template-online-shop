@@ -24,6 +24,7 @@ export interface Config extends CoreConfig {
   hostname: string
 }
 
+// @snippet start shopSingletonServicesType
 export interface SingletonServices extends CoreSingletonServices<Config> {
   variables: TypedVariablesService
   secrets: TypedSecretService
@@ -49,5 +50,9 @@ export interface SingletonServices extends CoreSingletonServices<Config> {
   // `audit: true` ADDITIONALLY gets a kysely wrapped to capture every table write.
   auditLog: AuditLog
 }
+// @snippet end shopSingletonServicesType
 
+// @snippet start shopServicesType
 export interface Services extends CoreServices<SingletonServices> {}
+// @snippet end shopServicesType
+

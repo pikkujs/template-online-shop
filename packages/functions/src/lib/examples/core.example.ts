@@ -1466,3 +1466,16 @@ export const reserveStock = pikkuSessionlessFunc({
   },
 })
 // @snippet end co-workflow-compensate
+
+// @snippet start co-wire-service-close
+// A per-call service with a close() is closed when the call ends.
+export class RequestTimer {
+  private readonly started = Date.now()
+
+  constructor(private readonly logger: SingletonServices['logger']) {}
+
+  async close() {
+    this.logger.info(`call took ${Date.now() - this.started}ms`)
+  }
+}
+// @snippet end co-wire-service-close
