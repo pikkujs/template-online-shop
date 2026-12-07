@@ -3,22 +3,19 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "imports": {
-    "#pikku/*.js": "./.pikku/*.ts",
-    "#pikku/*": "./.pikku/*/index.ts"
-  },
   "scripts": {
-    "db:types": "pikku db types"
+    "db:types": "pikku db codegen",
+    "tsc": "tsc -p ../../tsconfig.json"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",
-    "@pikku/addon-console": "^0.12.65",
-    "@pikku/ai-vercel": "^0.12.16",
-    "@pikku/better-auth": "^0.12.61",
-    "@pikku/cloudflare": "^0.12.31",
-    "@pikku/core": "^0.12.150",
-    "@pikku/kysely": "^0.13.40",
-    "@pikku/kysely-sqlite": "^0.12.18",
+    "@pikku/addon-console": "^0.12.71",
+    "@pikku/ai-vercel": "^0.12.17",
+    "@pikku/better-auth": "^0.12.67",
+    "@pikku/cloudflare": "^0.12.37",
+    "@pikku/core": "^0.12.166",
+    "@pikku/kysely": "^0.13.48",
+    "@pikku/kysely-sqlite": "^0.12.20",
     "@pikku/schema-cfworker": "^0.12.9",
     "@standard-schema/spec": "^1.1.0",
     "ai": "^6.0.0",
@@ -29,8 +26,9 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
-    "@pikku/deploy-standalone": "^0.12.29",
-    "@pikku/playwright": "^0.12.89",
+    "@pikku/deploy-standalone": "^0.12.36",
+    "@pikku/playwright": "^0.12.91",
+    "@pikku/test": "^0.12.1",
     "@playwright/test": "^1.50.0",
     "@types/node": "^22",
     "typescript": "^5.9.3"

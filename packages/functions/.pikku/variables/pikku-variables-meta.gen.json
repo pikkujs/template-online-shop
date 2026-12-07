@@ -5,7 +5,7 @@
     "description": "Comma-separated list of origins allowed to call this API from a browser, e.g. \"https://app.example.com\". Also the allowlist the analytics ingest enforces server-side. Unset falls back to FRONTEND_URL plus localhost.",
     "variableId": "CORS_ORIGINS",
     "schema": "VariableSchema_corsOrigins",
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/lib/cors-origins.ts"
+    "sourceFile": "packages/functions/src/lib/cors-origins.ts"
   },
   "frontendUrl": {
     "name": "frontendUrl",
@@ -13,7 +13,7 @@
     "description": "This app's own web origin. Used as the single-entry CORS allowlist when CORS_ORIGINS is not set.",
     "variableId": "FRONTEND_URL",
     "schema": "VariableSchema_frontendUrl",
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/lib/cors-origins.ts"
+    "sourceFile": "packages/functions/src/lib/cors-origins.ts"
   },
   "oauthProxyUrl": {
     "name": "oauthProxyUrl",
@@ -22,7 +22,7 @@
     "variableId": "OAUTH_PROXY_URL",
     "schema": "VariableSchema_oauthProxyUrl",
     "optional": true,
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+    "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
   },
   "oauthProxyProviders": {
     "name": "oauthProxyProviders",
@@ -31,7 +31,7 @@
     "variableId": "OAUTH_PROXY_PROVIDERS",
     "schema": "VariableSchema_oauthProxyProviders",
     "optional": true,
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+    "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
   },
   "oauthProxyKeyId": {
     "name": "oauthProxyKeyId",
@@ -40,7 +40,7 @@
     "variableId": "OAUTH_PROXY_KEY_ID",
     "schema": "VariableSchema_oauthProxyKeyId",
     "optional": true,
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+    "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
   },
   "sessionCookieCacheMaxAge": {
     "name": "sessionCookieCacheMaxAge",
@@ -49,7 +49,7 @@
     "variableId": "SESSION_COOKIE_CACHE_MAX_AGE",
     "schema": "VariableSchema_sessionCookieCacheMaxAge",
     "optional": true,
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+    "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
   },
   "databaseUrl": {
     "name": "databaseUrl",
@@ -57,7 +57,7 @@
     "description": "Primary database connection string (Postgres or libsql URL)",
     "variableId": "DATABASE_URL",
     "schema": "VariableSchema_databaseUrl",
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.variable.ts"
+    "sourceFile": "packages/functions/src/wirings/shop.variable.ts"
   },
   "lowStockThreshold": {
     "name": "lowStockThreshold",
@@ -65,7 +65,7 @@
     "description": "Item stock level that triggers a low-stock alert",
     "variableId": "LOW_STOCK_THRESHOLD",
     "schema": "VariableSchema_lowStockThreshold",
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.variable.ts"
+    "sourceFile": "packages/functions/src/wirings/shop.variable.ts"
   },
   "virtualUserVerifyKey": {
     "name": "virtualUserVerifyKey",
@@ -74,7 +74,7 @@
     "variableId": "VIRTUAL_USER_VERIFY_KEY",
     "schema": "VariableSchema_virtualUserVerifyKey",
     "optional": true,
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.variable.ts"
+    "sourceFile": "packages/functions/src/wirings/shop.variable.ts"
   },
   "seedDemoData": {
     "name": "seedDemoData",
@@ -83,7 +83,7 @@
     "variableId": "SEED_DEMO_DATA",
     "schema": "VariableSchema_seedDemoData",
     "optional": true,
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.variable.ts"
+    "sourceFile": "packages/functions/src/wirings/shop.variable.ts"
   },
   "betterAuthUrl": {
     "name": "betterAuthUrl",
@@ -91,6 +91,6 @@
     "description": "Public origin the API is served from, used for auth callbacks and redirects",
     "variableId": "BETTER_AUTH_URL",
     "schema": "VariableSchema_betterAuthUrl",
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.variable.ts"
+    "sourceFile": "packages/functions/src/wirings/shop.variable.ts"
   }
 }

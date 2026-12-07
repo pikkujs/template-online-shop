@@ -6,7 +6,7 @@
       "lane": "fast",
       "sampleRate": 0.5,
       "requiresReference": false,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.scoring.ts",
+      "sourceFile": "packages/functions/src/wirings/shop.scoring.ts",
       "exportedName": "pricesComeFromTools"
     },
     "answersTheShopper": {
@@ -15,7 +15,7 @@
       "lane": "slow",
       "sampleRate": 0.1,
       "requiresReference": false,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.scoring.ts",
+      "sourceFile": "packages/functions/src/wirings/shop.scoring.ts",
       "exportedName": "answersTheShopper"
     }
   }

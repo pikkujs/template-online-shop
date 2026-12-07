@@ -27,7 +27,7 @@
       "description": "Signing secret for better-auth sessions",
       "secretId": "BETTER_AUTH_SECRET",
       "schema": "SecretSchema_betterAuthSecret",
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "atlassianOAuth": {
       "name": "atlassianOAuth",
@@ -35,7 +35,7 @@
       "secretId": "ATLASSIAN_OAUTH",
       "schema": "SecretSchema_atlassianOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "cloudflareOAuth": {
       "name": "cloudflareOAuth",
@@ -43,7 +43,7 @@
       "secretId": "CLOUDFLARE_OAUTH",
       "schema": "SecretSchema_cloudflareOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "discordOAuth": {
       "name": "discordOAuth",
@@ -51,7 +51,7 @@
       "secretId": "DISCORD_OAUTH",
       "schema": "SecretSchema_discordOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "dropboxOAuth": {
       "name": "dropboxOAuth",
@@ -59,7 +59,7 @@
       "secretId": "DROPBOX_OAUTH",
       "schema": "SecretSchema_dropboxOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "facebookOAuth": {
       "name": "facebookOAuth",
@@ -67,7 +67,7 @@
       "secretId": "FACEBOOK_OAUTH",
       "schema": "SecretSchema_facebookOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "figmaOAuth": {
       "name": "figmaOAuth",
@@ -75,7 +75,7 @@
       "secretId": "FIGMA_OAUTH",
       "schema": "SecretSchema_figmaOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "githubOAuth": {
       "name": "githubOAuth",
@@ -83,7 +83,7 @@
       "secretId": "GITHUB_OAUTH",
       "schema": "SecretSchema_githubOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "gitlabOAuth": {
       "name": "gitlabOAuth",
@@ -91,7 +91,7 @@
       "secretId": "GITLAB_OAUTH",
       "schema": "SecretSchema_gitlabOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "googleOAuth": {
       "name": "googleOAuth",
@@ -99,7 +99,7 @@
       "secretId": "GOOGLE_OAUTH",
       "schema": "SecretSchema_googleOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "huggingfaceOAuth": {
       "name": "huggingfaceOAuth",
@@ -107,7 +107,7 @@
       "secretId": "HUGGINGFACE_OAUTH",
       "schema": "SecretSchema_huggingfaceOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "kakaoOAuth": {
       "name": "kakaoOAuth",
@@ -115,7 +115,7 @@
       "secretId": "KAKAO_OAUTH",
       "schema": "SecretSchema_kakaoOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "kickOAuth": {
       "name": "kickOAuth",
@@ -123,7 +123,7 @@
       "secretId": "KICK_OAUTH",
       "schema": "SecretSchema_kickOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "lineOAuth": {
       "name": "lineOAuth",
@@ -131,7 +131,7 @@
       "secretId": "LINE_OAUTH",
       "schema": "SecretSchema_lineOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "linearOAuth": {
       "name": "linearOAuth",
@@ -139,7 +139,7 @@
       "secretId": "LINEAR_OAUTH",
       "schema": "SecretSchema_linearOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "linkedinOAuth": {
       "name": "linkedinOAuth",
@@ -147,7 +147,7 @@
       "secretId": "LINKEDIN_OAUTH",
       "schema": "SecretSchema_linkedinOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "microsoftOAuth": {
       "name": "microsoftOAuth",
@@ -155,7 +155,7 @@
       "secretId": "MICROSOFT_OAUTH",
       "schema": "SecretSchema_microsoftOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "naverOAuth": {
       "name": "naverOAuth",
@@ -163,7 +163,7 @@
       "secretId": "NAVER_OAUTH",
       "schema": "SecretSchema_naverOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "notionOAuth": {
       "name": "notionOAuth",
@@ -171,7 +171,7 @@
       "secretId": "NOTION_OAUTH",
       "schema": "SecretSchema_notionOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "paybinOAuth": {
       "name": "paybinOAuth",
@@ -179,7 +179,7 @@
       "secretId": "PAYBIN_OAUTH",
       "schema": "SecretSchema_paybinOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "paypalOAuth": {
       "name": "paypalOAuth",
@@ -187,7 +187,7 @@
       "secretId": "PAYPAL_OAUTH",
       "schema": "SecretSchema_paypalOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "polarOAuth": {
       "name": "polarOAuth",
@@ -195,7 +195,7 @@
       "secretId": "POLAR_OAUTH",
       "schema": "SecretSchema_polarOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "railwayOAuth": {
       "name": "railwayOAuth",
@@ -203,7 +203,7 @@
       "secretId": "RAILWAY_OAUTH",
       "schema": "SecretSchema_railwayOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "salesforceOAuth": {
       "name": "salesforceOAuth",
@@ -211,7 +211,7 @@
       "secretId": "SALESFORCE_OAUTH",
       "schema": "SecretSchema_salesforceOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "slackOAuth": {
       "name": "slackOAuth",
@@ -219,7 +219,7 @@
       "secretId": "SLACK_OAUTH",
       "schema": "SecretSchema_slackOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "spotifyOAuth": {
       "name": "spotifyOAuth",
@@ -227,7 +227,7 @@
       "secretId": "SPOTIFY_OAUTH",
       "schema": "SecretSchema_spotifyOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "twitchOAuth": {
       "name": "twitchOAuth",
@@ -235,7 +235,7 @@
       "secretId": "TWITCH_OAUTH",
       "schema": "SecretSchema_twitchOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "twitterOAuth": {
       "name": "twitterOAuth",
@@ -243,7 +243,7 @@
       "secretId": "TWITTER_OAUTH",
       "schema": "SecretSchema_twitterOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "vercelOAuth": {
       "name": "vercelOAuth",
@@ -251,7 +251,7 @@
       "secretId": "VERCEL_OAUTH",
       "schema": "SecretSchema_vercelOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "vkOAuth": {
       "name": "vkOAuth",
@@ -259,7 +259,7 @@
       "secretId": "VK_OAUTH",
       "schema": "SecretSchema_vkOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "zoomOAuth": {
       "name": "zoomOAuth",
@@ -267,7 +267,7 @@
       "secretId": "ZOOM_OAUTH",
       "schema": "SecretSchema_zoomOAuth",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "oauthProxySecret": {
       "name": "oauthProxySecret",
@@ -276,7 +276,7 @@
       "secretId": "OAUTH_PROXY_SECRET",
       "schema": "SecretSchema_oauthProxySecret",
       "optional": true,
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
+      "sourceFile": "packages/functions/src/scaffold/auth/auth-secrets.gen.ts"
     },
     "stripeSecretKey": {
       "name": "stripeSecretKey",
@@ -284,7 +284,7 @@
       "description": "Stripe secret key (optional — only needed for real payments)",
       "secretId": "STRIPE_SECRET_KEY",
       "schema": "SecretSchema_stripeSecretKey",
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.secret.ts"
+      "sourceFile": "packages/functions/src/wirings/shop.secret.ts"
     },
     "shipping-providerApp": {
       "name": "shipping-providerApp",
@@ -300,7 +300,7 @@
           "shipments:write"
         ]
       },
-      "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/wirings/shop.credential.ts"
+      "sourceFile": "packages/functions/src/wirings/shop.credential.ts"
     }
   },
   "package": {},

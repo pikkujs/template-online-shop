@@ -269,7 +269,7 @@
         "description": "Decide that a virtual user keeps running on its own"
       }
     },
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scaffold/virtual-user/virtual-user.gen.ts",
+    "sourceFile": "packages/functions/src/scaffold/virtual-user/virtual-user.gen.ts",
     "origin": {
       "kind": "generated"
     }
@@ -286,7 +286,7 @@
         "description": "Create, edit and withdraw items"
       }
     },
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scopes.ts",
+    "sourceFile": "packages/functions/src/scopes.ts",
     "origin": {
       "kind": "app"
     }
@@ -309,7 +309,7 @@
         "description": "Refund a paid order"
       }
     },
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scopes.ts",
+    "sourceFile": "packages/functions/src/scopes.ts",
     "origin": {
       "kind": "app"
     }
@@ -326,7 +326,7 @@
         "description": "Refunds, customers and everything else Stripe offers"
       }
     },
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scopes.ts",
+    "sourceFile": "packages/functions/src/scopes.ts",
     "origin": {
       "kind": "app"
     }
@@ -340,7 +340,7 @@
         "description": "Read sales and stock reports"
       }
     },
-    "sourceFile": "/Users/yasser/git/pikku/website/.template-online-shop/packages/functions/src/scopes.ts",
+    "sourceFile": "packages/functions/src/scopes.ts",
     "origin": {
       "kind": "app"
     }
