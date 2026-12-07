@@ -17,7 +17,12 @@
     "tsc": "bun run --filter '*' tsc",
     "lint": "oxlint --config ../.oxlintrc.json apps packages",
     "format": "oxfmt --config ../.oxfmtrc.json apps packages",
-    "format:check": "oxfmt --check --config ../.oxfmtrc.json apps packages"
+    "format:check": "oxfmt --check --config ../.oxfmtrc.json apps packages",
+    "sdk": "pikku all",
+    "dev:pikku": "pikku dev",
+    "app:new": "pikku app new admin --serves staff",
+    "native:init": "pikku app native init app",
+    "binary": "pikku deploy apply --provider standalone"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",

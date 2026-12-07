@@ -42,7 +42,7 @@ for (const line of readFileSync(envPath, 'utf8').split('\n')) {
 // dies with `ERR_UNKNOWN_BUILTIN_MODULE: No such built-in module: node:sqlite`.
 // `--bun` ignores the shebang and runs it on bun, which has that module.
 const children = [
-  spawn('bunx', ['--bun', 'pikku', 'dev'], { cwd: root, env, stdio: 'inherit' }),
+  spawn('bunx', ['--bun', 'pikku', 'dev', '--no-frontends'], { cwd: root, env, stdio: 'inherit' }),
   spawn('bun', ['run', '--filter', '@project/app', 'dev'], { cwd: root, env, stdio: 'inherit' }),
 ]
 

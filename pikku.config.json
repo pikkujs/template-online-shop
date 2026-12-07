@@ -80,5 +80,45 @@
         "assetUrlPrefix": "/content"
       }
     }
+  },
+  "frontends": {
+    "app": {
+      "cwd": "apps/app",
+      "dist": "dist",
+      "kind": "spa",
+      "dev": {
+        "command": [
+          "bun",
+          "run",
+          "dev"
+        ],
+        "port": 7104,
+        "healthPath": "/"
+      },
+      "serve": {
+        "urlPrefix": "/",
+        "spaFallback": true
+      },
+      "deploy": true,
+      "native": {
+        "identifier": "dev.pikku.shop",
+        "productName": "Pikku Shop",
+        "platforms": [
+          "desktop",
+          "android",
+          "ios"
+        ],
+        "plugins": [
+          "store",
+          "geolocation"
+        ]
+      }
+    }
+  },
+  "clientFiles": {
+    "typesFile": "apps/app/src/pikku/types.gen.ts",
+    "envFile": "apps/app/src/pikku/env.gen.ts",
+    "rpcFile": "apps/app/src/pikku/rpc.gen.ts",
+    "authClientFile": "apps/app/src/pikku/auth-client.gen.ts"
   }
 }
