@@ -11,6 +11,7 @@ type GeneratedTemplateEmailServiceOptions = {
   defaultLocale?: string
 }
 
+// @snippet start shopRenderedEmail
 export class GeneratedTemplateEmailService implements EmailService {
   private readonly delegate: EmailService
   private readonly defaultLocale: string
@@ -50,3 +51,4 @@ export class GeneratedTemplateEmailService implements EmailService {
     })
   }
 }
+// @snippet end shopRenderedEmail

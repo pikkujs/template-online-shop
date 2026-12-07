@@ -19,6 +19,7 @@ import { pikkuFeature, pikkuScenario } from '#pikku/scenarios'
 /** The gated area. `staticRoutes` skips /app/login, so only this scenario asserts the guard. */
 const APP_HOME = '/app'
 
+// @snippet start testing-ladder
 export const signedInActorReachesTheAppScenario = pikkuScenario<
   void,
   { pathname: string; email: string }
@@ -27,12 +28,14 @@ export const signedInActorReachesTheAppScenario = pikkuScenario<
   description: 'The session cookie carries into the browser and the route guard admits it',
   tags: ['scenario', 'auth', 'smoke'],
   func: async (_services, _data, { scenario, virtualUsers }) => {
+    // @snippet hide
     if (!virtualUsers?.visitor) {
       throw new Error(
         'signedInActorReachesTheAppScenario needs the visitor virtual user — run via `pikku scenario run <environment>`',
       )
     }
 
+    // @snippet show
     const landed = await scenario.when(
       'opens the app',
       'opensPage',
@@ -41,6 +44,7 @@ export const signedInActorReachesTheAppScenario = pikkuScenario<
         virtualUser: virtualUsers.visitor,
       },
     )
+    // @snippet hide
     if (landed.status != null && landed.status >= 400) {
       throw new Error(`${APP_HOME} answered HTTP ${landed.status}`)
     }
@@ -48,6 +52,7 @@ export const signedInActorReachesTheAppScenario = pikkuScenario<
     // The guard check is a `then` rather than an `if`/`throw`: this is the claim
     // the scenario exists to make, and only a `then` counts toward witness
     // coverage. A ladder with no assertion fails inspection outright (PKU680).
+    // @snippet show
     await scenario.then('stays in the app', 'restsOnPath', { path: APP_HOME }, {
       virtualUser: virtualUsers.visitor,
     })
@@ -68,6 +73,7 @@ export const signedInActorReachesTheAppScenario = pikkuScenario<
     return { pathname: landed.pathname, email: session.email }
   },
 })
+// @snippet end testing-ladder
 
 export const authFeature = pikkuFeature({
   name: 'Authentication',

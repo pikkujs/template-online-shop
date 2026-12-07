@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pikkujs/pikku/refs/heads/main/packages/cli/cli.schema.json",
+  "rootDir": ".",
+  "tsconfig": "tsconfig.json",
+  "srcDirectories": [
+    "packages/functions/src",
+    "packages/functions/test"
+  ],
+  "ignoreFiles": [
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "**/*.example.ts",
+    "**/node_modules/**",
+    "**/dist/**"
+  ],
+  "emailTemplatesDir": "emails",
+  "schema": {
+    "supportsImportAttributes": true
+  },
+  "db": {
+    "engine": "sqlite"
+  },
+  "content": {
+    "sizeLimit": "10mb",
+    "buckets": [
+      "shop"
+    ]
+  },
+  "scaffold": {
+    "pikkuDir": "packages/functions/src/scaffold",
+    "rpc": true,
+    "agent": true,
+    "workflow": true,
+    "scenarios": true,
+    "events": true,
+    "virtualUser": true
+  },
+  "scenarios": {
+    "emailDomain": "actors.local"
+  },
+  "backends": {
+    "api": {
+      "filter": {
+        "excludeTags": [
+          "admin"
+        ]
+      },
+      "dev": {
+        "port": 4011
+      },
+      "content": {
+        "buckets": [
+          "shop"
+        ],
+        "uploadUrlPrefix": "/upload",
+        "assetUrlPrefix": "/content"
+      },
+      "deploy": {
+        "grouping": {
+          "strategy": "services",
+          "rules": [
+            {
+              "unit": "checkout",
+              "tags": [
+                "checkout"
+              ]
+            },
+            {
+              "unit": "webhooks",
+              "routes": [
+                "/webhooks/*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "admin": {
+      "filter": {
+        "tags": [
+          "admin"
+        ],
+        "httpRoutes": [
+          "/admin/*"
+        ],
+        "httpMethods": [
+          "GET",
+          "POST"
+        ]
+      },
+      "dev": {
+        "port": 4012
+      }
+    },
+    "jobs": {
+      "filter": {
+        "wires": [
+          "queue",
+          "scheduler"
+        ],
+        "excludeNames": [
+          "*Scenario*"
+        ],
+        "directories": [
+          "packages/functions/src"
+        ]
+      },
+      "dev": {
+        "port": 4013
+      }
+    },
+    "longRunning": {
+      "filter": {
+        "target": [
+          "server"
+        ]
+      },
+      "dev": {
+        "port": 4014
+      }
+    }
+  },
+  "allowShadowedServices": [
+    "emailService"
+  ],
+  "lint": {
+    "servicesNotDestructured": "error"
+  },
+  "allow": {
+    "permissionsInBody": true
+  },
+  "deploy": {
+    "provider": "standalone",
+    "target": "serverless",
+    "serverlessIncompatible": [
+      "agentRunner"
+    ]
+  }
+}

@@ -3,6 +3,7 @@ import { pikkuSessionlessFunc } from '#pikku/function'
 
 export const GetItemInput = z.object({ itemId: z.string() })
 
+// @snippet start shopItemOutput
 export const GetItemOutput = z.object({
   itemId: z.string(),
   name: z.string(),
@@ -16,6 +17,7 @@ export const GetItemOutput = z.object({
   createdAt: z.string(),
   updatedAt: z.string(),
 })
+// @snippet end shopItemOutput
 
 // @snippet start shopVersionedItem
 export const GetItemOutputV1 = z.object({

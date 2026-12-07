@@ -47,11 +47,13 @@ import { applyStripeEvent } from '../functions/orders/apply-stripe-event.functio
  * not grant `payments` (the parent, which satisfies both children) to anybody
  * who should not be issuing refunds.
  */
+// @snippet start shopStripeWiring
 wireAddon({
   name: 'stripe',
   package: '@pikku/addon-stripe',
   scopes: ['payments:charge'],
 })
+// @snippet end shopStripeWiring
 
 /**
  * The addon owns the webhook source: POST /webhooks/stripe verifies the signature
@@ -64,6 +66,8 @@ wireAddon({
  * The domain half. The addon deliberately stops at "verified event" — it knows
  * Stripe, not this shop — so mapping an event to an order is ours.
  */
+// @snippet start shopStripeTriggers
 wireTrigger({ name: 'stripe:payment_intent.succeeded', func: applyStripeEvent })
 wireTrigger({ name: 'stripe:payment_intent.payment_failed', func: applyStripeEvent })
 wireTrigger({ name: 'stripe:charge.refunded', func: applyStripeEvent })
+// @snippet end shopStripeTriggers

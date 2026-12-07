@@ -22,7 +22,7 @@ export function wirePostgres() {
 
 // @snippet start rt-addon-expose
 export function wireExposedAddons() {
-  // Exactly these two, whether or not the addon marked them exposed
+  // These two, if the addon itself marked them expose: true
   wireAddon({
     name: 'shop',
     package: '@acme/addon-shop',

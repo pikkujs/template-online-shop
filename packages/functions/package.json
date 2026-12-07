@@ -18,14 +18,16 @@
     "@pikku/schema-cfworker": "^0.12.9",
     "@standard-schema/spec": "^1.1.0",
     "ai": "^6.0.0",
-    "better-auth": "^1.6.18",
+    "better-auth": "^1.7.5",
     "kysely": "^0.29.0",
     "tsx": "^4.21.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
+    "@pikku/aws-services": "^0.12.19",
     "@pikku/deploy-standalone": "^0.12.36",
+    "@pikku/jose": "^0.12.11",
     "@pikku/playwright": "^0.12.91",
     "@pikku/test": "^0.12.1",
     "@playwright/test": "^1.50.0",

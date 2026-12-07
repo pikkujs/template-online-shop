@@ -12,12 +12,14 @@ import { apiUrl } from './env'
 // Lazily constructed: createAuthClient validates baseURL with `new URL()` at
 // construction, so building it at module scope crashes SSR (apiUrl() returns
 // the relative `/__api` placeholder there). Every caller runs in the browser.
+// @snippet start authClientSignIn
 let _authClient: ReturnType<typeof createAuthClient> | null = null
 function authClient() {
   _authClient ??= createAuthClient({ baseURL: `${apiUrl()}/auth` })
   return _authClient
 }
 
+// @snippet hide
 export type AuthSession = {
   user?: {
     email?: string | null
@@ -47,6 +49,7 @@ export async function getAuthSession(): Promise<AuthSession> {
   }
 }
 
+// @snippet show
 // Sign in with an email and password. On success Better Auth sets the session
 // cookie; on bad credentials this throws INVALID_CREDENTIALS.
 export async function signInWithPassword(email: string, password: string, _redirectPath = '/app') {
@@ -55,6 +58,7 @@ export async function signInWithPassword(email: string, password: string, _redir
     throw new Error(INVALID_CREDENTIALS)
   }
 }
+// @snippet end authClientSignIn
 
 // Create a new account. Better Auth signs the user in on success (sets the
 // session cookie), so they land logged in.

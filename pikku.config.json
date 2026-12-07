@@ -42,17 +42,17 @@
     "local": {
       "backends": {
         "api": {
-          "signInPath": "/api/auth/sign-in/actor"
+          "signInPath": "/api/auth/sign-in/virtual-user"
         }
       },
       "frontends": {
-        "app": "http://localhost:7211"
+        "app": "http://localhost:7104"
       }
     },
     "sandbox": {
       "backends": {
         "api": {
-          "signInPath": "/api/auth/sign-in/actor",
+          "signInPath": "/api/auth/sign-in/virtual-user",
           "url": "http://localhost:4000"
         }
       }
@@ -60,7 +60,7 @@
     "coverage": {
       "backends": {
         "api": {
-          "signInPath": "/api/auth/sign-in/actor",
+          "signInPath": "/api/auth/sign-in/virtual-user",
           "url": "http://localhost:4010"
         }
       }

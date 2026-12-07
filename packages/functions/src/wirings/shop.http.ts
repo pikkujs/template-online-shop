@@ -45,7 +45,9 @@ export const shopRoutes = defineHTTPRoutes({
     createOrder: { method: 'post', route: '/orders', func: createOrder, auth: true },
     listOrders: { method: 'get', route: '/orders', func: listOrders, auth: true },
     getOrder: { method: 'get', route: '/orders/:orderId', func: getOrder, auth: true },
+    // @snippet start shopCancelRoute
     cancelOrder: { method: 'post', route: '/orders/:orderId/cancel', func: cancelOrder, auth: true },
+    // @snippet end shopCancelRoute
     // @snippet show
   },
 })
