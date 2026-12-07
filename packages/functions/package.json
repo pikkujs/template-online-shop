@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",
-    "@pikku/addon-console": "^0.12.71",
     "@pikku/ai-vercel": "^0.12.17",
     "@pikku/better-auth": "^0.12.67",
     "@pikku/cloudflare": "^0.12.37",

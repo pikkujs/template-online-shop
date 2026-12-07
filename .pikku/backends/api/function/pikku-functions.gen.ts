@@ -42,8 +42,6 @@ import { listVirtualUserRuns } from '../../../../packages/functions/src/scaffold
 import { listVirtualUserSchedules } from '../../../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
 import { notifyOrderShipped } from '../../../../packages/functions/src/wirings/shop.channel.js'
 import { onLowStock } from '../../../../packages/functions/src/functions/on-low-stock.function.js'
-import { pikkuConsoleGetVariable } from '../../../../packages/functions/src/scaffold/console/console.gen.js'
-import { pikkuConsoleSetVariable } from '../../../../packages/functions/src/scaffold/console/console.gen.js'
 import { removeFromBasket } from '../../../../packages/functions/src/functions/basket/remove-from-basket.function.js'
 import { runVirtualUser } from '../../../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
 import { setVirtualUserSchedule } from '../../../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
@@ -94,8 +92,6 @@ addFunction('listVirtualUserRuns', listVirtualUserRuns)
 addFunction('listVirtualUserSchedules', listVirtualUserSchedules)
 addFunction('notifyOrderShipped', notifyOrderShipped)
 addFunction('onLowStock', onLowStock)
-addFunction('pikkuConsoleGetVariable', pikkuConsoleGetVariable)
-addFunction('pikkuConsoleSetVariable', pikkuConsoleSetVariable)
 addFunction('removeFromBasket', removeFromBasket)
 addFunction('runVirtualUser', runVirtualUser)
 addFunction('setVirtualUserSchedule', setVirtualUserSchedule)

@@ -20,9 +20,9 @@ export const requiredSingletonServices = {
   'auth': true,
   'config': true,
   'content': false,
-  'coverageService': true,
+  'coverageService': false,
   'credentialService': true,
-  'deploymentService': true,
+  'deploymentService': false,
   'emailService': true,
   'eventHub': true,
   'eventHubRegistry': false,
@@ -56,6 +56,6 @@ export const requiredWireServices = {
 } as const
 
 // Type exports
-export type RequiredSingletonServices = Required<Pick<SingletonServices, 'agentRunService' | 'agentRunState' | 'agentRunner' | 'agentStorage' | 'audit' | 'auth' | 'config' | 'coverageService' | 'credentialService' | 'deploymentService' | 'emailService' | 'eventHub' | 'featureFlags' | 'incomingWebhookService' | 'kysely' | 'logger' | 'metaService' | 'queueService' | 'schedulerService' | 'schema' | 'scopeService' | 'secrets' | 'variables' | 'virtualUserRunStore' | 'virtualUserScheduleStore' | 'workflowRunService' | 'workflowService'>> & Partial<Omit<SingletonServices, 'agentRunService' | 'agentRunState' | 'agentRunner' | 'agentStorage' | 'audit' | 'auth' | 'config' | 'coverageService' | 'credentialService' | 'deploymentService' | 'emailService' | 'eventHub' | 'featureFlags' | 'incomingWebhookService' | 'kysely' | 'logger' | 'metaService' | 'queueService' | 'schedulerService' | 'schema' | 'scopeService' | 'secrets' | 'variables' | 'virtualUserRunStore' | 'virtualUserScheduleStore' | 'workflowRunService' | 'workflowService'>>
+export type RequiredSingletonServices = Required<Pick<SingletonServices, 'agentRunService' | 'agentRunState' | 'agentRunner' | 'agentStorage' | 'audit' | 'auth' | 'config' | 'credentialService' | 'emailService' | 'eventHub' | 'featureFlags' | 'incomingWebhookService' | 'kysely' | 'logger' | 'metaService' | 'queueService' | 'schedulerService' | 'schema' | 'scopeService' | 'secrets' | 'variables' | 'virtualUserRunStore' | 'virtualUserScheduleStore' | 'workflowRunService' | 'workflowService'>> & Partial<Omit<SingletonServices, 'agentRunService' | 'agentRunState' | 'agentRunner' | 'agentStorage' | 'audit' | 'auth' | 'config' | 'credentialService' | 'emailService' | 'eventHub' | 'featureFlags' | 'incomingWebhookService' | 'kysely' | 'logger' | 'metaService' | 'queueService' | 'schedulerService' | 'schema' | 'scopeService' | 'secrets' | 'variables' | 'virtualUserRunStore' | 'virtualUserScheduleStore' | 'workflowRunService' | 'workflowService'>>
 
 export type RequiredWireServices = Partial<Services>

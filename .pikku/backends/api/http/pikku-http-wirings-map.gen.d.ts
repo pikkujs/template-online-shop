@@ -5,9 +5,8 @@
  * This provides the structure needed for typescript to be aware of routes and their return types
  */
 
-import type { GetScenarioArtifactInput } from '@pikku/addon-console/dist/.pikku/addon/rpc/pikku-rpc-wirings-map.internal.gen'
 import type { AgentInput } from '@pikku/core/agent'
-import type { FlattenedRPCMap } from '../rpc/pikku-rpc-wirings-map.internal.gen.d.js'
+
 import type * as __PikkuCustomTypes from '../pikku-custom-types.gen.d.js'
 export type AddToBasketInput = __PikkuCustomTypes.AddToBasketInput
 export type AgentApproveCallerInput = __PikkuCustomTypes.AgentApproveCallerInput
@@ -103,10 +102,6 @@ export type NotifyOrderShippedInput = __PikkuCustomTypes.NotifyOrderShippedInput
 export type OnLowStockInput = __PikkuCustomTypes.OnLowStockInput
 export type OpensPageInput = __PikkuCustomTypes.OpensPageInput
 export type OpensPageOutput = __PikkuCustomTypes.OpensPageOutput
-export type PikkuConsoleGetVariableInput = __PikkuCustomTypes.PikkuConsoleGetVariableInput
-export type PikkuConsoleGetVariableOutput = __PikkuCustomTypes.PikkuConsoleGetVariableOutput
-export type PikkuConsoleSetVariableInput = __PikkuCustomTypes.PikkuConsoleSetVariableInput
-export type PikkuConsoleSetVariableOutput = __PikkuCustomTypes.PikkuConsoleSetVariableOutput
 export type PostsToInput = __PikkuCustomTypes.PostsToInput
 export type PostsToOutput = __PikkuCustomTypes.PostsToOutput
 export type ProcessExportInput = __PikkuCustomTypes.ProcessExportInput
@@ -221,8 +216,6 @@ export type AgentApproveCallerInputParams = Pick<AgentApproveCallerInput, 'agent
 export type AgentApproveCallerInputBody = Omit<AgentApproveCallerInput, 'agentName'> & {}
 export type AgentResumeCallerInputParams = Pick<AgentResumeCallerInput, 'agentName'> & {}
 export type AgentResumeCallerInputBody = Omit<AgentResumeCallerInput, 'agentName'> & {}
-export type GetScenarioArtifactInputParams = Pick<GetScenarioArtifactInput, 'runId'> & {}
-export type GetScenarioArtifactInputBody = Omit<GetScenarioArtifactInput, 'runId'> & {}
 export type RpcCallerInputParams = Pick<RpcCallerInput, 'rpcName'> & {}
 export type RpcCallerInputBody = Omit<RpcCallerInput, 'rpcName'> & {}
 export type WorkflowStarterInputParams = Pick<WorkflowStarterInput, 'workflowName'> & {}
@@ -274,12 +267,6 @@ export type HTTPWiringsMap = {
   readonly '/api/auth{/*splat}': {
     readonly GET: HTTPWiringHandler<null, null>,
     readonly POST: HTTPWiringHandler<null, null>,
-  },
-  readonly '/meta/stream': {
-    readonly GET: HTTPWiringHandler<FlattenedRPCMap['console:streamMetaChanges']['input'], FlattenedRPCMap['console:streamMetaChanges']['output']>,
-  },
-  readonly '/scenario-run/:runId/artifact': {
-    readonly GET: HTTPWiringHandler<FlattenedRPCMap['console:getScenarioArtifact']['input'], FlattenedRPCMap['console:getScenarioArtifact']['output']>,
   },
   readonly '/workflow/:workflowName/status/:runId': {
     readonly GET: HTTPWiringHandler<WorkflowStatusCheckerInput, null>,

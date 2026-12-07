@@ -52,15 +52,3 @@ defineScope({
 })
 // @snippet end defineScopes
 
-/**
- * There is deliberately no `admin` here.
- *
- * `@pikku/addon-console` already declares `admin` — with `impersonate`,
- * `credentials` and a `users` subtree — and scopes sharing a name must declare
- * the same tree, so a second declaration is a build error rather than a silent
- * merge. Managing customer accounts is `admin:users`, which the console already
- * defines; the shop only declares what is genuinely its own.
- *
- * This is the normal case, not a special one: an app composes its scopes with
- * whatever its addons bring.
- */

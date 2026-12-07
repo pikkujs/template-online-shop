@@ -101,10 +101,6 @@ export type NotifyOrderShippedInput = __PikkuCustomTypes.NotifyOrderShippedInput
 export type OnLowStockInput = __PikkuCustomTypes.OnLowStockInput
 export type OpensPageInput = __PikkuCustomTypes.OpensPageInput
 export type OpensPageOutput = __PikkuCustomTypes.OpensPageOutput
-export type PikkuConsoleGetVariableInput = __PikkuCustomTypes.PikkuConsoleGetVariableInput
-export type PikkuConsoleGetVariableOutput = __PikkuCustomTypes.PikkuConsoleGetVariableOutput
-export type PikkuConsoleSetVariableInput = __PikkuCustomTypes.PikkuConsoleSetVariableInput
-export type PikkuConsoleSetVariableOutput = __PikkuCustomTypes.PikkuConsoleSetVariableOutput
 export type PostsToInput = __PikkuCustomTypes.PostsToInput
 export type PostsToOutput = __PikkuCustomTypes.PostsToOutput
 export type ProcessExportInput = __PikkuCustomTypes.ProcessExportInput
@@ -210,7 +206,6 @@ export type WorkflowStatusStreamInput = __PikkuCustomTypes.WorkflowStatusStreamI
 export type WriteAuditEventInput = __PikkuCustomTypes.WriteAuditEventInput
 
 // Addon package Workflow maps
-import type { WorkflowMap as ConsoleWorkflowMap } from '@pikku/addon-console/.pikku/workflow/pikku-workflow-map.gen.d.js'
 import type { WorkflowMap as StripeWorkflowMap } from '@pikku/addon-stripe/.pikku/workflow/pikku-workflow-map.gen.d.js'
 
 
@@ -323,7 +318,7 @@ type PrefixWorkflowKeys<T, Prefix extends string> = unknown extends T ? {} : {
 }
 
 export type FlattenedWorkflowMap =
-  WorkflowMap & GraphWorkflowIO & PrefixWorkflowKeys<ConsoleWorkflowMap, 'console'> & PrefixWorkflowKeys<StripeWorkflowMap, 'stripe'>
+  WorkflowMap & GraphWorkflowIO & PrefixWorkflowKeys<StripeWorkflowMap, 'stripe'>
 
 
 export type WorkflowClient<Name extends keyof FlattenedWorkflowMap> = {

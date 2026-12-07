@@ -2,12 +2,11 @@
   "bySpecifier": {
     "#pikku/addon": {
       "wireAddon": {
-        "imports": 2,
+        "imports": 1,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
-          "packages/functions/src/scaffold/console/console.gen.ts",
           "packages/functions/src/wirings/shop.payments.ts"
         ]
       },
@@ -1800,7 +1799,7 @@
         "files": []
       },
       "pikkuFunc": {
-        "imports": 16,
+        "imports": 15,
         "seenIn": [
           "@project/functions"
         ],
@@ -1816,7 +1815,6 @@
           "packages/functions/src/functions/orders/get-order.function.ts",
           "packages/functions/src/functions/orders/list-orders.function.ts",
           "packages/functions/src/functions/orders/refund-order.function.ts",
-          "packages/functions/src/scaffold/console/console.gen.ts",
           "packages/functions/src/wirings/checkout.workflow.ts",
           "packages/functions/src/wirings/shop.channel.ts",
           "packages/functions/src/wirings/shop.queue.ts",
@@ -1897,13 +1895,9 @@
         ]
       },
       "ref": {
-        "imports": 1,
-        "seenIn": [
-          "@project/functions"
-        ],
-        "files": [
-          "packages/functions/src/scaffold/console/console.gen.ts"
-        ]
+        "imports": 0,
+        "seenIn": [],
+        "files": []
       },
       "refChannel": {
         "imports": 0,
@@ -1985,12 +1979,11 @@
     },
     "#pikku/http": {
       "defineHTTPRoutes": {
-        "imports": 2,
+        "imports": 1,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
-          "packages/functions/src/scaffold/console/console.gen.ts",
           "packages/functions/src/wirings/shop.http.ts"
         ]
       },
@@ -2008,12 +2001,11 @@
         ]
       },
       "wireHTTPRoutes": {
-        "imports": 2,
+        "imports": 1,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
-          "packages/functions/src/scaffold/console/console.gen.ts",
           "packages/functions/src/wirings/shop.http.ts"
         ]
       }

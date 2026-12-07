@@ -17,44 +17,6 @@
       ],
       "requiresSession": false
     },
-    "/meta/stream": {
-      "pikkuFuncId": "console:streamMetaChanges",
-      "route": "/meta/stream",
-      "sourceFile": "packages/functions/src/scaffold/console/console.gen.ts",
-      "method": "get",
-      "auth": true,
-      "tags": [
-        "pikku"
-      ],
-      "middleware": [
-        {
-          "type": "http",
-          "route": "*"
-        }
-      ],
-      "sse": true,
-      "requiresSession": true
-    },
-    "/scenario-run/:runId/artifact": {
-      "pikkuFuncId": "console:getScenarioArtifact",
-      "route": "/scenario-run/:runId/artifact",
-      "sourceFile": "packages/functions/src/scaffold/console/console.gen.ts",
-      "method": "get",
-      "auth": true,
-      "params": [
-        "runId"
-      ],
-      "tags": [
-        "pikku"
-      ],
-      "middleware": [
-        {
-          "type": "http",
-          "route": "*"
-        }
-      ],
-      "requiresSession": true
-    },
     "/workflow/:workflowName/status/:runId": {
       "pikkuFuncId": "workflowStatusChecker",
       "route": "/workflow/:workflowName/status/:runId",

@@ -27,13 +27,12 @@
   "admin": {
     "name": "admin",
     "displayName": "Administrator",
-    "description": "Everything the shop can do, plus console administration",
+    "description": "Everything the shop can do",
     "scopes": [
       "catalogue",
       "orders",
       "payments",
       "reports",
-      "pikku:console",
       "virtualUser"
     ],
     "sourceFile": "packages/functions/src/roles.ts"

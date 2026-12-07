@@ -32,7 +32,6 @@
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",
-    "@pikku/addon-console": "^0.12.71",
     "@pikku/addon-stripe": "^0.3.1",
     "@pikku/ai-vercel": "^0.12.17",
     "@pikku/assistant-ui": "^0.12.15",

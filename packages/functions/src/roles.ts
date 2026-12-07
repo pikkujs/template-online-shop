@@ -37,15 +37,11 @@ defineSystemRole({
    * parent-grant rule means holding a node grants everything beneath it, so
    * `catalogue` is `catalogue:read` and `catalogue:write` in one word instead
    * of a list that drifts as the tree grows.
-   *
-   * `admin` comes from `@pikku/addon-console`, not from this app: managing
-   * customer accounts is the console's `admin:users`, and the shop composes
-   * with it rather than declaring a competing tree.
    */
   admin: {
     displayName: 'Administrator',
-    description: 'Everything the shop can do, plus console administration',
-    scopes: ['catalogue', 'orders', 'payments', 'reports', 'pikku:console', 'virtualUser'],
+    description: 'Everything the shop can do',
+    scopes: ['catalogue', 'orders', 'payments', 'reports', 'virtualUser'],
   },
 })
 // @snippet end defineRoles

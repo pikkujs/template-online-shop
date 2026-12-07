@@ -764,54 +764,6 @@
     "outputHash": "4fc42927",
     "singletonServicesOnly": true
   },
-  "pikkuConsoleGetVariable": {
-    "pikkuFuncId": "pikkuConsoleGetVariable",
-    "functionType": "user",
-    "funcWrapper": "pikkuFunc",
-    "sessionless": false,
-    "name": "pikkuConsoleGetVariable",
-    "inputSchemaName": "PikkuConsoleGetVariableInput",
-    "outputSchemaName": "PikkuConsoleGetVariableOutput",
-    "inputs": [
-      "PikkuConsoleGetVariableInput"
-    ],
-    "outputs": [
-      "PikkuConsoleGetVariableOutput"
-    ],
-    "expose": true,
-    "scopes": [
-      "pikku:console"
-    ],
-    "implementationHash": "234f7edd1b50545f",
-    "contractHash": "2848c3e22b23fe00",
-    "inputHash": "38f93644",
-    "outputHash": "dc35791b",
-    "singletonServicesOnly": true
-  },
-  "pikkuConsoleSetVariable": {
-    "pikkuFuncId": "pikkuConsoleSetVariable",
-    "functionType": "user",
-    "funcWrapper": "pikkuFunc",
-    "sessionless": false,
-    "name": "pikkuConsoleSetVariable",
-    "inputSchemaName": "PikkuConsoleSetVariableInput",
-    "outputSchemaName": "PikkuConsoleSetVariableOutput",
-    "inputs": [
-      "PikkuConsoleSetVariableInput"
-    ],
-    "outputs": [
-      "PikkuConsoleSetVariableOutput"
-    ],
-    "expose": true,
-    "scopes": [
-      "pikku:console"
-    ],
-    "implementationHash": "f85641263b018cb4",
-    "contractHash": "cb14a60d90a58c6b",
-    "inputHash": "f2e64dab",
-    "outputHash": "ef85132e",
-    "singletonServicesOnly": true
-  },
   "rpcCaller": {
     "pikkuFuncId": "rpcCaller",
     "functionType": "user",

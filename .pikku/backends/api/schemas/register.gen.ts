@@ -327,22 +327,6 @@ import * as OnLowStockInput from './schemas/OnLowStockInput.schema.json' with { 
 addSchema('OnLowStockInput', OnLowStockInput)
 
 
-import * as PikkuConsoleGetVariableInput from './schemas/PikkuConsoleGetVariableInput.schema.json' with { type: 'json' }
-addSchema('PikkuConsoleGetVariableInput', PikkuConsoleGetVariableInput)
-
-
-import * as PikkuConsoleGetVariableOutput from './schemas/PikkuConsoleGetVariableOutput.schema.json' with { type: 'json' }
-addSchema('PikkuConsoleGetVariableOutput', PikkuConsoleGetVariableOutput)
-
-
-import * as PikkuConsoleSetVariableInput from './schemas/PikkuConsoleSetVariableInput.schema.json' with { type: 'json' }
-addSchema('PikkuConsoleSetVariableInput', PikkuConsoleSetVariableInput)
-
-
-import * as PikkuConsoleSetVariableOutput from './schemas/PikkuConsoleSetVariableOutput.schema.json' with { type: 'json' }
-addSchema('PikkuConsoleSetVariableOutput', PikkuConsoleSetVariableOutput)
-
-
 import * as ProcessExportInput from './schemas/ProcessExportInput.schema.json' with { type: 'json' }
 addSchema('ProcessExportInput', ProcessExportInput)
 

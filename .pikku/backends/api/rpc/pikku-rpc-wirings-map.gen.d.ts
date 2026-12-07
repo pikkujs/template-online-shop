@@ -102,10 +102,6 @@ export type NotifyOrderShippedInput = __PikkuCustomTypes.NotifyOrderShippedInput
 export type OnLowStockInput = __PikkuCustomTypes.OnLowStockInput
 export type OpensPageInput = __PikkuCustomTypes.OpensPageInput
 export type OpensPageOutput = __PikkuCustomTypes.OpensPageOutput
-export type PikkuConsoleGetVariableInput = __PikkuCustomTypes.PikkuConsoleGetVariableInput
-export type PikkuConsoleGetVariableOutput = __PikkuCustomTypes.PikkuConsoleGetVariableOutput
-export type PikkuConsoleSetVariableInput = __PikkuCustomTypes.PikkuConsoleSetVariableInput
-export type PikkuConsoleSetVariableOutput = __PikkuCustomTypes.PikkuConsoleSetVariableOutput
 export type PostsToInput = __PikkuCustomTypes.PostsToInput
 export type PostsToOutput = __PikkuCustomTypes.PostsToOutput
 export type ProcessExportInput = __PikkuCustomTypes.ProcessExportInput
@@ -241,8 +237,6 @@ export type RPCMap = {
   readonly 'getAgentThreadMessages': RPCHandler<GetAgentThreadMessagesInput, GetAgentThreadMessagesOutput>,
   readonly 'getAgentThreadRuns': RPCHandler<GetAgentThreadRunsInput, GetAgentThreadRunsOutput>,
   readonly 'deleteAgentThread': RPCHandler<DeleteAgentThreadInput, DeleteAgentThreadOutput>,
-  readonly 'pikkuConsoleGetVariable': RPCHandler<PikkuConsoleGetVariableInput, PikkuConsoleGetVariableOutput>,
-  readonly 'pikkuConsoleSetVariable': RPCHandler<PikkuConsoleSetVariableInput, PikkuConsoleSetVariableOutput>,
   readonly 'runVirtualUser': RPCHandler<RunVirtualUserInput, RunVirtualUserOutput>,
   readonly 'getVirtualUserRun': RPCHandler<GetVirtualUserRunInput, GetVirtualUserRunOutput>,
   readonly 'listVirtualUserRuns': RPCHandler<ListVirtualUserRunsInput, ListVirtualUserRunsOutput>,
@@ -261,7 +255,6 @@ export type RPCMap = {
 
 
 // Addon package RPC maps
-import type { RPCMap as ConsoleRPCMap } from '@pikku/addon-console/.pikku/rpc/pikku-rpc-wirings-map.internal.gen.js'
 import type { RPCMap as StripeRPCMap } from '@pikku/addon-stripe/.pikku/rpc/pikku-rpc-wirings-map.internal.gen.js'
 
 
@@ -272,7 +265,7 @@ type PrefixKeys<T, Prefix extends string> = unknown extends T ? {} : {
 
 // Merge all RPC maps with namespace prefixes
 export type FlattenedRPCMap =
-  RPCMap & PrefixKeys<Pick<ConsoleRPCMap, Extract<keyof ConsoleRPCMap, 'addCatalogEmail' | 'addI18nLocale' | 'addonReadiness' | 'applyTheme' | 'commitGitChanges' | 'completeStudioChange' | 'createStudioChange' | 'createTheme' | 'deleteI18nLocale' | 'deleteScenarioRun' | 'deleteTheme' | 'extractDesign' | 'generateFavicon' | 'getAddonCategories' | 'getAddonIcon' | 'getAddonMeta' | 'getAddonCommunityPackage' | 'getAllMeta' | 'getAuthProviders' | 'getChannelSnippets' | 'getComponentMeta' | 'getDbSchema' | 'getDesignServer' | 'getEmailCatalog' | 'getFileDiagnostics' | 'getFunctionsMeta' | 'getGitDiff' | 'getGitLog' | 'getGitStatus' | 'getI18n' | 'getAddonInstalledPackage' | 'getJsxProps' | 'getKnowledge' | 'getOpenapiCategories' | 'getOpenapiDetail' | 'getOpenapis' | 'getPages' | 'getScenarioCoverage' | 'getScenarioRun' | 'getSchema' | 'getSecurityAudit' | 'getStateDiff' | 'getStudioHost' | 'getSurface' | 'getThemePresets' | 'getThemeSpec' | 'getThemes' | 'getUiComponents' | 'getVerifyResults' | 'getWorkflowMetaById' | 'installAddon' | 'installOpenapiAddon' | 'listProjectFilePaths' | 'listProjectFiles' | 'listScenarioRuns' | 'listStudioChanges' | 'ping' | 'pullGitChanges' | 'pushGitChanges' | 'readAgentSource' | 'readFunctionBody' | 'readFunctionSource' | 'readProjectFile' | 'renderEmailPreview' | 'replyToStudioChange' | 'runScenarios' | 'runSecurityAudit' | 'runVerify' | 'screenshotPages' | 'setActiveTheme' | 'setI18nDefaultLocale' | 'setStudioChangeStatus' | 'syncI18n' | 'updateAgentConfig' | 'updateDependency' | 'updateEmailTemplate' | 'updateFunctionBody' | 'updateFunctionConfig' | 'updateJsxProp' | 'updateJsxStyle' | 'updateThemeSpec' | 'writeI18nLocale' | 'writeProjectFile'>>, 'console'> & PrefixKeys<{}, 'stripe'>
+  RPCMap & PrefixKeys<{}, 'stripe'>
 
 type IsAny<T> = 0 extends (1 & T) ? true : false
 type IsVoidishInput<T> = IsAny<T> extends true
@@ -299,12 +292,11 @@ import type { FlattenedWorkflowMap } from '../workflow/pikku-workflow-map.gen.d.
 import type { AgentMap } from '../agent/pikku-agent-map.gen.d.js'
 
 // Addon package Agent maps
-import type { AgentMap as ConsoleAgentMap } from '@pikku/addon-console/.pikku/agent/pikku-agent-map.gen.d.js'
 import type { AgentMap as StripeAgentMap } from '@pikku/addon-stripe/.pikku/agent/pikku-agent-map.gen.d.js'
 
 
 type FlattenedAgentMap =
-  AgentMap & PrefixKeys<ConsoleAgentMap, 'console'> & PrefixKeys<StripeAgentMap, 'stripe'>
+  AgentMap & PrefixKeys<StripeAgentMap, 'stripe'>
 
 
 import type { PikkuRPC } from '@pikku/core/rpc'

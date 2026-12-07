@@ -471,20 +471,6 @@ export type OpensPageOutput = {
     pathname: string;
     status: number | null;
 }
-export type PikkuConsoleGetVariableInput = {
-    variableId: string;
-}
-export type PikkuConsoleGetVariableOutput = {
-    exists: boolean;
-    value: unknown | null;
-}
-export type PikkuConsoleSetVariableInput = {
-    variableId: string;
-    value: unknown;
-}
-export type PikkuConsoleSetVariableOutput = {
-    success: boolean;
-}
 export type PostsToInput = {
     path: string;
     body?: string | undefined;

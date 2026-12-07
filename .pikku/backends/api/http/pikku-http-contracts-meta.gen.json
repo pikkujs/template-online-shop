@@ -52,39 +52,6 @@
       }
     }
   },
-  "consoleRoutes": {
-    "basePath": "",
-    "tags": [
-      "pikku"
-    ],
-    "auth": false,
-    "routes": {
-      "metaChangesStream": {
-        "auth": true,
-        "contentType": null,
-        "method": "get",
-        "route": "/meta/stream",
-        "sse": true,
-        "timeout": null,
-        "func": {
-          "pikkuFuncId": "console:streamMetaChanges",
-          "packageName": "@pikku/addon-console"
-        }
-      },
-      "scenarioArtifact": {
-        "auth": true,
-        "contentType": null,
-        "method": "get",
-        "route": "/scenario-run/:runId/artifact",
-        "sse": null,
-        "timeout": null,
-        "func": {
-          "pikkuFuncId": "console:getScenarioArtifact",
-          "packageName": "@pikku/addon-console"
-        }
-      }
-    }
-  },
   "shopRoutes": {
     "basePath": "",
     "tags": [],

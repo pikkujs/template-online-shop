@@ -37,8 +37,6 @@
   "getAgentThreadRuns": "getAgentThreadRuns",
   "deleteAgentThread": "deleteAgentThread",
   "authHandler": "authHandler",
-  "pikkuConsoleGetVariable": "pikkuConsoleGetVariable",
-  "pikkuConsoleSetVariable": "pikkuConsoleSetVariable",
   "rpcCaller": "rpcCaller",
   "runVirtualUser": "runVirtualUser",
   "getVirtualUserRun": "getVirtualUserRun",
