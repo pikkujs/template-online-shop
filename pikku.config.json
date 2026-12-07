@@ -84,7 +84,7 @@
   "frontends": {
     "app": {
       "cwd": "apps/app",
-      "dist": "dist",
+      "dist": "dist/client",
       "kind": "spa",
       "dev": {
         "command": [

@@ -25,7 +25,7 @@ export default defineConfig({
       enumsFile: '../../.pikku/db/enums.gen.ts',
     }),
     // @snippet end paraglide-enums-vite-config
-    tanstackStart(),
+    tanstackStart({ spa: { enabled: true, prerender: { outputPath: '/index.html' } } }),
     react(),
     // Dev-only (apply: 'serve'), and nothing in src/ imports it: keeps the app
     // signed in inside the console's cross-site preview iframe on browsers that
