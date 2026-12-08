@@ -1,1 +1,13 @@
-{}
+{
+  "order.paid": {
+    "event": "order.paid",
+    "title": "Order paid",
+    "description": "Sent to the warehouse once Stripe confirms the payment, so it can pack the order.",
+    "payload": {
+      "orderId": "z.string()",
+      "paidAt": "z.string()"
+    },
+    "exportedName": "orderPaid",
+    "sourceFile": "packages/functions/src/wirings/shop.webhooks.ts"
+  }
+}

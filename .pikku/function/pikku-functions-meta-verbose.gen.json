@@ -568,7 +568,7 @@
     "sourceFile": "packages/functions/src/functions/orders/apply-stripe-event.function.ts",
     "exportedName": "applyStripeEvent",
     "bodyStart": 24,
-    "bodyEnd": 56,
+    "bodyEnd": 58,
     "contractHash": "b325a83d153e1374",
     "inputHash": "20058ead",
     "outputHash": "93d26782",

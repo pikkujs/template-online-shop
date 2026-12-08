@@ -32,6 +32,7 @@ export const applyStripeEvent = pikkuSessionlessFunc({
       return { applied: false }
     }
 
+    // @snippet start stripeApply
     const status =
       event.type === 'payment_intent.succeeded'
         ? 'paid'
@@ -53,6 +54,7 @@ export const applyStripeEvent = pikkuSessionlessFunc({
       .executeTakeFirst()
 
     logger.info({ event: 'stripe_event_applied', type: event.type, orderId, status })
+    // @snippet end stripeApply
     return { applied: Number(result?.numUpdatedRows ?? 0) > 0 }
   },
 })
