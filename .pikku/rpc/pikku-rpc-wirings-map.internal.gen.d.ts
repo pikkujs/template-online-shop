@@ -89,6 +89,7 @@ export type HttpPostWebhooksStripeInput = __PikkuCustomTypes.HttpPostWebhooksStr
 export type IssueRefundInput = __PikkuCustomTypes.IssueRefundInput
 export type ListCategoriesOutput = __PikkuCustomTypes.ListCategoriesOutput
 export type ListCategoriesToolOutput = __PikkuCustomTypes.ListCategoriesToolOutput
+export type ListDueRestockAlertsOutput = __PikkuCustomTypes.ListDueRestockAlertsOutput
 export type ListItemsInput = __PikkuCustomTypes.ListItemsInput
 export type ListItemsOutput = __PikkuCustomTypes.ListItemsOutput
 export type ListItemsToolInput = __PikkuCustomTypes.ListItemsToolInput
@@ -112,6 +113,7 @@ export type RefundOrderInput = __PikkuCustomTypes.RefundOrderInput
 export type RefundWorkflowInput = __PikkuCustomTypes.RefundWorkflowInput
 export type RefundWorkflowOutput = __PikkuCustomTypes.RefundWorkflowOutput
 export type RemoveFromBasketInput = __PikkuCustomTypes.RemoveFromBasketInput
+export type RequestRestockAlertInput = __PikkuCustomTypes.RequestRestockAlertInput
 export type RestsOnPathInput = __PikkuCustomTypes.RestsOnPathInput
 export type RestsOnPathOutput = __PikkuCustomTypes.RestsOnPathOutput
 export type RpcCallerInput = __PikkuCustomTypes.RpcCallerInput
@@ -240,6 +242,8 @@ export type RPCMap = {
   readonly 'recordAnalyticsEvents': RPCHandler<RecordAnalyticsEventsInput, RecordAnalyticsEventsOutput>,
   readonly 'cleanupAbandonedBaskets': RPCHandler<null, null>,
   readonly 'dailySalesReport': RPCHandler<null, null>,
+  readonly 'listDueRestockAlerts': RPCHandler<null, ListDueRestockAlertsOutput>,
+  readonly 'requestRestockAlert': RPCHandler<RequestRestockAlertInput, null>,
   readonly 'sessionHealthScenario': RPCHandler<null, SessionHealthScenarioOutput>,
   readonly 'sweepLowStock': RPCHandler<null, null>,
   readonly 'agentCaller': RPCHandler<AgentCallerInput, null>,

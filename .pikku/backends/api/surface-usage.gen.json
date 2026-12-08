@@ -1454,6 +1454,15 @@
           "packages/functions/src/application-types.d.ts",
           "packages/functions/src/services.ts"
         ]
+      },
+      "RestockAlertInsertZ": {
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/functions/restock/request-restock-alert.function.ts"
+        ]
       }
     },
     "#pikku/error": {
@@ -1779,7 +1788,7 @@
         "files": []
       },
       "pikkuFunc": {
-        "imports": 15,
+        "imports": 16,
         "seenIn": [
           "@project/functions"
         ],
@@ -1795,6 +1804,7 @@
           "packages/functions/src/functions/orders/get-order.function.ts",
           "packages/functions/src/functions/orders/list-orders.function.ts",
           "packages/functions/src/functions/orders/refund-order.function.ts",
+          "packages/functions/src/functions/restock/list-due-restock-alerts.function.ts",
           "packages/functions/src/wirings/checkout.workflow.ts",
           "packages/functions/src/wirings/shop.channel.ts",
           "packages/functions/src/wirings/shop.queue.ts",
@@ -1831,7 +1841,7 @@
         ]
       },
       "pikkuSessionlessFunc": {
-        "imports": 15,
+        "imports": 16,
         "seenIn": [
           "@project/functions"
         ],
@@ -1848,6 +1858,7 @@
           "packages/functions/src/functions/on-low-stock.function.ts",
           "packages/functions/src/functions/orders/apply-stripe-event.function.ts",
           "packages/functions/src/functions/record-analytics-events.function.ts",
+          "packages/functions/src/functions/restock/request-restock-alert.function.ts",
           "packages/functions/src/wirings/checkout.workflow.ts",
           "packages/functions/src/wirings/shop.queue.ts",
           "packages/functions/src/wirings/shop.rpc.ts"

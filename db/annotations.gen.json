@@ -1,0 +1,40 @@
+{
+  "restock_alert": {
+    "email": {
+      "security": "pii",
+      "format": "email",
+      "classification": "fake:email"
+    },
+    "quantity": {
+      "min": 1,
+      "max": 12
+    },
+    "status": {
+      "enum": [
+        "waiting",
+        "sent"
+      ]
+    },
+    "phone": {
+      "security": "secret",
+      "form": "wrapped",
+      "keyId": "contact"
+    },
+    "unsubscribe_token": {
+      "security": "secret",
+      "form": "hashed"
+    },
+    "updated_at": {
+      "input": false
+    },
+    "notified_at": {
+      "kind": "date"
+    }
+  },
+  "order": {
+    "shipping_address": {
+      "security": "pii",
+      "description": "Where the parcel goes"
+    }
+  }
+}

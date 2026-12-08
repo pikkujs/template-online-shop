@@ -364,6 +364,7 @@ export type ListCategoriesOutput = {
     description: string | null;
 }[]
 export type ListCategoriesToolOutput = { type: "text"; text: string; }[]
+export type ListDueRestockAlertsOutput = { name: string; restockAlertId: string; }[]
 export type ListItemsInput = {
     categorySlug?: string | undefined;
     search?: string | undefined;
@@ -510,6 +511,10 @@ export type RefundWorkflowOutput = { orderId: string; refunded: boolean; message
 export type RemoveFromBasketInput = {
     basketId: string;
     itemId: string;
+}
+export type RequestRestockAlertInput = {
+    itemId: string;
+    email: string;
 }
 export type RestsOnPathInput = {
     path: string;

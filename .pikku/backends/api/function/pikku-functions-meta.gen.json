@@ -546,6 +546,51 @@
     "outputHash": "468747d0",
     "singletonServicesOnly": true
   },
+  "listDueRestockAlerts": {
+    "pikkuFuncId": "listDueRestockAlerts",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "listDueRestockAlerts",
+    "inputSchemaName": null,
+    "outputSchemaName": "ListDueRestockAlertsOutput",
+    "inputs": [],
+    "outputs": [
+      "ListDueRestockAlertsOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "catalogue:write"
+    ],
+    "implementationHash": "27f010e117ef39e2",
+    "contractHash": "af5d45a6a606cac7",
+    "inputHash": "ad0bb8d5",
+    "outputHash": "a6e8b0bd",
+    "singletonServicesOnly": true
+  },
+  "requestRestockAlert": {
+    "pikkuFuncId": "requestRestockAlert",
+    "functionType": "user",
+    "funcWrapper": "pikkuSessionlessFunc",
+    "sessionless": true,
+    "name": "requestRestockAlert",
+    "inputSchemaName": "RequestRestockAlertInput",
+    "outputSchemaName": null,
+    "inputs": [
+      "RequestRestockAlertInput"
+    ],
+    "outputs": [],
+    "expose": true,
+    "auth": false,
+    "audit": {
+      "durability": "best-effort"
+    },
+    "implementationHash": "5f9d5175c29975ac",
+    "contractHash": "cab01e9d68697d92",
+    "inputHash": "0c5c3673",
+    "outputHash": "482f301b",
+    "singletonServicesOnly": true
+  },
   "sweepLowStock": {
     "pikkuFuncId": "sweepLowStock",
     "functionType": "user",

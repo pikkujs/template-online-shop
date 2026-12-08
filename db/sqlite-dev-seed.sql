@@ -34,3 +34,10 @@ ON CONFLICT DO NOTHING;
 INSERT INTO "order" (order_id, user_id, status, total_cents, shipping_address, created_at, updated_at) VALUES
   ('ord_probe', 'seed-user', 'pending', 4200, '{"line1":"12 Fenchurch Row","city":"London","postcode":"EC3M 5BN","country":"GB"}', datetime('now','-1 hour'), datetime('now','-1 hour'))
 ON CONFLICT DO NOTHING;
+
+-- @snippet start db-seed
+-- Somebody waiting for the sold-out decaf, so the restock list is never empty.
+INSERT INTO restock_alert (restock_alert_id, item_id, email) VALUES
+  ('rst_decaf', 'itm_decaf', 'priya@example.com')
+ON CONFLICT DO NOTHING;
+-- @snippet end db-seed

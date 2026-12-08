@@ -27,6 +27,8 @@
   "recordAnalyticsEvents": "recordAnalyticsEvents",
   "cleanupAbandonedBaskets": "cleanupAbandonedBaskets",
   "dailySalesReport": "dailySalesReport",
+  "listDueRestockAlerts": "listDueRestockAlerts",
+  "requestRestockAlert": "requestRestockAlert",
   "sweepLowStock": "sweepLowStock",
   "agentCaller": "agentCaller",
   "agentStreamCaller": "agentStreamCaller",

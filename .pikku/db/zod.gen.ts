@@ -793,6 +793,33 @@ export const PikkuUserSessionsInsertZ = z.object({
 
 export const PikkuUserSessionsPatchZ = PikkuUserSessionsZ.partial()
 
+export const RestockAlertZ = z.object({
+  restockAlertId: z.string(),
+  itemId: z.string(),
+  email: z.email(),
+  quantity: z.number().int().min(1).max(12),
+  status: z.enum(['waiting', 'sent']),
+  phone: z.unknown().nullable(),
+  unsubscribeToken: z.unknown().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  notifiedAt: z.date().nullable(),
+})
+
+export const RestockAlertInsertZ = z.object({
+  restockAlertId: z.string(),
+  itemId: z.string(),
+  email: z.email(),
+  quantity: z.number().int().min(1).max(12).optional(),
+  status: z.enum(['waiting', 'sent']).optional(),
+  phone: z.unknown().nullable(),
+  unsubscribeToken: z.unknown().nullable(),
+  createdAt: z.string().optional(),
+  notifiedAt: z.date().nullable(),
+})
+
+export const RestockAlertPatchZ = RestockAlertZ.omit({ updatedAt: true }).partial()
+
 export const SecretKekSaltsZ = z.object({
   keyVersion: z.number().int(),
   salt: z.string(),

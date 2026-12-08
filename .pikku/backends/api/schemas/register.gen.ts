@@ -279,6 +279,10 @@ import * as ListCategoriesToolOutput from './schemas/ListCategoriesToolOutput.sc
 addSchema('ListCategoriesToolOutput', ListCategoriesToolOutput)
 
 
+import * as ListDueRestockAlertsOutput from './schemas/ListDueRestockAlertsOutput.schema.json' with { type: 'json' }
+addSchema('ListDueRestockAlertsOutput', ListDueRestockAlertsOutput)
+
+
 import * as ListItemsInput from './schemas/ListItemsInput.schema.json' with { type: 'json' }
 addSchema('ListItemsInput', ListItemsInput)
 
@@ -357,6 +361,10 @@ addSchema('RefundWorkflowOutput', RefundWorkflowOutput)
 
 import * as RemoveFromBasketInput from './schemas/RemoveFromBasketInput.schema.json' with { type: 'json' }
 addSchema('RemoveFromBasketInput', RemoveFromBasketInput)
+
+
+import * as RequestRestockAlertInput from './schemas/RequestRestockAlertInput.schema.json' with { type: 'json' }
+addSchema('RequestRestockAlertInput', RequestRestockAlertInput)
 
 
 import * as RpcCallerInput from './schemas/RpcCallerInput.schema.json' with { type: 'json' }

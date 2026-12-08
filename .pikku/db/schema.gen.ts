@@ -2,7 +2,7 @@
 // Run `pikku db migrate` to refresh.
 
 import type { ColumnType } from 'kysely'
-import type { HashedValue } from '@pikku/core/classification'
+import type { WrappedValue, HashedValue } from '@pikku/core/classification'
 
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
@@ -267,7 +267,7 @@ export interface Order {
   userId: ColumnType<Private<string>, string, string>
   status: ColumnType<Private<'pending' | 'paid' | 'payment_failed' | 'shipped' | 'cancelled' | 'refunded'>, 'pending' | 'paid' | 'payment_failed' | 'shipped' | 'cancelled' | 'refunded' | undefined, 'pending' | 'paid' | 'payment_failed' | 'shipped' | 'cancelled' | 'refunded'>
   totalCents: ColumnType<Private<number>, number, number>
-  shippingAddress: ColumnType<Private<string> | null, string | null, string | null>
+  shippingAddress: ColumnType<Pii<string> | null, string | null, string | null>
   createdAt: ColumnType<Private<string>, string | undefined, string>
   updatedAt: ColumnType<Private<string>, string | undefined, string>
 }
@@ -369,6 +369,19 @@ export interface PikkuUserSessions {
   session: ColumnType<Private<string>, string, string>
   createdAt: ColumnType<Private<string>, string | undefined, string>
   updatedAt: ColumnType<Private<string>, string | undefined, string>
+}
+
+export interface RestockAlert {
+  restockAlertId: ColumnType<Private<string>, string, string>
+  itemId: ColumnType<Private<string>, string, string>
+  email: ColumnType<Pii<string>, string, string>
+  quantity: ColumnType<Private<number>, number | undefined, number>
+  status: ColumnType<Private<'waiting' | 'sent'>, 'waiting' | 'sent' | undefined, 'waiting' | 'sent'>
+  phone: ColumnType<Secret<WrappedValue> | null, WrappedValue | null, WrappedValue | null>
+  unsubscribeToken: ColumnType<Secret<HashedValue> | null, HashedValue | null, HashedValue | null>
+  createdAt: ColumnType<Private<string>, string | undefined, string>
+  updatedAt: ColumnType<Private<string>, never, never>
+  notifiedAt: ColumnType<Private<Date> | null, Date | string | null, Date | string | null>
 }
 
 export interface SecretKekSalts {
@@ -606,6 +619,7 @@ export interface DB {
   pikkuUserRole: PikkuUserRole
   pikkuUserScope: PikkuUserScope
   pikkuUserSessions: PikkuUserSessions
+  restockAlert: RestockAlert
   secretKekSalts: SecretKekSalts
   secrets: Secrets
   secretsAudit: SecretsAudit

@@ -35,6 +35,7 @@ import { getVirtualUserRunSteps } from '../../packages/functions/src/scaffold/vi
 import { issueRefund } from '../../packages/functions/src/wirings/checkout.workflow.js'
 import { listCategories } from '../../packages/functions/src/functions/categories/list-categories.function.js'
 import { listCategoriesTool } from '../../packages/functions/src/wirings/shop.mcp.js'
+import { listDueRestockAlerts } from '../../packages/functions/src/functions/restock/list-due-restock-alerts.function.js'
 import { listItems } from '../../packages/functions/src/functions/items/list-items.function.js'
 import { listItemsTool } from '../../packages/functions/src/wirings/shop.mcp.js'
 import { listOrders } from '../../packages/functions/src/functions/orders/list-orders.function.js'
@@ -43,6 +44,7 @@ import { listVirtualUserSchedules } from '../../packages/functions/src/scaffold/
 import { notifyOrderShipped } from '../../packages/functions/src/wirings/shop.channel.js'
 import { onLowStock } from '../../packages/functions/src/functions/on-low-stock.function.js'
 import { removeFromBasket } from '../../packages/functions/src/functions/basket/remove-from-basket.function.js'
+import { requestRestockAlert } from '../../packages/functions/src/functions/restock/request-restock-alert.function.js'
 import { runVirtualUser } from '../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
 import { setVirtualUserSchedule } from '../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
 import { startCheckout } from '../../packages/functions/src/wirings/checkout.workflow.js'
@@ -85,6 +87,7 @@ addFunction('getVirtualUserRunSteps', getVirtualUserRunSteps)
 addFunction('issueRefund', issueRefund)
 addFunction('listCategories', listCategories)
 addFunction('listCategoriesTool', listCategoriesTool)
+addFunction('listDueRestockAlerts', listDueRestockAlerts)
 addFunction('listItems', listItems)
 addFunction('listItemsTool', listItemsTool)
 addFunction('listOrders', listOrders)
@@ -93,6 +96,7 @@ addFunction('listVirtualUserSchedules', listVirtualUserSchedules)
 addFunction('notifyOrderShipped', notifyOrderShipped)
 addFunction('onLowStock', onLowStock)
 addFunction('removeFromBasket', removeFromBasket)
+addFunction('requestRestockAlert', requestRestockAlert)
 addFunction('runVirtualUser', runVirtualUser)
 addFunction('setVirtualUserSchedule', setVirtualUserSchedule)
 addFunction('startCheckout', startCheckout)

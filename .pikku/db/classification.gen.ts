@@ -235,7 +235,7 @@ export const classificationManifest = {
       "user_id": { classification: 'private', anonymize_strategy: null },
       "status": { classification: 'private', anonymize_strategy: null },
       "total_cents": { classification: 'private', anonymize_strategy: null },
-      "shipping_address": { classification: 'private', anonymize_strategy: null },
+      "shipping_address": { classification: 'pii', anonymize_strategy: null },
       "created_at": { classification: 'private', anonymize_strategy: null },
       "updated_at": { classification: 'private', anonymize_strategy: null }
     },
@@ -324,6 +324,18 @@ export const classificationManifest = {
       "session": { classification: 'private', anonymize_strategy: null },
       "created_at": { classification: 'private', anonymize_strategy: null },
       "updated_at": { classification: 'private', anonymize_strategy: null }
+    },
+    "restock_alert": {
+      "restock_alert_id": { classification: 'private', anonymize_strategy: null },
+      "item_id": { classification: 'private', anonymize_strategy: null },
+      "email": { classification: 'pii', anonymize_strategy: 'fake:email' },
+      "quantity": { classification: 'private', anonymize_strategy: null },
+      "status": { classification: 'private', anonymize_strategy: null },
+      "phone": { classification: 'secret', anonymize_strategy: null, form: 'wrapped', keyId: 'contact' },
+      "unsubscribe_token": { classification: 'secret', anonymize_strategy: null, form: 'hashed' },
+      "created_at": { classification: 'private', anonymize_strategy: null },
+      "updated_at": { classification: 'private', anonymize_strategy: null },
+      "notified_at": { classification: 'private', anonymize_strategy: null }
     },
     "secret_kek_salts": {
       "key_version": { classification: 'private', anonymize_strategy: null },

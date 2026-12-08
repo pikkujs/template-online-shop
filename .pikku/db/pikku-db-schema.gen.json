@@ -1834,6 +1834,76 @@
       ]
     },
     {
+      "name": "restock_alert",
+      "source": "app",
+      "columns": [
+        {
+          "name": "restock_alert_id",
+          "type": "TEXT",
+          "nullable": false,
+          "isPrimaryKey": true
+        },
+        {
+          "name": "item_id",
+          "type": "TEXT",
+          "nullable": false,
+          "isPrimaryKey": false,
+          "foreignKey": {
+            "table": "item",
+            "column": "item_id"
+          }
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "phone",
+          "type": "TEXT",
+          "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "unsubscribe_token",
+          "type": "TEXT",
+          "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "notified_at",
+          "type": "timestamp",
+          "nullable": true,
+          "isPrimaryKey": false
+        }
+      ]
+    },
+    {
       "name": "secret_kek_salts",
       "source": "pikku-runtime",
       "origin": "@pikku/kysely's runtime services",
