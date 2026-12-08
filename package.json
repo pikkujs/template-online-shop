@@ -21,7 +21,7 @@
     "sdk": "pikku all",
     "dev:pikku": "pikku dev",
     "addons:search": "pikku addons search stripe",
-    "addons:add": "pikku addons add stripe",
+    "addons:add": "pikku addons add sendgrid",
     "addon:new": "pikku new addon crm --secret --dir packages",
     "app:new": "pikku app new admin --serves staff",
     "native:init": "pikku app native init app",

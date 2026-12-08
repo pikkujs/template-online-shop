@@ -120,6 +120,12 @@
       }
     }
   },
+  "frontends": {
+    "app": {
+      "cwd": "apps/app",
+      "deploy": false
+    }
+  },
   "allowShadowedServices": [
     "emailService"
   ],
