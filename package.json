@@ -51,6 +51,7 @@
     "build:api": "pikku all --backend api",
     "deploy:plan": "pikku deploy plan --provider standalone",
     "emails:build": "pikku all",
+    "theme:apply": "pikku ui theme apply --preset monopro --primary '#18181b' --secondary '#f4f4f5' --accent '#18181b' --page '#ffffff' --ink '#18181b' --fontHeading Inter --fontBody Inter",
     "emails:install": "bun add --cwd packages/emails -d @pikku/react-email vite oxc-parser magic-string @types/react",
     "auth:install": "bun add @pikku/better-auth better-auth",
     "scopes:audit": "pikku scopes audit",
