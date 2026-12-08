@@ -3,6 +3,7 @@
  * Type-checked with the rest of the package, and left out of codegen by `**\/*.example.ts`.
  */
 import { z } from 'zod'
+import { PikkuError, addError } from '@pikku/core/errors'
 import { fetch } from '@pikku/core/http'
 import { PgEventHubRelay } from '@pikku/kysely-postgres'
 import { PikkuFetchError } from '@pikku/fetch'
@@ -327,3 +328,10 @@ export const wireCliOptions = () => {
   })
   // @snippet end ft-cli-options
 }
+
+// @snippet start ft-http-order-error
+export class OrderNotFoundError extends PikkuError {}
+
+// thrown from cancelOrder, this answers 404 instead of 500
+addError(OrderNotFoundError, { status: 404, message: 'Order not found' })
+// @snippet end ft-http-order-error
