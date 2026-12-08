@@ -1456,26 +1456,6 @@
         ]
       }
     },
-    "#pikku/email": {
-      "EmailTemplateName": {
-        "imports": 1,
-        "seenIn": [
-          "@project/functions"
-        ],
-        "files": [
-          "packages/functions/src/lib/email-service.ts"
-        ]
-      },
-      "renderEmailTemplate": {
-        "imports": 1,
-        "seenIn": [
-          "@project/functions"
-        ],
-        "files": [
-          "packages/functions/src/lib/email-service.ts"
-        ]
-      }
-    },
     "#pikku/error": {
       "addError": {
         "imports": 0,

@@ -8,7 +8,7 @@
     "tsc": "tsc -p ../../tsconfig.json"
   },
   "dependencies": {
-    "@ai-sdk/openai-compatible": "^2.0.48",
+    "@ai-sdk/openai-compatible": "^3.0.100",
     "@pikku/ai-vercel": "^0.12.17",
     "@pikku/better-auth": "^0.12.67",
     "@pikku/cloudflare": "^0.12.37",
@@ -18,21 +18,21 @@
     "@pikku/schema-cfworker": "^0.12.9",
     "@project/emails": "workspace:*",
     "@standard-schema/spec": "^1.1.0",
-    "ai": "^6.0.0",
-    "better-auth": "^1.7.5",
-    "kysely": "^0.29.0",
-    "tsx": "^4.21.0",
-    "zod": "^4.3.6"
+    "ai": "^7.1.1",
+    "better-auth": "^1.7.30",
+    "kysely": "^0.29.9",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@pikku/aws-services": "^0.12.19",
     "@pikku/deploy-standalone": "^0.12.36",
     "@pikku/jose": "^0.12.11",
     "@pikku/playwright": "^0.12.91",
     "@pikku/test": "^0.12.1",
-    "@playwright/test": "^1.50.0",
-    "@types/node": "^22",
-    "typescript": "^5.9.3"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }

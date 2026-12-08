@@ -80,7 +80,7 @@
     "users:schedule": "pikku virtual-user rpc setVirtualUserSchedule --as alex --data '{\"virtualUserId\":\"shopper\",\"enabled\":true,\"minIntervalMs\":21600000,\"maxIntervalMs\":86400000}'"
   },
   "dependencies": {
-    "@ai-sdk/openai-compatible": "^2.0.48",
+    "@ai-sdk/openai-compatible": "^3.0.100",
     "@pikku/addon-stripe": "^0.3.1",
     "@pikku/ai-vercel": "^0.12.17",
     "@pikku/assistant-ui": "^0.12.15",
@@ -99,17 +99,17 @@
     "@pikku/schedule": "^0.12.13",
     "@pikku/schema-cfworker": "^0.12.9",
     "@standard-schema/spec": "^1.1.0",
-    "@tanstack/react-query": "^5.66.0",
-    "ai": "^6.0.0",
-    "kysely": "^0.29.0",
-    "zod": "^4.3.6"
+    "@tanstack/react-query": "^5.108.7",
+    "ai": "^7.1.1",
+    "kysely": "^0.29.9",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@pikku/cli": "0.12.221",
     "@pikku/test": "^0.12.1",
-    "@types/node": "^22",
-    "oxfmt": "^0.53.0",
-    "oxlint": "^1.71.0"
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0"
   },
   "overrides": {
     "@pikku/cli": "0.12.221",
