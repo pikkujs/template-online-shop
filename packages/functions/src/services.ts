@@ -1,6 +1,6 @@
 import {
   JsonConsoleLogger,
-  LocalEmailService,
+  TemplateEmailService,
   LocalSecretService,
   LocalVariablesService,
   NoopAuditService,
@@ -23,7 +23,7 @@ import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
 import { CFWorkerSchemaService } from '@pikku/schema-cfworker'
 import type { Kysely } from 'kysely'
 import type { VercelAgentRunner } from '@pikku/ai-vercel'
-import { GeneratedTemplateEmailService } from './lib/email-service.js'
+import * as emails from '@project/emails'
 import type { DB } from '#pikku/db/schema.gen.js'
 
 // @snippet start shopServices
@@ -36,11 +36,14 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   const logger = existingServices?.logger ?? new JsonConsoleLogger()
   const schema = existingServices?.schema ?? new CFWorkerSchemaService(logger)
   // @snippet show
-  const emailService =
-    existingServices?.emailService ??
-    new GeneratedTemplateEmailService({
-      delegate: new LocalEmailService(),
-    })
+  // @snippet start em-wire
+  // What a runtime injects is the transport: `pikku dev` passes one that only
+  // logs. This service renders the template and hands the result to it.
+  const emailService = new TemplateEmailService({
+    emails,
+    delegate: existingServices?.emailService,
+  })
+  // @snippet end em-wire
   // @snippet hide
   // The durable audit sink. In a deployed stage fabric injects the platform's
   // audit service; locally it falls back to a no-op so nothing is persisted.

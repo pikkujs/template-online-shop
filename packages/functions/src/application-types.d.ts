@@ -1,5 +1,7 @@
+import type { TypedEmailService } from '@pikku/core/services'
+import type { EmailTemplateRef } from '@project/emails'
 import type { CoreServices, CoreSingletonServices, CoreConfig, CoreUserSession } from '@pikku/core/types'
-import type { AuditLog, EmailService } from '@pikku/core/services'
+import type { AuditLog } from '@pikku/core/services'
 import type { Kysely } from 'kysely'
 import type { SQLiteKyselyWorkflowService } from '@pikku/kysely-sqlite'
 import type { DB } from '#pikku/db/schema.gen.js'
@@ -41,7 +43,7 @@ export interface SingletonServices extends CoreSingletonServices<Config> {
   // Always constructed in services.ts, so declare it REQUIRED here — it is
   // optional in CoreSingletonServices, which otherwise makes every emailService
   // use read as possibly-undefined and forces needless `!`/guards in functions.
-  emailService: EmailService
+  emailService: TypedEmailService<EmailTemplateRef>
   // Per-invocation audit log, ALWAYS returned from createWireServices (see
   // services.ts) so general activity logging is available in every function —
   // `await auditLog.write({ type, source: 'explicit', metadata })`. Declared

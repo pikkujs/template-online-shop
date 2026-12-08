@@ -1,3 +1,4 @@
+import type { EmailLocale } from '@project/emails'
 import { z } from 'zod'
 import {
   pikkuFunc,
@@ -801,17 +802,17 @@ export const sendWelcomeEmail = pikkuFunc<{ email: string; name: string }, void>
 // @snippet end co-email-send
 
 // @snippet start i18n-session-email
-export const sendOrderShipped = pikkuFunc<
-  { email: string; orderId: string },
+export const sendResetInTheirLanguage = pikkuFunc<
+  { email: string; resetUrl: string },
   void
 >({
-  func: async ({ emailService }, { email, orderId }, { session }) => {
+  func: async ({ emailService }, { email, resetUrl }, { session }) => {
     await emailService.send({
       to: email,
       template: {
-        name: 'orderShipped',
-        locale: session!.locale,
-        data: { orderId },
+        name: 'reset-password',
+        locale: session!.locale as EmailLocale,
+        data: { email, resetUrl },
       },
     })
   },

@@ -16,7 +16,9 @@ import { pikkuWorkflowGraph } from '#pikku/workflow'
 import { requiredSingletonServices } from '#pikku/pikku-services.gen.js'
 import { PikkuRPC } from '../../../../../.pikku/sdk/api/exposed/pikku-rpc.gen.js'
 import { z } from 'zod'
-import { GeneratedTemplateEmailService } from '../email-service.js'
+import * as emails from '@project/emails'
+import type { EmailLocale } from '@project/emails'
+import { TemplateEmailService } from '@pikku/core/services'
 
 // ── safety net ──────────────────────────────────────────────
 
@@ -160,7 +162,7 @@ export const createLeanServices = pikkuServices(
 
 // @snippet start em-send-template
 export const sendPasswordReset = pikkuSessionlessFunc<
-  { email: string; resetUrl: string; locale: string },
+  { email: string; resetUrl: string; locale: EmailLocale },
   void
 >({
   func: async ({ emailService }, { email, resetUrl, locale }) => {
@@ -258,7 +260,8 @@ export class ProviderEmailService implements EmailService {
 export const createProductionServices = pikkuServices(
   async (config, existingServices) => {
     // your provider renders nothing: the template service does that first
-    const emailService = new GeneratedTemplateEmailService({
+    const emailService = new TemplateEmailService({
+      emails,
       delegate: new ProviderEmailService(
         'https://api.your-provider.example/send',
         process.env.EMAIL_API_KEY!
