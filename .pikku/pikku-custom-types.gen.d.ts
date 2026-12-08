@@ -512,6 +512,19 @@ export type RemoveFromBasketInput = {
     basketId: string;
     itemId: string;
 }
+export type RequestItemPhotoUploadInput = {
+    itemId: string;
+    fileName: string;
+    contentType: "image/jpeg" | "image/png" | "image/webp";
+}
+export type RequestItemPhotoUploadOutput = {
+    uploadUrl: string;
+    uploadMethod?: ("POST" | "PUT") | undefined;
+    uploadHeaders?: {
+        [key: string]: string;
+    } | undefined;
+    fileKey: string;
+}
 export type RequestRestockAlertInput = {
     itemId: string;
     email: string;
@@ -542,6 +555,13 @@ export type RunVirtualUserInput = {
 }
 export type RunVirtualUserOutput = {
     runId: string;
+}
+export type SaveItemPhotoInput = {
+    itemId: string;
+    fileKey: string;
+}
+export type SaveItemPhotoOutput = {
+    imageUrl: string;
 }
 export type SecretSchema_atlassianOAuth = {
     /** OAuth client ID */

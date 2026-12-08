@@ -113,12 +113,16 @@ export type RefundOrderInput = __PikkuCustomTypes.RefundOrderInput
 export type RefundWorkflowInput = __PikkuCustomTypes.RefundWorkflowInput
 export type RefundWorkflowOutput = __PikkuCustomTypes.RefundWorkflowOutput
 export type RemoveFromBasketInput = __PikkuCustomTypes.RemoveFromBasketInput
+export type RequestItemPhotoUploadInput = __PikkuCustomTypes.RequestItemPhotoUploadInput
+export type RequestItemPhotoUploadOutput = __PikkuCustomTypes.RequestItemPhotoUploadOutput
 export type RequestRestockAlertInput = __PikkuCustomTypes.RequestRestockAlertInput
 export type RestsOnPathInput = __PikkuCustomTypes.RestsOnPathInput
 export type RestsOnPathOutput = __PikkuCustomTypes.RestsOnPathOutput
 export type RpcCallerInput = __PikkuCustomTypes.RpcCallerInput
 export type RunVirtualUserInput = __PikkuCustomTypes.RunVirtualUserInput
 export type RunVirtualUserOutput = __PikkuCustomTypes.RunVirtualUserOutput
+export type SaveItemPhotoInput = __PikkuCustomTypes.SaveItemPhotoInput
+export type SaveItemPhotoOutput = __PikkuCustomTypes.SaveItemPhotoOutput
 export type SecretSchema_atlassianOAuth = __PikkuCustomTypes.SecretSchema_atlassianOAuth
 export type SecretSchema_betterAuthSecret = __PikkuCustomTypes.SecretSchema_betterAuthSecret
 export type SecretSchema_cloudflareOAuth = __PikkuCustomTypes.SecretSchema_cloudflareOAuth
@@ -228,6 +232,8 @@ export type RPCMap = {
   readonly 'getItem': RPCHandler<GetItemInput, GetItemOutput>,
   readonly 'getItem@v2': RPCHandler<GetItemInput, GetItemOutput>,
   readonly 'listItems': RPCHandler<ListItemsInput, ListItemsOutput>,
+  readonly 'requestItemPhotoUpload': RPCHandler<RequestItemPhotoUploadInput, RequestItemPhotoUploadOutput>,
+  readonly 'saveItemPhoto': RPCHandler<SaveItemPhotoInput, SaveItemPhotoOutput>,
   readonly 'updateItem': RPCHandler<UpdateItemInput, null>,
   readonly 'sendOrderConfirmation': RPCHandler<SendOrderConfirmationInput, null>,
   readonly 'writeAuditEvent': RPCHandler<WriteAuditEventInput, null>,

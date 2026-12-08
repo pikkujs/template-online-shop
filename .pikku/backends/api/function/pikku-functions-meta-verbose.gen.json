@@ -414,6 +414,84 @@
     "outputHash": "e140ce11",
     "singletonServicesOnly": true
   },
+  "requestItemPhotoUpload": {
+    "pikkuFuncId": "requestItemPhotoUpload",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "requestItemPhotoUpload",
+    "services": {
+      "optimized": true,
+      "services": [
+        "content"
+      ]
+    },
+    "inputSchemaName": "RequestItemPhotoUploadInput",
+    "outputSchemaName": "RequestItemPhotoUploadOutput",
+    "inputs": [
+      "RequestItemPhotoUploadInput"
+    ],
+    "outputs": [
+      "RequestItemPhotoUploadOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "catalogue:write"
+    ],
+    "implementationHash": "de0053bdd07fad6b",
+    "description": "A URL to upload a photo of an item to.",
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/items/request-item-photo-upload.function.ts",
+    "exportedName": "requestItemPhotoUpload",
+    "bodyStart": 30,
+    "bodyEnd": 37,
+    "contractHash": "c9ca9f3b3ef04644",
+    "inputHash": "e4492a72",
+    "outputHash": "8b0aca16",
+    "singletonServicesOnly": true
+  },
+  "saveItemPhoto": {
+    "pikkuFuncId": "saveItemPhoto",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "saveItemPhoto",
+    "services": {
+      "optimized": true,
+      "services": [
+        "kysely",
+        "content"
+      ]
+    },
+    "inputSchemaName": "SaveItemPhotoInput",
+    "outputSchemaName": "SaveItemPhotoOutput",
+    "inputs": [
+      "SaveItemPhotoInput"
+    ],
+    "outputs": [
+      "SaveItemPhotoOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "catalogue:write"
+    ],
+    "implementationHash": "1e01d14bcbe46a3f",
+    "description": "Show an uploaded photo on the item.",
+    "throws": [
+      {
+        "name": "NotFoundError"
+      }
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/items/save-item-photo.function.ts",
+    "exportedName": "saveItemPhoto",
+    "bodyStart": 22,
+    "bodyEnd": 38,
+    "contractHash": "98ec085794e9905a",
+    "inputHash": "7f924c7a",
+    "outputHash": "589e7183",
+    "singletonServicesOnly": true
+  },
   "updateItem": {
     "pikkuFuncId": "updateItem",
     "functionType": "user",

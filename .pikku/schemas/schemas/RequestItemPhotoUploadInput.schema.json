@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"itemId":{"type":"string"},"fileName":{"type":"string","minLength":1},"contentType":{"type":"string","enum":["image/jpeg","image/png","image/webp"]}},"required":["itemId","fileName","contentType"],"additionalProperties":false}

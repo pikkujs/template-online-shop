@@ -1371,6 +1371,18 @@
         "files": []
       }
     },
+    "#pikku/backends": {
+      "ContentBucket": {
+        "imports": 2,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/application-types.d.ts",
+          "packages/functions/src/lib/file-keys.ts"
+        ]
+      }
+    },
     "#pikku/channel": {
       "defineChannelRoutes": {
         "imports": 0,
@@ -1446,11 +1458,12 @@
     },
     "#pikku/db": {
       "DB": {
-        "imports": 2,
+        "imports": 3,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
+          "packages/functions/servers/start-shop.ts",
           "packages/functions/src/application-types.d.ts",
           "packages/functions/src/services.ts"
         ]
@@ -1788,7 +1801,7 @@
         "files": []
       },
       "pikkuFunc": {
-        "imports": 16,
+        "imports": 18,
         "seenIn": [
           "@project/functions"
         ],
@@ -1797,6 +1810,8 @@
           "packages/functions/src/functions/get-profile.function.ts",
           "packages/functions/src/functions/get-session.function.ts",
           "packages/functions/src/functions/items/create-item.function.ts",
+          "packages/functions/src/functions/items/request-item-photo-upload.function.ts",
+          "packages/functions/src/functions/items/save-item-photo.function.ts",
           "packages/functions/src/functions/items/update-item.function.ts",
           "packages/functions/src/functions/orders/cancel-order.function.ts",
           "packages/functions/src/functions/orders/create-order.function.ts",

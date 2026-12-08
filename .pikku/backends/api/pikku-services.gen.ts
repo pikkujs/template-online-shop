@@ -19,7 +19,7 @@ export const requiredSingletonServices = {
   'auditLog': false,
   'auth': true,
   'config': true,
-  'content': false,
+  'content': true,
   'coverageService': false,
   'credentialService': true,
   'deploymentService': false,
@@ -56,6 +56,6 @@ export const requiredWireServices = {
 } as const
 
 // Type exports
-export type RequiredSingletonServices = Required<Pick<SingletonServices, 'agentRunService' | 'agentRunState' | 'agentRunner' | 'agentStorage' | 'audit' | 'auth' | 'config' | 'credentialService' | 'emailService' | 'eventHub' | 'featureFlags' | 'incomingWebhookService' | 'kysely' | 'logger' | 'metaService' | 'queueService' | 'schedulerService' | 'schema' | 'scopeService' | 'secrets' | 'variables' | 'virtualUserRunStore' | 'virtualUserScheduleStore' | 'workflowRunService' | 'workflowService'>> & Partial<Omit<SingletonServices, 'agentRunService' | 'agentRunState' | 'agentRunner' | 'agentStorage' | 'audit' | 'auth' | 'config' | 'credentialService' | 'emailService' | 'eventHub' | 'featureFlags' | 'incomingWebhookService' | 'kysely' | 'logger' | 'metaService' | 'queueService' | 'schedulerService' | 'schema' | 'scopeService' | 'secrets' | 'variables' | 'virtualUserRunStore' | 'virtualUserScheduleStore' | 'workflowRunService' | 'workflowService'>>
+export type RequiredSingletonServices = Required<Pick<SingletonServices, 'agentRunService' | 'agentRunState' | 'agentRunner' | 'agentStorage' | 'audit' | 'auth' | 'config' | 'content' | 'credentialService' | 'emailService' | 'eventHub' | 'featureFlags' | 'incomingWebhookService' | 'kysely' | 'logger' | 'metaService' | 'queueService' | 'schedulerService' | 'schema' | 'scopeService' | 'secrets' | 'variables' | 'virtualUserRunStore' | 'virtualUserScheduleStore' | 'workflowRunService' | 'workflowService'>> & Partial<Omit<SingletonServices, 'agentRunService' | 'agentRunState' | 'agentRunner' | 'agentStorage' | 'audit' | 'auth' | 'config' | 'content' | 'credentialService' | 'emailService' | 'eventHub' | 'featureFlags' | 'incomingWebhookService' | 'kysely' | 'logger' | 'metaService' | 'queueService' | 'schedulerService' | 'schema' | 'scopeService' | 'secrets' | 'variables' | 'virtualUserRunStore' | 'virtualUserScheduleStore' | 'workflowRunService' | 'workflowService'>>
 
 export type RequiredWireServices = Partial<Services>

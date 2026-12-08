@@ -44,8 +44,10 @@ import { listVirtualUserSchedules } from '../../packages/functions/src/scaffold/
 import { notifyOrderShipped } from '../../packages/functions/src/wirings/shop.channel.js'
 import { onLowStock } from '../../packages/functions/src/functions/on-low-stock.function.js'
 import { removeFromBasket } from '../../packages/functions/src/functions/basket/remove-from-basket.function.js'
+import { requestItemPhotoUpload } from '../../packages/functions/src/functions/items/request-item-photo-upload.function.js'
 import { requestRestockAlert } from '../../packages/functions/src/functions/restock/request-restock-alert.function.js'
 import { runVirtualUser } from '../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
+import { saveItemPhoto } from '../../packages/functions/src/functions/items/save-item-photo.function.js'
 import { setVirtualUserSchedule } from '../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
 import { startCheckout } from '../../packages/functions/src/wirings/checkout.workflow.js'
 import { startExport } from '../../packages/functions/src/wirings/shop.queue.js'
@@ -96,8 +98,10 @@ addFunction('listVirtualUserSchedules', listVirtualUserSchedules)
 addFunction('notifyOrderShipped', notifyOrderShipped)
 addFunction('onLowStock', onLowStock)
 addFunction('removeFromBasket', removeFromBasket)
+addFunction('requestItemPhotoUpload', requestItemPhotoUpload)
 addFunction('requestRestockAlert', requestRestockAlert)
 addFunction('runVirtualUser', runVirtualUser)
+addFunction('saveItemPhoto', saveItemPhoto)
 addFunction('setVirtualUserSchedule', setVirtualUserSchedule)
 addFunction('startCheckout', startCheckout)
 addFunction('startExport', startExport)

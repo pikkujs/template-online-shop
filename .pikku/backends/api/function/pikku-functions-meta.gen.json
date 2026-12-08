@@ -257,6 +257,54 @@
     "singletonServicesOnly": true,
     "description": "List items, optionally filtered by category or search query."
   },
+  "requestItemPhotoUpload": {
+    "pikkuFuncId": "requestItemPhotoUpload",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "requestItemPhotoUpload",
+    "inputSchemaName": "RequestItemPhotoUploadInput",
+    "outputSchemaName": "RequestItemPhotoUploadOutput",
+    "inputs": [
+      "RequestItemPhotoUploadInput"
+    ],
+    "outputs": [
+      "RequestItemPhotoUploadOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "catalogue:write"
+    ],
+    "implementationHash": "de0053bdd07fad6b",
+    "contractHash": "c9ca9f3b3ef04644",
+    "inputHash": "e4492a72",
+    "outputHash": "8b0aca16",
+    "singletonServicesOnly": true
+  },
+  "saveItemPhoto": {
+    "pikkuFuncId": "saveItemPhoto",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "saveItemPhoto",
+    "inputSchemaName": "SaveItemPhotoInput",
+    "outputSchemaName": "SaveItemPhotoOutput",
+    "inputs": [
+      "SaveItemPhotoInput"
+    ],
+    "outputs": [
+      "SaveItemPhotoOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "catalogue:write"
+    ],
+    "implementationHash": "1e01d14bcbe46a3f",
+    "contractHash": "98ec085794e9905a",
+    "inputHash": "7f924c7a",
+    "outputHash": "589e7183",
+    "singletonServicesOnly": true
+  },
   "updateItem": {
     "pikkuFuncId": "updateItem",
     "functionType": "user",

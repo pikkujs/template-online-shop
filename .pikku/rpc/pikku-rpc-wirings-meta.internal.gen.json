@@ -13,6 +13,8 @@
   "getItem": "getItem@v2",
   "getItem@v2": "getItem@v2",
   "listItems": "listItems",
+  "requestItemPhotoUpload": "requestItemPhotoUpload",
+  "saveItemPhoto": "saveItemPhoto",
   "updateItem": "updateItem",
   "sendOrderConfirmation": "sendOrderConfirmation",
   "writeAuditEvent": "writeAuditEvent",

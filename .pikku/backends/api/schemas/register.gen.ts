@@ -363,6 +363,14 @@ import * as RemoveFromBasketInput from './schemas/RemoveFromBasketInput.schema.j
 addSchema('RemoveFromBasketInput', RemoveFromBasketInput)
 
 
+import * as RequestItemPhotoUploadInput from './schemas/RequestItemPhotoUploadInput.schema.json' with { type: 'json' }
+addSchema('RequestItemPhotoUploadInput', RequestItemPhotoUploadInput)
+
+
+import * as RequestItemPhotoUploadOutput from './schemas/RequestItemPhotoUploadOutput.schema.json' with { type: 'json' }
+addSchema('RequestItemPhotoUploadOutput', RequestItemPhotoUploadOutput)
+
+
 import * as RequestRestockAlertInput from './schemas/RequestRestockAlertInput.schema.json' with { type: 'json' }
 addSchema('RequestRestockAlertInput', RequestRestockAlertInput)
 
@@ -377,6 +385,14 @@ addSchema('RunVirtualUserInput', RunVirtualUserInput)
 
 import * as RunVirtualUserOutput from './schemas/RunVirtualUserOutput.schema.json' with { type: 'json' }
 addSchema('RunVirtualUserOutput', RunVirtualUserOutput)
+
+
+import * as SaveItemPhotoInput from './schemas/SaveItemPhotoInput.schema.json' with { type: 'json' }
+addSchema('SaveItemPhotoInput', SaveItemPhotoInput)
+
+
+import * as SaveItemPhotoOutput from './schemas/SaveItemPhotoOutput.schema.json' with { type: 'json' }
+addSchema('SaveItemPhotoOutput', SaveItemPhotoOutput)
 
 
 import * as SecretSchema_atlassianOAuth from './schemas/SecretSchema_atlassianOAuth.schema.json' with { type: 'json' }

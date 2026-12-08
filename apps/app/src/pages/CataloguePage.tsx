@@ -40,6 +40,7 @@ const NO_SHRINK = { flexShrink: 0 } as const
  * carries information every time it appears.
  */
 /** Same light-variant contrast shortfall as the other templates' status pills. */
+// @snippet start tr-param
 const stockBadge = (stock: number) => {
   const readable = { label: { color: STATUS_TEXT_COLOR } }
   if (stock === 0)
@@ -60,6 +61,7 @@ const stockBadge = (stock: number) => {
     </Badge>
   )
 }
+// @snippet end tr-param
 
 export const CataloguePage: FC = () => {
   useLocale()
@@ -147,6 +149,7 @@ export const CataloguePage: FC = () => {
       ) : (
         <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
           {catalogue.data?.items.map((item) => (
+            // @snippet start tr-card
             <Card key={item.itemId} withBorder radius="md" padding="lg">
               <Stack gap="xs" h="100%" justify="space-between">
                 <Stack gap={6}>
@@ -178,6 +181,7 @@ export const CataloguePage: FC = () => {
                 </Group>
               </Stack>
             </Card>
+            // @snippet end tr-card
           ))}
         </SimpleGrid>
       )}

@@ -1,7 +1,8 @@
 import type { TypedEmailService } from '@pikku/core/services'
 import type { EmailTemplateRef } from '@project/emails'
 import type { CoreServices, CoreSingletonServices, CoreConfig, CoreUserSession } from '@pikku/core/types'
-import type { AuditLog } from '@pikku/core/services'
+import type { AuditLog, ContentService } from '@pikku/core/services'
+import type { ContentBucket } from '#pikku/backends/api/content-buckets.gen.js'
 import type { Kysely } from 'kysely'
 import type { SQLiteKyselyWorkflowService } from '@pikku/kysely-sqlite'
 import type { DB } from '#pikku/db/schema.gen.js'
@@ -51,6 +52,10 @@ export interface SingletonServices extends CoreSingletonServices<Config> {
   // read as possibly-undefined and force needless `?.`/guards. A function with
   // `audit: true` ADDITIONALLY gets a kysely wrapped to capture every table write.
   auditLog: AuditLog
+  // @snippet start fi-service-type
+  // pikku dev hands it in; typed with the buckets in pikku.config.json
+  content: ContentService<ContentBucket>
+  // @snippet end fi-service-type
 }
 // @snippet end shopSingletonServicesType
 

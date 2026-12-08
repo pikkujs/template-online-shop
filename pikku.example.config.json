@@ -36,7 +36,8 @@
     "sizeLimit": "10mb",
     "buckets": [
       "shop"
-    ]
+    ],
+    "contentPath": "data/files"
   },
   "scaffold": {
     "pikkuDir": "packages/functions/src/scaffold",
@@ -45,7 +46,9 @@
     "workflow": true,
     "scenarios": true,
     "events": true,
-    "virtualUser": true
+    "virtualUser": true,
+    "analytics": true,
+    "otlpRuns": true
   },
   "scenarios": {
     "emailDomain": "actors.local"
@@ -160,5 +163,13 @@
       "agentRunner"
     ],
     "mangleIdentifiers": false
+  },
+  "clientFiles": {
+    "nextBackendFile": "apps/next/pikku-next.gen.ts"
+  },
+  "i18n": {
+    "ignore": [
+      "apps/app/src/dev-tools"
+    ]
   }
 }
