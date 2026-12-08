@@ -48,8 +48,8 @@ const EMAIL_LOCALES = {
   }
 } as const
 const EMAIL_PARTIALS = {
-  "layout": "<!doctype html>\n<html lang=\"{{locale}}\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{{subject}}</title>\n  </head>\n  <body\n    style=\"margin:0;padding:0;background:{{theme.colors.canvas}};font-family:{{theme.fonts.body}};\"\n  >\n    <div style=\"max-width: 560px; margin: 0 auto; padding: 32px 16px\">{{content}}</div>\n  </body>\n</html>\n",
-  "footer": "<p style=\"margin:32px 0 0;color:{{theme.colors.muted}};font-size:13px;line-height:1.6;\">\n  {{t.common.footer}}\n</p>\n"
+  "footer": "<p style=\"margin:32px 0 0;color:{{theme.colors.muted}};font-size:13px;line-height:1.6;\">\n  {{t.common.footer}}\n</p>\n",
+  "layout": "<!doctype html>\n<html lang=\"{{locale}}\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{{subject}}</title>\n  </head>\n  <body\n    style=\"margin:0;padding:0;background:{{theme.colors.canvas}};font-family:{{theme.fonts.body}};\"\n  >\n    <div style=\"max-width: 560px; margin: 0 auto; padding: 32px 16px\">{{content}}</div>\n  </body>\n</html>\n"
 } as const
 const EMAIL_TEMPLATES = {
   "confirm-email": {

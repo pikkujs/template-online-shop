@@ -18,11 +18,11 @@ import { executeCLI } from '@pikku/core/cli'
 
 export const wireAddonOverrides = () => {
   // @snippet start ea-addon-secret-override
-  // Maps the addon's own 'apiKey' secret onto a secret this app defines
+  // The addon reads STRIPE_SECRET_KEY; point it at a secret this app defines
   wireAddon({
     name: 'stripe',
     package: '@pikku/addon-stripe',
-    secretOverrides: { apiKey: 'STRIPE_SECRET_KEY' },
+    secretOverrides: { STRIPE_SECRET_KEY: 'SHOP_STRIPE_KEY' },
   })
   // @snippet end ea-addon-secret-override
 }

@@ -1,6 +1,7 @@
 import { wireChannel, pikkuChannelConnectionFunc, pikkuChannelDisconnectionFunc } from '#pikku/channel/pikku-channel-types.gen.js'
 import { z } from 'zod'
 import { pikkuFunc, pikkuRemoteChannelFunc, pikkuSubscribeFunc } from '#pikku/function'
+import { isOrderOwner } from './shop.security.js'
 
 export const onConnect = pikkuChannelConnectionFunc(
   async ({ logger }, _, { channel }) => {
@@ -16,9 +17,11 @@ export const onDisconnect = pikkuChannelDisconnectionFunc(
 
 // @snippet start orderStatusChannel
 // @snippet start wireChannel
-// The function returns the topic the connection should follow. A channel leaves
-// its topics when it disconnects.
+// The function returns the topic, so a client can only follow an order the
+// permission lets it see. A channel leaves its topics when it disconnects.
 export const subscribeToOrder = pikkuSubscribeFunc<{ orderId: string }, `order:${string}`>({
+  scopes: ['orders:read'],
+  permissions: { owner: isOrderOwner },
   func: async (_services, { orderId }) => `order:${orderId}`,
 })
 // @snippet end wireChannel

@@ -1330,7 +1330,17 @@
     "subscribe": {
       "topicPattern": "order:${string}"
     },
-    "implementationHash": "ddfe9c63121cfd90",
+    "scopes": [
+      "orders:read"
+    ],
+    "implementationHash": "3882e011f55cb8f0",
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      }
+    ],
     "contractHash": "6c1a0599419b430f",
     "inputHash": "e6f7c708",
     "outputHash": "c05b28c7",

@@ -17,6 +17,9 @@ import { useLocale } from '@/i18n/config'
  * cannot be built against as shipped. Worth fixing upstream; in the meantime
  * the wire protocol is a JSON action and needs no client at all.
  *
+ * It subscribes to nothing: `subscribeToOrder` only lets a customer follow their
+ * own order, and this panel has no order of its own.
+ *
  * Renders payloads verbatim. The point of the panel is that the connection is
  * real and events arrive, not that this template knows what each one means.
  */
@@ -34,11 +37,7 @@ export const LiveFeed: FC = () => {
       return
     }
 
-    socket.addEventListener('open', () => {
-      setConnected(true)
-      // `subscribeToOrder` is the action that subscribes this channel to the event hub.
-      socket.send(JSON.stringify({ action: 'subscribeToOrder', orderId: '' }))
-    })
+    socket.addEventListener('open', () => setConnected(true))
     socket.addEventListener('message', (event) => {
       setEvents((previous) => [String(event.data), ...previous].slice(0, 8))
     })
