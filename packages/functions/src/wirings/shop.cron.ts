@@ -17,7 +17,7 @@ const timingMiddleware = pikkuMiddleware(async ({ logger }, _data, next) => {
 // @snippet start wireScheduler
 wireScheduler({
   name: 'dailySalesReport',
-  schedule: '0 6 * * *',   // 06:00 UTC every day
+  schedule: '0 6 * * *',   // 06:00 every day, server time
   func: dailySalesReport,
   middleware: [timingMiddleware],
 })
@@ -25,7 +25,7 @@ wireScheduler({
 
 wireScheduler({
   name: 'cleanupAbandonedBaskets',
-  schedule: '0 3 * * *',   // 03:00 UTC every day
+  schedule: '0 3 * * *',   // 03:00 every day, server time
   func: cleanupAbandonedBaskets,
 })
 // @snippet end wireScheduler

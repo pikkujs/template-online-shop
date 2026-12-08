@@ -14,6 +14,18 @@
     "**/dist/**"
   ],
   "emailTemplatesDir": "emails",
+  "cli": {
+    "entrypoints": {
+      "shop": [
+        "packages/functions/bin/shop.gen.ts",
+        {
+          "type": "channel",
+          "wirePath": "packages/functions/src/wirings/shop-cli.gen.ts",
+          "path": "packages/functions/bin/shop-remote.gen.ts"
+        }
+      ]
+    }
+  },
   "schema": {
     "supportsImportAttributes": true
   },
@@ -72,6 +84,9 @@
               ]
             }
           ]
+        },
+        "embed": {
+          "seed": "db/sqlite-dev-seed.sql"
         }
       }
     },
@@ -123,7 +138,10 @@
   "frontends": {
     "app": {
       "cwd": "apps/app",
-      "deploy": false
+      "deploy": false,
+      "native": {
+        "bundleServer": true
+      }
     }
   },
   "allowShadowedServices": [
@@ -140,6 +158,7 @@
     "target": "serverless",
     "serverlessIncompatible": [
       "agentRunner"
-    ]
+    ],
+    "mangleIdentifiers": false
   }
 }

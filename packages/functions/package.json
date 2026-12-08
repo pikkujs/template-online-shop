@@ -28,9 +28,12 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@pikku/aws-services": "^0.12.19",
     "@pikku/deploy-standalone": "^0.12.36",
+    "@pikku/gateway-slack": "^0.12.10",
     "@pikku/jose": "^0.12.11",
+    "@pikku/kysely-postgres": "^0.12.33",
     "@pikku/playwright": "^0.12.91",
     "@pikku/test": "^0.12.1",
+    "@pikku/websocket": "^0.12.7",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2"

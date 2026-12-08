@@ -30,8 +30,10 @@ type Props = { orderId: string }
  */
 export const OrderPage: FC<Props> = ({ orderId }) => {
   useLocale()
+  // @snippet start ft-rpc-react
   const order = usePikkuQuery('getOrder', { orderId })
   const cancelOrder = usePikkuMutation('cancelOrder')
+  // @snippet end ft-rpc-react
   // Refunding is a different act from cancelling: cancelling stops an order that
   // has not shipped, refunding returns money for one that has. The workflow
   // behind this — check eligibility, then issue — existed in full and had no way
