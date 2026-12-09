@@ -10,6 +10,7 @@ import type { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import type { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
 import type { auth } from './auth.js'
 
+// @snippet start shopUserSession
 export interface UserSession extends CoreUserSession {
   userId: string
   /**
@@ -21,6 +22,7 @@ export interface UserSession extends CoreUserSession {
   /** The user's language, for anything the server writes for them. */
   locale?: string
 }
+// @snippet end shopUserSession
 
 export interface Config extends CoreConfig {
   port: number
