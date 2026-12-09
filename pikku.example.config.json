@@ -48,7 +48,8 @@
     "events": true,
     "virtualUser": true,
     "analytics": true,
-    "otlpRuns": true
+    "otlpRuns": true,
+    "meshRpc": true
   },
   "scenarios": {
     "emailDomain": "actors.local"
@@ -171,5 +172,21 @@
     "ignore": [
       "apps/app/src/dev-tools"
     ]
+  },
+  "openAPI": {
+    "outputFile": "openapi.yml",
+    "additionalInfo": {
+      "info": {
+        "title": "Shop API",
+        "version": "1.0.0",
+        "description": "The shop’s HTTP routes."
+      },
+      "servers": [
+        {
+          "url": "https://shop.example.com/api",
+          "description": "Production"
+        }
+      ]
+    }
   }
 }

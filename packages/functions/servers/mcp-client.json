@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "shop": {
+      "command": "bun",
+      "args": ["packages/functions/servers/mcp-stdio.ts"],
+      "cwd": "/path/to/shop"
+    }
+  }
+}
