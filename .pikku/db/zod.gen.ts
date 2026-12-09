@@ -555,6 +555,8 @@ export const OrderZ = z.object({
   shippingAddress: z.string().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
+  damagePhotoKey: z.string().nullable(),
+  damagePhotoType: z.string().nullable(),
 })
 
 export const OrderInsertZ = z.object({
@@ -565,6 +567,8 @@ export const OrderInsertZ = z.object({
   shippingAddress: z.string().nullable(),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
+  damagePhotoKey: z.string().nullable(),
+  damagePhotoType: z.string().nullable(),
 })
 
 export const OrderPatchZ = OrderZ.partial()

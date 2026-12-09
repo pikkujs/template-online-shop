@@ -1,1 +1,14 @@
-{}
+{
+  "receipt-signing": {
+    "name": "receipt-signing",
+    "displayName": "Receipt signing",
+    "description": "Signs order receipts",
+    "algorithm": "ed25519",
+    "purpose": "signing",
+    "rotationPeriod": "90day",
+    "verifyGrace": "1day",
+    "signedLifetime": "1h",
+    "scope": "deployment",
+    "signedFormat": "domain"
+  }
+}

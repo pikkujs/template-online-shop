@@ -1,0 +1,25 @@
+{
+  "name": "nightlyHousekeeping",
+  "pikkuFuncId": "nightlyHousekeeping",
+  "source": "graph",
+  "auth": false,
+  "nodes": {
+    "sweep": {
+      "nodeId": "sweep",
+      "rpcName": "cleanupAbandonedBaskets",
+      "input": {},
+      "next": "report",
+      "stepHash": "90b492c64270"
+    },
+    "report": {
+      "nodeId": "report",
+      "rpcName": "dailySalesReport",
+      "input": {},
+      "stepHash": "05d352e2eb5f"
+    }
+  },
+  "entryNodeIds": [
+    "sweep"
+  ],
+  "graphHash": "360d73e6d9af"
+}

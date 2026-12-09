@@ -1,8 +1,14 @@
-import { wireChannel, pikkuChannelConnectionFunc, pikkuChannelDisconnectionFunc } from '#pikku/channel/pikku-channel-types.gen.js'
+import {
+  defineChannelRoutes,
+  wireChannel,
+  pikkuChannelConnectionFunc,
+  pikkuChannelDisconnectionFunc,
+} from '#pikku/channel/pikku-channel-types.gen.js'
 import { z } from 'zod'
 import { pikkuFunc, pikkuRemoteChannelFunc, pikkuSubscribeFunc } from '#pikku/function'
 import { isOrderOwner } from './shop.security.js'
 
+// @snippet start channelLifecycle
 export const onConnect = pikkuChannelConnectionFunc(
   async ({ logger }, _, { channel }) => {
     logger.info({ event: 'ws_connected', channelId: channel.channelId })
@@ -14,6 +20,7 @@ export const onDisconnect = pikkuChannelDisconnectionFunc(
     logger.info({ event: 'ws_disconnected', channelId: channel.channelId })
   }
 )
+// @snippet end channelLifecycle
 
 // @snippet start orderStatusChannel
 // @snippet start wireChannel
@@ -35,9 +42,11 @@ wireChannel({
   onConnect,
   onDisconnect,
   onMessageWiring: {
-    type: {
+    // @snippet start channelRoutes
+    type: defineChannelRoutes({
       subscribe: subscribeToOrder,
-    },
+    }),
+    // @snippet end channelRoutes
   },
 })
 // @snippet end channelWiring

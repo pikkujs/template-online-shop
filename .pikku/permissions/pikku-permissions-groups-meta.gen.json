@@ -1,5 +1,25 @@
 {
   "definitions": {
+    "fileKeyIsUnderOrder": {
+      "services": {
+        "optimized": true,
+        "services": []
+      },
+      "sourceFile": "packages/functions/src/functions/media/damage-photo.permission.ts",
+      "position": 317,
+      "exportedName": "fileKeyIsUnderOrder"
+    },
+    "fileKeyIsStored": {
+      "services": {
+        "optimized": true,
+        "services": [
+          "content"
+        ]
+      },
+      "sourceFile": "packages/functions/src/functions/media/damage-photo.permission.ts",
+      "position": 497,
+      "exportedName": "fileKeyIsStored"
+    },
     "isThreadOwner": {
       "services": {
         "optimized": true,
@@ -23,7 +43,7 @@
         "services": []
       },
       "sourceFile": "packages/functions/src/wirings/shop.security.ts",
-      "position": 127,
+      "position": 181,
       "exportedName": "isAuthenticated",
       "requiresData": false
     },
@@ -41,8 +61,35 @@
         ]
       },
       "sourceFile": "packages/functions/src/wirings/shop.security.ts",
-      "position": 319,
+      "position": 373,
       "exportedName": "isOrderOwner"
+    },
+    "hasProfileRole": {
+      "services": {
+        "optimized": true,
+        "services": []
+      },
+      "wires": {
+        "optimized": true,
+        "wires": [
+          "session"
+        ]
+      },
+      "sourceFile": "packages/functions/src/wirings/shop.security.ts",
+      "position": 795,
+      "exportedName": "hasProfileRole",
+      "factory": true
+    },
+    "global:permission:packages/functions/src/wirings/shop.security.ts:1064": {
+      "services": {
+        "optimized": true,
+        "services": []
+      },
+      "sourceFile": "packages/functions/src/wirings/shop.security.ts",
+      "position": 1064,
+      "exportedName": null,
+      "requiresData": false,
+      "skipWithoutSession": true
     }
   }
 }

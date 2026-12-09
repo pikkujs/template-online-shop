@@ -1,1 +1,6 @@
-{}
+{
+  "low-stock": {
+    "name": "low-stock",
+    "pikkuFuncId": "warehouseStockFeed"
+  }
+}

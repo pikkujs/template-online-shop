@@ -1,0 +1,35 @@
+{
+  "name": "refundOrderWorkflow",
+  "pikkuFuncId": "refundOrderWorkflow",
+  "source": "complex",
+  "title": "Refund Order",
+  "tags": [
+    "orders"
+  ],
+  "nodes": {
+    "Read the order": {
+      "nodeId": "Read the order",
+      "rpcName": "getOrder",
+      "stepName": "Read the order",
+      "next": "Restock ${item.itemId}",
+      "stepHash": "aa86920d5c49"
+    },
+    "Restock ${item.itemId}": {
+      "nodeId": "Restock ${item.itemId}",
+      "rpcName": "onLowStock",
+      "stepName": "Restock ${item.itemId}",
+      "next": "Cancel the order",
+      "stepHash": "e04651d903fd"
+    },
+    "Cancel the order": {
+      "nodeId": "Cancel the order",
+      "rpcName": "cancelOrder",
+      "stepName": "Cancel the order",
+      "stepHash": "e4c641b81cfd"
+    }
+  },
+  "entryNodeIds": [
+    "Read the order"
+  ],
+  "graphHash": "cca159958cc4"
+}

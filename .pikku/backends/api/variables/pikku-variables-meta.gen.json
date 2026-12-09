@@ -92,5 +92,14 @@
     "variableId": "BETTER_AUTH_URL",
     "schema": "VariableSchema_betterAuthUrl",
     "sourceFile": "packages/functions/src/wirings/shop.variable.ts"
+  },
+  "warehouseFeedUrl": {
+    "name": "warehouseFeedUrl",
+    "displayName": "Warehouse Feed URL",
+    "description": "Server-sent-events endpoint the warehouse pushes stock movements to. Leave unset to run without the feed.",
+    "variableId": "WAREHOUSE_FEED_URL",
+    "schema": "VariableSchema_warehouseFeedUrl",
+    "optional": true,
+    "sourceFile": "packages/functions/src/wirings/shop.variable.ts"
   }
 }

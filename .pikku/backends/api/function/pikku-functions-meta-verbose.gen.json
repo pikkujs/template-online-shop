@@ -381,6 +381,39 @@
     "outputHash": "4dfde5cb",
     "singletonServicesOnly": true
   },
+  "listItemRows": {
+    "pikkuFuncId": "listItemRows",
+    "functionType": "user",
+    "funcWrapper": "pikkuListFunc",
+    "sessionless": true,
+    "name": "listItemRows",
+    "services": {
+      "optimized": true,
+      "services": [
+        "kysely"
+      ]
+    },
+    "inputSchemaName": "ListItemRowsInput",
+    "outputSchemaName": "ListItemRowsOutput",
+    "inputs": [
+      "ListItemRowsInput"
+    ],
+    "outputs": [
+      "ListItemRowsOutput"
+    ],
+    "expose": true,
+    "implementationHash": "dc11f13792fcd542",
+    "description": "Catalogue rows in the standard list shape (rows + cursor).",
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/items/list-item-rows.function.ts",
+    "exportedName": "listItemRows",
+    "bodyStart": 12,
+    "bodyEnd": 34,
+    "contractHash": "17811704d1cb4b61",
+    "inputHash": "3e4e9c97",
+    "outputHash": "b9ddc41f",
+    "singletonServicesOnly": true
+  },
   "listItems": {
     "pikkuFuncId": "listItems",
     "functionType": "user",
@@ -524,6 +557,194 @@
     "contractHash": "925b1428502fd7ca",
     "inputHash": "04f0ce98",
     "outputHash": "b58dfe42",
+    "singletonServicesOnly": true
+  },
+  "describeDamagePhoto": {
+    "pikkuFuncId": "describeDamagePhoto",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "describeDamagePhoto",
+    "services": {
+      "optimized": true,
+      "services": [
+        "kysely",
+        "content"
+      ]
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "rpc",
+        "session"
+      ]
+    },
+    "inputSchemaName": "DescribeDamagePhotoInput",
+    "outputSchemaName": "DescribeDamagePhotoOutput",
+    "inputs": [
+      "DescribeDamagePhotoInput"
+    ],
+    "outputs": [
+      "DescribeDamagePhotoOutput"
+    ],
+    "expose": true,
+    "implementationHash": "2d6ec3a20516187f",
+    "description": "Ask the assistant what is wrong with the item in a damage photo.",
+    "throws": [
+      {
+        "name": "NotFoundError"
+      }
+    ],
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      }
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/media/describe-damage-photo.function.ts",
+    "exportedName": "describeDamagePhoto",
+    "bodyStart": 19,
+    "bodyEnd": 44,
+    "contractHash": "24b0f4c4cdb70d75",
+    "inputHash": "369157c4",
+    "outputHash": "0f06d41b",
+    "singletonServicesOnly": true
+  },
+  "getDamagePhotoUrl": {
+    "pikkuFuncId": "getDamagePhotoUrl",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "getDamagePhotoUrl",
+    "services": {
+      "optimized": true,
+      "services": [
+        "kysely",
+        "content"
+      ]
+    },
+    "inputSchemaName": "GetDamagePhotoUrlInput",
+    "outputSchemaName": "GetDamagePhotoUrlOutput",
+    "inputs": [
+      "GetDamagePhotoUrlInput"
+    ],
+    "outputs": [
+      "GetDamagePhotoUrlOutput"
+    ],
+    "expose": true,
+    "readonly": true,
+    "implementationHash": "a872fc14aef97cbf",
+    "description": "A short-lived URL for the damage photo on an order.",
+    "throws": [
+      {
+        "name": "NotFoundError"
+      }
+    ],
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      }
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/media/get-damage-photo-url.function.ts",
+    "exportedName": "getDamagePhotoUrl",
+    "bodyStart": 21,
+    "bodyEnd": 33,
+    "contractHash": "7bf8cecdc7ec4544",
+    "inputHash": "c688f253",
+    "outputHash": "c739deb1",
+    "singletonServicesOnly": true
+  },
+  "requestDamagePhotoUpload": {
+    "pikkuFuncId": "requestDamagePhotoUpload",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "requestDamagePhotoUpload",
+    "services": {
+      "optimized": true,
+      "services": [
+        "content"
+      ]
+    },
+    "inputSchemaName": "RequestDamagePhotoUploadInput",
+    "outputSchemaName": "RequestDamagePhotoUploadOutput",
+    "inputs": [
+      "RequestDamagePhotoUploadInput"
+    ],
+    "outputs": [
+      "RequestDamagePhotoUploadOutput"
+    ],
+    "expose": true,
+    "implementationHash": "ccdf85a632a373a4",
+    "description": "A URL the shopper can upload a photo of a damaged item to.",
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      }
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/media/request-damage-photo-upload.function.ts",
+    "exportedName": "requestDamagePhotoUpload",
+    "bodyStart": 31,
+    "bodyEnd": 34,
+    "contractHash": "488169f38b845805",
+    "inputHash": "429f0010",
+    "outputHash": "6fdfb3d1",
+    "singletonServicesOnly": true
+  },
+  "saveDamagePhoto": {
+    "pikkuFuncId": "saveDamagePhoto",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "saveDamagePhoto",
+    "services": {
+      "optimized": true,
+      "services": [
+        "kysely"
+      ]
+    },
+    "inputSchemaName": "SaveDamagePhotoInput",
+    "outputSchemaName": null,
+    "inputs": [
+      "SaveDamagePhotoInput"
+    ],
+    "outputs": [],
+    "expose": true,
+    "implementationHash": "354c72592162b1d8",
+    "description": "Record the uploaded damage photo against the order.",
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      },
+      {
+        "type": "wire",
+        "name": "fileKeyIsUnderOrder",
+        "inline": false
+      },
+      {
+        "type": "wire",
+        "name": "fileKeyIsStored",
+        "inline": false
+      }
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/media/save-damage-photo.function.ts",
+    "exportedName": "saveDamagePhoto",
+    "bodyStart": 24,
+    "bodyEnd": 32,
+    "contractHash": "d911823724ca4af2",
+    "inputHash": "11dd98fd",
+    "outputHash": "e609403e",
     "singletonServicesOnly": true
   },
   "sendOrderConfirmation": {
@@ -711,7 +932,8 @@
       "services": [
         "kysely",
         "queueService",
-        "audit"
+        "audit",
+        "analytics"
       ]
     },
     "wires": {
@@ -733,13 +955,13 @@
       "CreateOrderOutput"
     ],
     "expose": true,
-    "implementationHash": "20b60a218ab6b6b0",
+    "implementationHash": "065c360598ab5af5",
     "description": "Create an order from a basket and charge via the fake payment provider.",
     "isDirectFunction": false,
     "sourceFile": "packages/functions/src/functions/orders/create-order.function.ts",
     "exportedName": "createOrder",
     "bodyStart": 34,
-    "bodyEnd": 136,
+    "bodyEnd": 145,
     "contractHash": "a5be481b778a1d8b",
     "inputHash": "165ef10b",
     "outputHash": "de346d00",
@@ -885,6 +1107,110 @@
     "contractHash": "44759267c6776624",
     "inputHash": "3f6d3497",
     "outputHash": "ad3bf0ec",
+    "singletonServicesOnly": true
+  },
+  "requestRefund": {
+    "pikkuFuncId": "requestRefund",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "requestRefund",
+    "services": {
+      "optimized": true,
+      "services": [
+        "kysely",
+        "logger"
+      ]
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "session",
+        "rpc"
+      ]
+    },
+    "inputSchemaName": "RequestRefundInput",
+    "outputSchemaName": "RequestRefundOutput",
+    "inputs": [
+      "RequestRefundInput"
+    ],
+    "outputs": [
+      "RequestRefundOutput"
+    ],
+    "expose": true,
+    "implementationHash": "0832426576500eb8",
+    "description": "Ask for a refund on an order.",
+    "throws": [
+      {
+        "name": "NotFoundError"
+      }
+    ],
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      },
+      {
+        "type": "wire",
+        "name": "hasProfileRole",
+        "inline": false
+      }
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/orders/request-refund.function.ts",
+    "exportedName": "requestRefund",
+    "bodyStart": 27,
+    "bodyEnd": 35,
+    "startsWorkflows": [
+      "refundWorkflow"
+    ],
+    "contractHash": "e1c6fa8aa6a9607e",
+    "inputHash": "9afc4c31",
+    "outputHash": "423a9b8d",
+    "singletonServicesOnly": true
+  },
+  "streamOrderPreparation": {
+    "pikkuFuncId": "streamOrderPreparation",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "streamOrderPreparation",
+    "services": {
+      "optimized": true,
+      "services": [
+        "kysely"
+      ]
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "session",
+        "channel"
+      ]
+    },
+    "inputSchemaName": "StreamOrderPreparationInput",
+    "outputSchemaName": "StreamOrderPreparationOutput",
+    "inputs": [
+      "StreamOrderPreparationInput"
+    ],
+    "outputs": [
+      "StreamOrderPreparationOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "orders:read"
+    ],
+    "implementationHash": "c7f35045580cb9cc",
+    "description": "Watch an order being picked, line by line.",
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/orders/stream-order-preparation.function.ts",
+    "exportedName": "streamOrderPreparation",
+    "bodyStart": 28,
+    "bodyEnd": 68,
+    "contractHash": "6950a51faf4325e2",
+    "inputHash": "ab7ad423",
+    "outputHash": "a8a928ae",
     "singletonServicesOnly": true
   },
   "recordAnalyticsEvents": {
@@ -1096,6 +1422,71 @@
     "contractHash": "297e148458b7a0a9",
     "inputHash": "02abc633",
     "outputHash": "752e3171",
+    "singletonServicesOnly": true
+  },
+  "warehouseStockFeed": {
+    "pikkuFuncId": "warehouseStockFeed",
+    "functionType": "user",
+    "funcWrapper": "pikkuTriggerFunc",
+    "sessionless": true,
+    "name": "warehouseStockFeed",
+    "services": {
+      "optimized": true,
+      "services": [
+        "logger",
+        "variables"
+      ]
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "trigger"
+      ]
+    },
+    "inputSchemaName": "WarehouseStockFeedInput",
+    "outputSchemaName": "WarehouseStockFeedOutput",
+    "inputs": [
+      "WarehouseStockFeedInput"
+    ],
+    "outputs": [
+      "WarehouseStockFeedOutput"
+    ],
+    "implementationHash": "059630e1a22a0c98",
+    "isDirectFunction": true,
+    "sourceFile": "packages/functions/src/functions/warehouse-stock-feed.function.ts",
+    "exportedName": "warehouseStockFeed",
+    "bodyStart": 14,
+    "bodyEnd": 52,
+    "contractHash": "fb4752ab08519815",
+    "inputHash": "61d729ff",
+    "outputHash": "b522b091",
+    "singletonServicesOnly": true
+  },
+  "warehouseWebhookReceive": {
+    "pikkuFuncId": "warehouseWebhookReceive",
+    "functionType": "user",
+    "funcWrapper": "pikkuWebhookReceive",
+    "sessionless": true,
+    "name": "warehouseWebhookReceive",
+    "services": {
+      "optimized": true,
+      "services": []
+    },
+    "inputSchemaName": null,
+    "outputSchemaName": "WarehouseWebhookReceiveOutput",
+    "inputs": [],
+    "outputs": [
+      "WarehouseWebhookReceiveOutput"
+    ],
+    "auth": false,
+    "webhookReceive": true,
+    "implementationHash": "1ab9204181c26932",
+    "description": "Read a warehouse webhook into trigger events",
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/functions/warehouse-webhook-receive.function.ts",
+    "exportedName": "warehouseWebhookReceive",
+    "bodyStart": 14,
+    "bodyEnd": 15,
     "singletonServicesOnly": true
   },
   "agentCaller": {
@@ -2429,6 +2820,213 @@
     "outputHash": "51d8e912",
     "singletonServicesOnly": true
   },
+  "refundApprovalWorkflow": {
+    "pikkuFuncId": "refundApprovalWorkflow",
+    "functionType": "user",
+    "funcWrapper": "pikkuWorkflowFunc",
+    "sessionless": false,
+    "name": "refundApprovalWorkflow",
+    "services": {
+      "optimized": true,
+      "services": []
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "workflow"
+      ]
+    },
+    "inputSchemaName": "RefundApprovalWorkflowInput",
+    "outputSchemaName": "RefundApprovalWorkflowOutput",
+    "inputs": [
+      "RefundApprovalWorkflowInput"
+    ],
+    "outputs": [
+      "RefundApprovalWorkflowOutput"
+    ],
+    "implementationHash": "75ffa5fec31837df",
+    "title": "Refund Approval",
+    "tags": [
+      "orders"
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/wirings/refund-approval.workflow.ts",
+    "exportedName": "refundApprovalWorkflow",
+    "bodyStart": 28,
+    "bodyEnd": 46,
+    "contractHash": "f7f71cc26cd77e4a",
+    "inputHash": "b656c606",
+    "outputHash": "681095f6",
+    "singletonServicesOnly": true
+  },
+  "startRefundApproval": {
+    "pikkuFuncId": "startRefundApproval",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "startRefundApproval",
+    "services": {
+      "optimized": true,
+      "services": []
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "rpc"
+      ]
+    },
+    "inputSchemaName": "StartRefundApprovalInput",
+    "outputSchemaName": "StartRefundApprovalOutput",
+    "inputs": [
+      "StartRefundApprovalInput"
+    ],
+    "outputs": [
+      "StartRefundApprovalOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "orders:refund"
+    ],
+    "implementationHash": "6d0cc5ba036394dc",
+    "description": "Send a refund to a manager for approval.",
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/wirings/refund-approval.workflow.ts",
+    "exportedName": "startRefundApproval",
+    "bodyStart": 57,
+    "bodyEnd": 57,
+    "startsWorkflows": [
+      "refundApprovalWorkflow"
+    ],
+    "contractHash": "0b5afb8e47534934",
+    "inputHash": "67779c10",
+    "outputHash": "4f90a934",
+    "singletonServicesOnly": true
+  },
+  "answerRefundApproval": {
+    "pikkuFuncId": "answerRefundApproval",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "answerRefundApproval",
+    "services": {
+      "optimized": true,
+      "services": [
+        "workflowService"
+      ]
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "session"
+      ]
+    },
+    "inputSchemaName": "AnswerRefundApprovalInput",
+    "outputSchemaName": "AnswerRefundApprovalOutput",
+    "inputs": [
+      "AnswerRefundApprovalInput"
+    ],
+    "outputs": [
+      "AnswerRefundApprovalOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "orders:refund"
+    ],
+    "implementationHash": "9e407117e57d0242",
+    "description": "Approve or decline a refund waiting on a manager.",
+    "throws": [
+      {
+        "name": "MissingServiceError"
+      }
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/wirings/refund-approval.workflow.ts",
+    "exportedName": "answerRefundApproval",
+    "bodyStart": 78,
+    "bodyEnd": 87,
+    "contractHash": "647211f26b153f73",
+    "inputHash": "b7e3d13b",
+    "outputHash": "faf1b013",
+    "singletonServicesOnly": true
+  },
+  "listRefundsAwaitingApproval": {
+    "pikkuFuncId": "listRefundsAwaitingApproval",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "listRefundsAwaitingApproval",
+    "services": {
+      "optimized": true,
+      "services": [
+        "workflowRunService"
+      ]
+    },
+    "inputSchemaName": null,
+    "outputSchemaName": "ListRefundsAwaitingApprovalOutput",
+    "inputs": [],
+    "outputs": [
+      "ListRefundsAwaitingApprovalOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "orders:refund"
+    ],
+    "implementationHash": "ed1da6786141571a",
+    "description": "List the refunds waiting on a manager.",
+    "throws": [
+      {
+        "name": "MissingServiceError"
+      }
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/wirings/refund-approval.workflow.ts",
+    "exportedName": "listRefundsAwaitingApproval",
+    "bodyStart": 111,
+    "bodyEnd": 136,
+    "contractHash": "d4b4ab844d35c840",
+    "inputHash": "0529bc22",
+    "outputHash": "43d78485",
+    "singletonServicesOnly": true
+  },
+  "refundOrderWorkflow": {
+    "pikkuFuncId": "refundOrderWorkflow",
+    "functionType": "user",
+    "funcWrapper": "pikkuWorkflowComplexFunc",
+    "sessionless": false,
+    "name": "refundOrderWorkflow",
+    "services": {
+      "optimized": true,
+      "services": []
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "workflow"
+      ]
+    },
+    "inputSchemaName": "RefundOrderWorkflowInput",
+    "outputSchemaName": "RefundOrderWorkflowOutput",
+    "inputs": [
+      "RefundOrderWorkflowInput"
+    ],
+    "outputs": [
+      "RefundOrderWorkflowOutput"
+    ],
+    "implementationHash": "c3da0779ab8dd0c4",
+    "title": "Refund Order",
+    "tags": [
+      "orders"
+    ],
+    "isDirectFunction": false,
+    "sourceFile": "packages/functions/src/wirings/refund.workflow.ts",
+    "exportedName": "refundOrderWorkflow",
+    "bodyStart": 19,
+    "bodyEnd": 31,
+    "contractHash": "dc2c370e03e126b6",
+    "inputHash": "4ea47562",
+    "outputHash": "ec996628",
+    "singletonServicesOnly": true
+  },
   "onConnect": {
     "pikkuFuncId": "onConnect",
     "functionType": "user",
@@ -2455,8 +3053,8 @@
     "isDirectFunction": true,
     "sourceFile": "packages/functions/src/wirings/shop.channel.ts",
     "exportedName": "onConnect",
-    "bodyStart": 8,
-    "bodyEnd": 8,
+    "bodyStart": 14,
+    "bodyEnd": 14,
     "contractHash": "bb33d053aba472f8",
     "inputHash": "d50f122e",
     "outputHash": "ec9ebad4",
@@ -2488,8 +3086,8 @@
     "isDirectFunction": true,
     "sourceFile": "packages/functions/src/wirings/shop.channel.ts",
     "exportedName": "onDisconnect",
-    "bodyStart": 14,
-    "bodyEnd": 14,
+    "bodyStart": 20,
+    "bodyEnd": 20,
     "contractHash": "43619d59be3869e2",
     "inputHash": "e784dc94",
     "outputHash": "af0b48e4",
@@ -2530,8 +3128,8 @@
     "isDirectFunction": false,
     "sourceFile": "packages/functions/src/wirings/shop.channel.ts",
     "exportedName": "subscribeToOrder",
-    "bodyStart": 25,
-    "bodyEnd": 25,
+    "bodyStart": 32,
+    "bodyEnd": 32,
     "contractHash": "6c1a0599419b430f",
     "inputHash": "e6f7c708",
     "outputHash": "c05b28c7",
@@ -2560,8 +3158,8 @@
     "isDirectFunction": false,
     "sourceFile": "packages/functions/src/wirings/shop.channel.ts",
     "exportedName": "notifyOrderShipped",
-    "bodyStart": 50,
-    "bodyEnd": 56,
+    "bodyStart": 59,
+    "bodyEnd": 65,
     "contractHash": "577e6d7e156d1c65",
     "inputHash": "606cab48",
     "outputHash": "4094c392",
@@ -2931,6 +3529,31 @@
     "contractHash": "dc87e6cdd677af16",
     "inputHash": "715384bb",
     "outputHash": "2d0e7bc2"
+  },
+  "http:post:/webhooks/warehouse": {
+    "pikkuFuncId": "http:post:/webhooks/warehouse",
+    "functionType": "inline",
+    "name": "/webhooks/warehouse",
+    "services": {
+      "optimized": false,
+      "services": []
+    },
+    "inputSchemaName": "HttpPostWebhooksWarehouseInput",
+    "outputSchemaName": "unknown",
+    "inputs": [
+      "HttpPostWebhooksWarehouseInput"
+    ],
+    "outputs": [
+      "unknown"
+    ],
+    "sourceFile": ".pikku/webhooks/pikku-webhook-sources.gen.ts",
+    "tags": [
+      "pikku"
+    ],
+    "sessionless": true,
+    "contractHash": "dd108b7557fc9661",
+    "inputHash": "ddf39b85",
+    "outputHash": "fdcb5797"
   },
   "queue:pikku-incoming-webhooks": {
     "pikkuFuncId": "queue:pikku-incoming-webhooks",

@@ -14,5 +14,9 @@
   "low-stock": {
     "pikkuFuncId": "onLowStock",
     "name": "low-stock"
+  },
+  "warehouse:stock.low": {
+    "pikkuFuncId": "onLowStock",
+    "name": "warehouse:stock.low"
   }
 }

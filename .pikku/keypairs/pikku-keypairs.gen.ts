@@ -10,7 +10,9 @@ import type {
 } from '@pikku/core/keypair'
 
 /** Every key pair the project declares with `defineKeyPair`, by name, with its use. */
-export type KeyPairsMap = {}
+export type KeyPairsMap = {
+  "receipt-signing": { purpose: "signing"; algorithm: "ed25519" }
+}
 
 /** Names of the signing key pairs: what `keys.sign` accepts. */
 export type SigningKeyName = CoreSigningKeyName<KeyPairsMap>

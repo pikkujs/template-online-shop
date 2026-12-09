@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"status":{"type":"string","enum":["started","picking","complete"]},"picked":{"type":"number"},"total":{"type":"number"},"itemName":{"type":["string","null"]}},"required":["status","picked","total","itemName"],"additionalProperties":false}

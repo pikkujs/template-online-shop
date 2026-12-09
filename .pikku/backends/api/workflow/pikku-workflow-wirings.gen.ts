@@ -4,7 +4,11 @@
 import { addWorkflow } from '@pikku/core/workflow'
 import './pikku-workflow-wirings-meta.gen.js'
 import { checkoutWorkflow } from '../../../../packages/functions/src/wirings/checkout.workflow.js'
+import { refundApprovalWorkflow } from '../../../../packages/functions/src/wirings/refund-approval.workflow.js'
+import { refundOrderWorkflow } from '../../../../packages/functions/src/wirings/refund.workflow.js'
 import { refundWorkflow } from '../../../../packages/functions/src/wirings/checkout.workflow.js'
 
 addWorkflow('checkoutWorkflow', checkoutWorkflow)
+addWorkflow('refundApprovalWorkflow', refundApprovalWorkflow)
+addWorkflow('refundOrderWorkflow', refundOrderWorkflow)
 addWorkflow('refundWorkflow', refundWorkflow)

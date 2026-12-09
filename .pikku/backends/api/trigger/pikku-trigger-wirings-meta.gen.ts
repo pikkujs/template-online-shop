@@ -7,4 +7,4 @@ import metaData from './pikku-trigger-wirings-meta.gen.json' with { type: 'json'
 
 pikkuState(null, 'trigger', 'meta', metaData as TriggerMeta)
 
-export type TriggerNames = 'stripe:payment_intent.succeeded' | 'stripe:payment_intent.payment_failed' | 'stripe:charge.refunded' | 'low-stock'
+export type TriggerNames = 'stripe:payment_intent.succeeded' | 'stripe:payment_intent.payment_failed' | 'stripe:charge.refunded' | 'low-stock' | 'warehouse:stock.low'

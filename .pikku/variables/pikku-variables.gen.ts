@@ -17,7 +17,7 @@ import './pikku-variables-meta.gen.json' with { type: 'json' }
 import type { z } from 'zod'
 import { CorsOriginsSchema, FrontendUrlSchema } from '../../packages/functions/src/lib/cors-origins.js'
 import { OauthProxyUrlVariableSchema, OauthProxyProvidersVariableSchema, OauthProxyKeyIdVariableSchema, SessionCookieCacheMaxAgeSchema } from '../../packages/functions/src/scaffold/auth/auth-secrets.gen.js'
-import { DatabaseUrlSchema, LowStockThresholdSchema, VirtualUserVerifyKeySchema, SeedDemoDataSchema, BetterAuthUrlSchema } from '../../packages/functions/src/wirings/shop.variable.js'
+import { DatabaseUrlSchema, LowStockThresholdSchema, VirtualUserVerifyKeySchema, SeedDemoDataSchema, BetterAuthUrlSchema, WarehouseFeedUrlSchema } from '../../packages/functions/src/wirings/shop.variable.js'
 
 /**
  * Every variable this project declares with `defineVariable`, keyed by name. It
@@ -35,6 +35,7 @@ export interface VariablesMap {
   'VIRTUAL_USER_VERIFY_KEY': z.infer<typeof VirtualUserVerifyKeySchema>
   'SEED_DEMO_DATA': z.infer<typeof SeedDemoDataSchema>
   'BETTER_AUTH_URL': z.infer<typeof BetterAuthUrlSchema>
+  'WAREHOUSE_FEED_URL': z.infer<typeof WarehouseFeedUrlSchema>
 }
 
 const TYPED_VARIABLES_META: Record<string, VariableMeta> = {
@@ -48,7 +49,8 @@ const TYPED_VARIABLES_META: Record<string, VariableMeta> = {
   'LOW_STOCK_THRESHOLD': { name: 'lowStockThreshold', displayName: "Low Stock Threshold", schema: () => LowStockThresholdSchema },
   'VIRTUAL_USER_VERIFY_KEY': { name: 'virtualUserVerifyKey', displayName: "Virtual User Verify Key", schema: () => VirtualUserVerifyKeySchema },
   'SEED_DEMO_DATA': { name: 'seedDemoData', displayName: "Seed Demo Data", schema: () => SeedDemoDataSchema },
-  'BETTER_AUTH_URL': { name: 'betterAuthUrl', displayName: "Better Auth Base URL", schema: () => BetterAuthUrlSchema }
+  'BETTER_AUTH_URL': { name: 'betterAuthUrl', displayName: "Better Auth Base URL", schema: () => BetterAuthUrlSchema },
+  'WAREHOUSE_FEED_URL': { name: 'warehouseFeedUrl', displayName: "Warehouse Feed URL", schema: () => WarehouseFeedUrlSchema }
 }
 
 /**

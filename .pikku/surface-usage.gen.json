@@ -1324,9 +1324,13 @@
     },
     "#pikku/auth": {
       "addGlobalPermission": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/shop.security.ts"
+        ]
       },
       "defineCredential": {
         "imports": 0,
@@ -1352,11 +1356,12 @@
         ]
       },
       "pikkuPermission": {
-        "imports": 1,
+        "imports": 2,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
+          "packages/functions/src/functions/media/damage-photo.permission.ts",
           "packages/functions/src/wirings/shop.security.ts"
         ]
       },
@@ -1366,9 +1371,13 @@
         "files": []
       },
       "pikkuPermissionFactory": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/shop.security.ts"
+        ]
       }
     },
     "#pikku/backends": {
@@ -1385,9 +1394,13 @@
     },
     "#pikku/channel": {
       "defineChannelRoutes": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/shop.channel.ts"
+        ]
       },
       "pikkuChannelConnectionFunc": {
         "imports": 1,
@@ -1424,9 +1437,13 @@
     },
     "#pikku/cli": {
       "defineCLICommands": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/shop.cli.ts"
+        ]
       },
       "pikkuCLICommand": {
         "imports": 1,
@@ -1458,11 +1475,14 @@
     },
     "#pikku/db": {
       "DB": {
-        "imports": 3,
+        "imports": 6,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
+          "packages/functions/servers/queue-bullmq.ts",
+          "packages/functions/servers/queue-nats.ts",
+          "packages/functions/servers/queue-pg-boss.ts",
           "packages/functions/servers/start-shop.ts",
           "packages/functions/src/application-types.d.ts",
           "packages/functions/src/services.ts"
@@ -1620,9 +1640,13 @@
         "files": []
       },
       "MissingServiceError": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/refund-approval.workflow.ts"
+        ]
       },
       "MissingSessionError": {
         "imports": 0,
@@ -1650,9 +1674,15 @@
         "files": []
       },
       "NotFoundError": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 3,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/functions/media/describe-damage-photo.function.ts",
+          "packages/functions/src/functions/media/get-damage-photo-url.function.ts",
+          "packages/functions/src/functions/orders/request-refund.function.ts"
+        ]
       },
       "NotImplementedError": {
         "imports": 0,
@@ -1801,7 +1831,7 @@
         "files": []
       },
       "pikkuFunc": {
-        "imports": 18,
+        "imports": 25,
         "seenIn": [
           "@project/functions"
         ],
@@ -1813,14 +1843,21 @@
           "packages/functions/src/functions/items/request-item-photo-upload.function.ts",
           "packages/functions/src/functions/items/save-item-photo.function.ts",
           "packages/functions/src/functions/items/update-item.function.ts",
+          "packages/functions/src/functions/media/describe-damage-photo.function.ts",
+          "packages/functions/src/functions/media/get-damage-photo-url.function.ts",
+          "packages/functions/src/functions/media/request-damage-photo-upload.function.ts",
+          "packages/functions/src/functions/media/save-damage-photo.function.ts",
           "packages/functions/src/functions/orders/cancel-order.function.ts",
           "packages/functions/src/functions/orders/create-order.function.ts",
           "packages/functions/src/functions/orders/delete-order.function.ts",
           "packages/functions/src/functions/orders/get-order.function.ts",
           "packages/functions/src/functions/orders/list-orders.function.ts",
           "packages/functions/src/functions/orders/refund-order.function.ts",
+          "packages/functions/src/functions/orders/request-refund.function.ts",
+          "packages/functions/src/functions/orders/stream-order-preparation.function.ts",
           "packages/functions/src/functions/restock/list-due-restock-alerts.function.ts",
           "packages/functions/src/wirings/checkout.workflow.ts",
+          "packages/functions/src/wirings/refund-approval.workflow.ts",
           "packages/functions/src/wirings/shop.channel.ts",
           "packages/functions/src/wirings/shop.queue.ts",
           "packages/functions/src/wirings/shop.rpc.ts"
@@ -1842,9 +1879,13 @@
         "files": []
       },
       "pikkuListFunc": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/functions/items/list-item-rows.function.ts"
+        ]
       },
       "pikkuRemoteChannelFunc": {
         "imports": 1,
@@ -2018,9 +2059,13 @@
     },
     "#pikku/keypairs": {
       "defineKeyPair": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/shop.keypair.ts"
+        ]
       },
       "KeyPairsMap": {
         "imports": 0,
@@ -2545,14 +2590,22 @@
     },
     "#pikku/trigger": {
       "pikkuTriggerFunc": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/functions/warehouse-stock-feed.function.ts"
+        ]
       },
       "pikkuWebhookReceive": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/functions/warehouse-webhook-receive.function.ts"
+        ]
       },
       "wireTrigger": {
         "imports": 2,
@@ -2565,21 +2618,33 @@
         ]
       },
       "wireTriggerSource": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/shop.trigger.ts"
+        ]
       },
       "wireTriggerWebhookSource": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/shop.trigger.ts"
+        ]
       }
     },
     "#pikku/utils": {
       "parseJson": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/functions/warehouse-webhook-receive.function.ts"
+        ]
       }
     },
     "#pikku/variables": {
@@ -2620,23 +2685,32 @@
         "files": []
       },
       "pikkuWorkflowComplexFunc": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
-      },
-      "pikkuWorkflowFunc": {
         "imports": 1,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
-          "packages/functions/src/wirings/checkout.workflow.ts"
+          "packages/functions/src/wirings/refund.workflow.ts"
+        ]
+      },
+      "pikkuWorkflowFunc": {
+        "imports": 2,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/checkout.workflow.ts",
+          "packages/functions/src/wirings/refund-approval.workflow.ts"
         ]
       },
       "pikkuWorkflowGraph": {
-        "imports": 0,
-        "seenIn": [],
-        "files": []
+        "imports": 1,
+        "seenIn": [
+          "@project/functions"
+        ],
+        "files": [
+          "packages/functions/src/wirings/refund.workflow.ts"
+        ]
       },
       "TypedWorkflow": {
         "imports": 0,

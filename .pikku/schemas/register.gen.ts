@@ -27,6 +27,14 @@ import * as AgentStreamCallerInput from './schemas/AgentStreamCallerInput.schema
 addSchema('AgentStreamCallerInput', AgentStreamCallerInput)
 
 
+import * as AnswerRefundApprovalInput from './schemas/AnswerRefundApprovalInput.schema.json' with { type: 'json' }
+addSchema('AnswerRefundApprovalInput', AnswerRefundApprovalInput)
+
+
+import * as AnswerRefundApprovalOutput from './schemas/AnswerRefundApprovalOutput.schema.json' with { type: 'json' }
+addSchema('AnswerRefundApprovalOutput', AnswerRefundApprovalOutput)
+
+
 import * as ApplyStripeEventInput from './schemas/ApplyStripeEventInput.schema.json' with { type: 'json' }
 addSchema('ApplyStripeEventInput', ApplyStripeEventInput)
 
@@ -119,6 +127,14 @@ import * as DeleteOrderInput from './schemas/DeleteOrderInput.schema.json' with 
 addSchema('DeleteOrderInput', DeleteOrderInput)
 
 
+import * as DescribeDamagePhotoInput from './schemas/DescribeDamagePhotoInput.schema.json' with { type: 'json' }
+addSchema('DescribeDamagePhotoInput', DescribeDamagePhotoInput)
+
+
+import * as DescribeDamagePhotoOutput from './schemas/DescribeDamagePhotoOutput.schema.json' with { type: 'json' }
+addSchema('DescribeDamagePhotoOutput', DescribeDamagePhotoOutput)
+
+
 import * as ExecuteVirtualUserRunInput from './schemas/ExecuteVirtualUserRunInput.schema.json' with { type: 'json' }
 addSchema('ExecuteVirtualUserRunInput', ExecuteVirtualUserRunInput)
 
@@ -161,6 +177,14 @@ addSchema('GetBasketInput', GetBasketInput)
 
 import * as GetBasketOutput from './schemas/GetBasketOutput.schema.json' with { type: 'json' }
 addSchema('GetBasketOutput', GetBasketOutput)
+
+
+import * as GetDamagePhotoUrlInput from './schemas/GetDamagePhotoUrlInput.schema.json' with { type: 'json' }
+addSchema('GetDamagePhotoUrlInput', GetDamagePhotoUrlInput)
+
+
+import * as GetDamagePhotoUrlOutput from './schemas/GetDamagePhotoUrlOutput.schema.json' with { type: 'json' }
+addSchema('GetDamagePhotoUrlOutput', GetDamagePhotoUrlOutput)
 
 
 import * as GetItemForAIInput from './schemas/GetItemForAIInput.schema.json' with { type: 'json' }
@@ -267,6 +291,10 @@ import * as HttpPostWebhooksStripeInput from './schemas/HttpPostWebhooksStripeIn
 addSchema('HttpPostWebhooksStripeInput', HttpPostWebhooksStripeInput)
 
 
+import * as HttpPostWebhooksWarehouseInput from './schemas/HttpPostWebhooksWarehouseInput.schema.json' with { type: 'json' }
+addSchema('HttpPostWebhooksWarehouseInput', HttpPostWebhooksWarehouseInput)
+
+
 import * as IssueRefundInput from './schemas/IssueRefundInput.schema.json' with { type: 'json' }
 addSchema('IssueRefundInput', IssueRefundInput)
 
@@ -281,6 +309,18 @@ addSchema('ListCategoriesToolOutput', ListCategoriesToolOutput)
 
 import * as ListDueRestockAlertsOutput from './schemas/ListDueRestockAlertsOutput.schema.json' with { type: 'json' }
 addSchema('ListDueRestockAlertsOutput', ListDueRestockAlertsOutput)
+
+
+import * as ListItemRowsFilter from './schemas/ListItemRowsFilter.schema.json' with { type: 'json' }
+addSchema('ListItemRowsFilter', ListItemRowsFilter)
+
+
+import * as ListItemRowsInput from './schemas/ListItemRowsInput.schema.json' with { type: 'json' }
+addSchema('ListItemRowsInput', ListItemRowsInput)
+
+
+import * as ListItemRowsOutput from './schemas/ListItemRowsOutput.schema.json' with { type: 'json' }
+addSchema('ListItemRowsOutput', ListItemRowsOutput)
 
 
 import * as ListItemsInput from './schemas/ListItemsInput.schema.json' with { type: 'json' }
@@ -305,6 +345,10 @@ addSchema('ListOrdersInput', ListOrdersInput)
 
 import * as ListOrdersOutput from './schemas/ListOrdersOutput.schema.json' with { type: 'json' }
 addSchema('ListOrdersOutput', ListOrdersOutput)
+
+
+import * as ListRefundsAwaitingApprovalOutput from './schemas/ListRefundsAwaitingApprovalOutput.schema.json' with { type: 'json' }
+addSchema('ListRefundsAwaitingApprovalOutput', ListRefundsAwaitingApprovalOutput)
 
 
 import * as ListVirtualUserRunsInput from './schemas/ListVirtualUserRunsInput.schema.json' with { type: 'json' }
@@ -347,8 +391,24 @@ import * as RecordAnalyticsEventsOutput from './schemas/RecordAnalyticsEventsOut
 addSchema('RecordAnalyticsEventsOutput', RecordAnalyticsEventsOutput)
 
 
+import * as RefundApprovalWorkflowInput from './schemas/RefundApprovalWorkflowInput.schema.json' with { type: 'json' }
+addSchema('RefundApprovalWorkflowInput', RefundApprovalWorkflowInput)
+
+
+import * as RefundApprovalWorkflowOutput from './schemas/RefundApprovalWorkflowOutput.schema.json' with { type: 'json' }
+addSchema('RefundApprovalWorkflowOutput', RefundApprovalWorkflowOutput)
+
+
 import * as RefundOrderInput from './schemas/RefundOrderInput.schema.json' with { type: 'json' }
 addSchema('RefundOrderInput', RefundOrderInput)
+
+
+import * as RefundOrderWorkflowInput from './schemas/RefundOrderWorkflowInput.schema.json' with { type: 'json' }
+addSchema('RefundOrderWorkflowInput', RefundOrderWorkflowInput)
+
+
+import * as RefundOrderWorkflowOutput from './schemas/RefundOrderWorkflowOutput.schema.json' with { type: 'json' }
+addSchema('RefundOrderWorkflowOutput', RefundOrderWorkflowOutput)
 
 
 import * as RefundWorkflowInput from './schemas/RefundWorkflowInput.schema.json' with { type: 'json' }
@@ -363,12 +423,28 @@ import * as RemoveFromBasketInput from './schemas/RemoveFromBasketInput.schema.j
 addSchema('RemoveFromBasketInput', RemoveFromBasketInput)
 
 
+import * as RequestDamagePhotoUploadInput from './schemas/RequestDamagePhotoUploadInput.schema.json' with { type: 'json' }
+addSchema('RequestDamagePhotoUploadInput', RequestDamagePhotoUploadInput)
+
+
+import * as RequestDamagePhotoUploadOutput from './schemas/RequestDamagePhotoUploadOutput.schema.json' with { type: 'json' }
+addSchema('RequestDamagePhotoUploadOutput', RequestDamagePhotoUploadOutput)
+
+
 import * as RequestItemPhotoUploadInput from './schemas/RequestItemPhotoUploadInput.schema.json' with { type: 'json' }
 addSchema('RequestItemPhotoUploadInput', RequestItemPhotoUploadInput)
 
 
 import * as RequestItemPhotoUploadOutput from './schemas/RequestItemPhotoUploadOutput.schema.json' with { type: 'json' }
 addSchema('RequestItemPhotoUploadOutput', RequestItemPhotoUploadOutput)
+
+
+import * as RequestRefundInput from './schemas/RequestRefundInput.schema.json' with { type: 'json' }
+addSchema('RequestRefundInput', RequestRefundInput)
+
+
+import * as RequestRefundOutput from './schemas/RequestRefundOutput.schema.json' with { type: 'json' }
+addSchema('RequestRefundOutput', RequestRefundOutput)
 
 
 import * as RequestRestockAlertInput from './schemas/RequestRestockAlertInput.schema.json' with { type: 'json' }
@@ -385,6 +461,10 @@ addSchema('RunVirtualUserInput', RunVirtualUserInput)
 
 import * as RunVirtualUserOutput from './schemas/RunVirtualUserOutput.schema.json' with { type: 'json' }
 addSchema('RunVirtualUserOutput', RunVirtualUserOutput)
+
+
+import * as SaveDamagePhotoInput from './schemas/SaveDamagePhotoInput.schema.json' with { type: 'json' }
+addSchema('SaveDamagePhotoInput', SaveDamagePhotoInput)
 
 
 import * as SaveItemPhotoInput from './schemas/SaveItemPhotoInput.schema.json' with { type: 'json' }
@@ -551,12 +631,28 @@ import * as StartExportOutput from './schemas/StartExportOutput.schema.json' wit
 addSchema('StartExportOutput', StartExportOutput)
 
 
+import * as StartRefundApprovalInput from './schemas/StartRefundApprovalInput.schema.json' with { type: 'json' }
+addSchema('StartRefundApprovalInput', StartRefundApprovalInput)
+
+
+import * as StartRefundApprovalOutput from './schemas/StartRefundApprovalOutput.schema.json' with { type: 'json' }
+addSchema('StartRefundApprovalOutput', StartRefundApprovalOutput)
+
+
 import * as StartRefundInput from './schemas/StartRefundInput.schema.json' with { type: 'json' }
 addSchema('StartRefundInput', StartRefundInput)
 
 
 import * as StartRefundOutput from './schemas/StartRefundOutput.schema.json' with { type: 'json' }
 addSchema('StartRefundOutput', StartRefundOutput)
+
+
+import * as StreamOrderPreparationInput from './schemas/StreamOrderPreparationInput.schema.json' with { type: 'json' }
+addSchema('StreamOrderPreparationInput', StreamOrderPreparationInput)
+
+
+import * as StreamOrderPreparationOutput from './schemas/StreamOrderPreparationOutput.schema.json' with { type: 'json' }
+addSchema('StreamOrderPreparationOutput', StreamOrderPreparationOutput)
 
 
 import * as SubscribeToOrderInput from './schemas/SubscribeToOrderInput.schema.json' with { type: 'json' }
@@ -629,6 +725,22 @@ addSchema('VariableSchema_sessionCookieCacheMaxAge', VariableSchema_sessionCooki
 
 import * as VariableSchema_virtualUserVerifyKey from './schemas/VariableSchema_virtualUserVerifyKey.schema.json' with { type: 'json' }
 addSchema('VariableSchema_virtualUserVerifyKey', VariableSchema_virtualUserVerifyKey)
+
+
+import * as VariableSchema_warehouseFeedUrl from './schemas/VariableSchema_warehouseFeedUrl.schema.json' with { type: 'json' }
+addSchema('VariableSchema_warehouseFeedUrl', VariableSchema_warehouseFeedUrl)
+
+
+import * as WarehouseStockFeedInput from './schemas/WarehouseStockFeedInput.schema.json' with { type: 'json' }
+addSchema('WarehouseStockFeedInput', WarehouseStockFeedInput)
+
+
+import * as WarehouseStockFeedOutput from './schemas/WarehouseStockFeedOutput.schema.json' with { type: 'json' }
+addSchema('WarehouseStockFeedOutput', WarehouseStockFeedOutput)
+
+
+import * as WarehouseWebhookReceiveOutput from './schemas/WarehouseWebhookReceiveOutput.schema.json' with { type: 'json' }
+addSchema('WarehouseWebhookReceiveOutput', WarehouseWebhookReceiveOutput)
 
 
 import * as WorkflowApproverInput from './schemas/WorkflowApproverInput.schema.json' with { type: 'json' }

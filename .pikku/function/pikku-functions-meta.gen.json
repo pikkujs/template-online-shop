@@ -235,6 +235,27 @@
     "outputHash": "4dfde5cb",
     "singletonServicesOnly": true
   },
+  "listItemRows": {
+    "pikkuFuncId": "listItemRows",
+    "functionType": "user",
+    "funcWrapper": "pikkuListFunc",
+    "sessionless": true,
+    "name": "listItemRows",
+    "inputSchemaName": "ListItemRowsInput",
+    "outputSchemaName": "ListItemRowsOutput",
+    "inputs": [
+      "ListItemRowsInput"
+    ],
+    "outputs": [
+      "ListItemRowsOutput"
+    ],
+    "expose": true,
+    "implementationHash": "dc11f13792fcd542",
+    "contractHash": "17811704d1cb4b61",
+    "inputHash": "3e4e9c97",
+    "outputHash": "b9ddc41f",
+    "singletonServicesOnly": true
+  },
   "listItems": {
     "pikkuFuncId": "listItems",
     "functionType": "user",
@@ -325,6 +346,127 @@
     "contractHash": "925b1428502fd7ca",
     "inputHash": "04f0ce98",
     "outputHash": "b58dfe42",
+    "singletonServicesOnly": true
+  },
+  "describeDamagePhoto": {
+    "pikkuFuncId": "describeDamagePhoto",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "describeDamagePhoto",
+    "inputSchemaName": "DescribeDamagePhotoInput",
+    "outputSchemaName": "DescribeDamagePhotoOutput",
+    "inputs": [
+      "DescribeDamagePhotoInput"
+    ],
+    "outputs": [
+      "DescribeDamagePhotoOutput"
+    ],
+    "expose": true,
+    "implementationHash": "2d6ec3a20516187f",
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      }
+    ],
+    "contractHash": "24b0f4c4cdb70d75",
+    "inputHash": "369157c4",
+    "outputHash": "0f06d41b",
+    "singletonServicesOnly": true
+  },
+  "getDamagePhotoUrl": {
+    "pikkuFuncId": "getDamagePhotoUrl",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "getDamagePhotoUrl",
+    "inputSchemaName": "GetDamagePhotoUrlInput",
+    "outputSchemaName": "GetDamagePhotoUrlOutput",
+    "inputs": [
+      "GetDamagePhotoUrlInput"
+    ],
+    "outputs": [
+      "GetDamagePhotoUrlOutput"
+    ],
+    "expose": true,
+    "readonly": true,
+    "implementationHash": "a872fc14aef97cbf",
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      }
+    ],
+    "contractHash": "7bf8cecdc7ec4544",
+    "inputHash": "c688f253",
+    "outputHash": "c739deb1",
+    "singletonServicesOnly": true
+  },
+  "requestDamagePhotoUpload": {
+    "pikkuFuncId": "requestDamagePhotoUpload",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "requestDamagePhotoUpload",
+    "inputSchemaName": "RequestDamagePhotoUploadInput",
+    "outputSchemaName": "RequestDamagePhotoUploadOutput",
+    "inputs": [
+      "RequestDamagePhotoUploadInput"
+    ],
+    "outputs": [
+      "RequestDamagePhotoUploadOutput"
+    ],
+    "expose": true,
+    "implementationHash": "ccdf85a632a373a4",
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      }
+    ],
+    "contractHash": "488169f38b845805",
+    "inputHash": "429f0010",
+    "outputHash": "6fdfb3d1",
+    "singletonServicesOnly": true
+  },
+  "saveDamagePhoto": {
+    "pikkuFuncId": "saveDamagePhoto",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "saveDamagePhoto",
+    "inputSchemaName": "SaveDamagePhotoInput",
+    "outputSchemaName": null,
+    "inputs": [
+      "SaveDamagePhotoInput"
+    ],
+    "outputs": [],
+    "expose": true,
+    "implementationHash": "354c72592162b1d8",
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      },
+      {
+        "type": "wire",
+        "name": "fileKeyIsUnderOrder",
+        "inline": false
+      },
+      {
+        "type": "wire",
+        "name": "fileKeyIsStored",
+        "inline": false
+      }
+    ],
+    "contractHash": "d911823724ca4af2",
+    "inputHash": "11dd98fd",
+    "outputHash": "e609403e",
     "singletonServicesOnly": true
   },
   "sendOrderConfirmation": {
@@ -448,7 +590,7 @@
       "CreateOrderOutput"
     ],
     "expose": true,
-    "implementationHash": "20b60a218ab6b6b0",
+    "implementationHash": "065c360598ab5af5",
     "contractHash": "a5be481b778a1d8b",
     "inputHash": "165ef10b",
     "outputHash": "de346d00",
@@ -537,6 +679,63 @@
     "contractHash": "44759267c6776624",
     "inputHash": "3f6d3497",
     "outputHash": "ad3bf0ec",
+    "singletonServicesOnly": true
+  },
+  "requestRefund": {
+    "pikkuFuncId": "requestRefund",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "requestRefund",
+    "inputSchemaName": "RequestRefundInput",
+    "outputSchemaName": "RequestRefundOutput",
+    "inputs": [
+      "RequestRefundInput"
+    ],
+    "outputs": [
+      "RequestRefundOutput"
+    ],
+    "expose": true,
+    "implementationHash": "0832426576500eb8",
+    "permissions": [
+      {
+        "type": "wire",
+        "name": "isOrderOwner",
+        "inline": false
+      },
+      {
+        "type": "wire",
+        "name": "hasProfileRole",
+        "inline": false
+      }
+    ],
+    "contractHash": "e1c6fa8aa6a9607e",
+    "inputHash": "9afc4c31",
+    "outputHash": "423a9b8d",
+    "singletonServicesOnly": true
+  },
+  "streamOrderPreparation": {
+    "pikkuFuncId": "streamOrderPreparation",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "streamOrderPreparation",
+    "inputSchemaName": "StreamOrderPreparationInput",
+    "outputSchemaName": "StreamOrderPreparationOutput",
+    "inputs": [
+      "StreamOrderPreparationInput"
+    ],
+    "outputs": [
+      "StreamOrderPreparationOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "orders:read"
+    ],
+    "implementationHash": "c7f35045580cb9cc",
+    "contractHash": "6950a51faf4325e2",
+    "inputHash": "ab7ad423",
+    "outputHash": "a8a928ae",
     "singletonServicesOnly": true
   },
   "recordAnalyticsEvents": {
@@ -654,6 +853,43 @@
     "contractHash": "297e148458b7a0a9",
     "inputHash": "02abc633",
     "outputHash": "752e3171",
+    "singletonServicesOnly": true
+  },
+  "warehouseStockFeed": {
+    "pikkuFuncId": "warehouseStockFeed",
+    "functionType": "user",
+    "funcWrapper": "pikkuTriggerFunc",
+    "sessionless": true,
+    "name": "warehouseStockFeed",
+    "inputSchemaName": "WarehouseStockFeedInput",
+    "outputSchemaName": "WarehouseStockFeedOutput",
+    "inputs": [
+      "WarehouseStockFeedInput"
+    ],
+    "outputs": [
+      "WarehouseStockFeedOutput"
+    ],
+    "implementationHash": "059630e1a22a0c98",
+    "contractHash": "fb4752ab08519815",
+    "inputHash": "61d729ff",
+    "outputHash": "b522b091",
+    "singletonServicesOnly": true
+  },
+  "warehouseWebhookReceive": {
+    "pikkuFuncId": "warehouseWebhookReceive",
+    "functionType": "user",
+    "funcWrapper": "pikkuWebhookReceive",
+    "sessionless": true,
+    "name": "warehouseWebhookReceive",
+    "inputSchemaName": null,
+    "outputSchemaName": "WarehouseWebhookReceiveOutput",
+    "inputs": [],
+    "outputs": [
+      "WarehouseWebhookReceiveOutput"
+    ],
+    "auth": false,
+    "webhookReceive": true,
+    "implementationHash": "1ab9204181c26932",
     "singletonServicesOnly": true
   },
   "agentCaller": {
@@ -1374,6 +1610,116 @@
     "outputHash": "51d8e912",
     "singletonServicesOnly": true
   },
+  "refundApprovalWorkflow": {
+    "pikkuFuncId": "refundApprovalWorkflow",
+    "functionType": "user",
+    "funcWrapper": "pikkuWorkflowFunc",
+    "sessionless": false,
+    "name": "refundApprovalWorkflow",
+    "inputSchemaName": "RefundApprovalWorkflowInput",
+    "outputSchemaName": "RefundApprovalWorkflowOutput",
+    "inputs": [
+      "RefundApprovalWorkflowInput"
+    ],
+    "outputs": [
+      "RefundApprovalWorkflowOutput"
+    ],
+    "implementationHash": "75ffa5fec31837df",
+    "contractHash": "f7f71cc26cd77e4a",
+    "inputHash": "b656c606",
+    "outputHash": "681095f6",
+    "singletonServicesOnly": true
+  },
+  "startRefundApproval": {
+    "pikkuFuncId": "startRefundApproval",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "startRefundApproval",
+    "inputSchemaName": "StartRefundApprovalInput",
+    "outputSchemaName": "StartRefundApprovalOutput",
+    "inputs": [
+      "StartRefundApprovalInput"
+    ],
+    "outputs": [
+      "StartRefundApprovalOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "orders:refund"
+    ],
+    "implementationHash": "6d0cc5ba036394dc",
+    "contractHash": "0b5afb8e47534934",
+    "inputHash": "67779c10",
+    "outputHash": "4f90a934",
+    "singletonServicesOnly": true
+  },
+  "answerRefundApproval": {
+    "pikkuFuncId": "answerRefundApproval",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "answerRefundApproval",
+    "inputSchemaName": "AnswerRefundApprovalInput",
+    "outputSchemaName": "AnswerRefundApprovalOutput",
+    "inputs": [
+      "AnswerRefundApprovalInput"
+    ],
+    "outputs": [
+      "AnswerRefundApprovalOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "orders:refund"
+    ],
+    "implementationHash": "9e407117e57d0242",
+    "contractHash": "647211f26b153f73",
+    "inputHash": "b7e3d13b",
+    "outputHash": "faf1b013",
+    "singletonServicesOnly": true
+  },
+  "listRefundsAwaitingApproval": {
+    "pikkuFuncId": "listRefundsAwaitingApproval",
+    "functionType": "user",
+    "funcWrapper": "pikkuFunc",
+    "sessionless": false,
+    "name": "listRefundsAwaitingApproval",
+    "inputSchemaName": null,
+    "outputSchemaName": "ListRefundsAwaitingApprovalOutput",
+    "inputs": [],
+    "outputs": [
+      "ListRefundsAwaitingApprovalOutput"
+    ],
+    "expose": true,
+    "scopes": [
+      "orders:refund"
+    ],
+    "implementationHash": "ed1da6786141571a",
+    "contractHash": "d4b4ab844d35c840",
+    "inputHash": "0529bc22",
+    "outputHash": "43d78485",
+    "singletonServicesOnly": true
+  },
+  "refundOrderWorkflow": {
+    "pikkuFuncId": "refundOrderWorkflow",
+    "functionType": "user",
+    "funcWrapper": "pikkuWorkflowComplexFunc",
+    "sessionless": false,
+    "name": "refundOrderWorkflow",
+    "inputSchemaName": "RefundOrderWorkflowInput",
+    "outputSchemaName": "RefundOrderWorkflowOutput",
+    "inputs": [
+      "RefundOrderWorkflowInput"
+    ],
+    "outputs": [
+      "RefundOrderWorkflowOutput"
+    ],
+    "implementationHash": "c3da0779ab8dd0c4",
+    "contractHash": "dc2c370e03e126b6",
+    "inputHash": "4ea47562",
+    "outputHash": "ec996628",
+    "singletonServicesOnly": true
+  },
   "onConnect": {
     "pikkuFuncId": "onConnect",
     "functionType": "user",
@@ -1651,6 +1997,23 @@
     "contractHash": "dc87e6cdd677af16",
     "inputHash": "715384bb",
     "outputHash": "2d0e7bc2"
+  },
+  "http:post:/webhooks/warehouse": {
+    "pikkuFuncId": "http:post:/webhooks/warehouse",
+    "functionType": "inline",
+    "name": "/webhooks/warehouse",
+    "inputSchemaName": "HttpPostWebhooksWarehouseInput",
+    "outputSchemaName": "unknown",
+    "inputs": [
+      "HttpPostWebhooksWarehouseInput"
+    ],
+    "outputs": [
+      "unknown"
+    ],
+    "sessionless": true,
+    "contractHash": "dd108b7557fc9661",
+    "inputHash": "ddf39b85",
+    "outputHash": "fdcb5797"
   },
   "queue:pikku-incoming-webhooks": {
     "pikkuFuncId": "queue:pikku-incoming-webhooks",

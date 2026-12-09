@@ -270,6 +270,8 @@ export interface Order {
   shippingAddress: ColumnType<Pii<string> | null, string | null, string | null>
   createdAt: ColumnType<Private<string>, string | undefined, string>
   updatedAt: ColumnType<Private<string>, string | undefined, string>
+  damagePhotoKey: ColumnType<Private<string> | null, string | null, string | null>
+  damagePhotoType: ColumnType<Private<string> | null, string | null, string | null>
 }
 
 export interface OrderItem {

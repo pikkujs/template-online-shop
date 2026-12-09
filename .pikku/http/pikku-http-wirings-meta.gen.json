@@ -189,12 +189,64 @@
         }
       ],
       "requiresSession": true
+    },
+    "/orders/:orderId/preparation": {
+      "pikkuFuncId": "streamOrderPreparation",
+      "route": "/orders/:orderId/preparation",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "sse": true,
+      "requiresSession": true
+    },
+    "/orders/:orderId/damage-photo": {
+      "pikkuFuncId": "getDamagePhotoUrl",
+      "route": "/orders/:orderId/damage-photo",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "get",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
     }
   },
   "post": {
     "/webhooks/stripe": {
       "pikkuFuncId": "http:post:/webhooks/stripe",
       "route": "/webhooks/stripe",
+      "sourceFile": ".pikku/webhooks/pikku-webhook-sources.gen.ts",
+      "method": "post",
+      "auth": false,
+      "tags": [
+        "pikku"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": false
+    },
+    "/webhooks/warehouse": {
+      "pikkuFuncId": "http:post:/webhooks/warehouse",
+      "route": "/webhooks/warehouse",
       "sourceFile": ".pikku/webhooks/pikku-webhook-sources.gen.ts",
       "method": "post",
       "auth": false,
@@ -620,6 +672,91 @@
       "sourceFile": "packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/items/:itemId/photo/upload": {
+      "pikkuFuncId": "requestItemPhotoUpload",
+      "route": "/items/:itemId/photo/upload",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "params": [
+        "itemId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/items/:itemId/photo": {
+      "pikkuFuncId": "saveItemPhoto",
+      "route": "/items/:itemId/photo",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "params": [
+        "itemId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/orders/:orderId/damage-photo/upload": {
+      "pikkuFuncId": "requestDamagePhotoUpload",
+      "route": "/orders/:orderId/damage-photo/upload",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/orders/:orderId/damage-photo": {
+      "pikkuFuncId": "saveDamagePhoto",
+      "route": "/orders/:orderId/damage-photo",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
+      "middleware": [
+        {
+          "type": "http",
+          "route": "*"
+        }
+      ],
+      "requiresSession": true
+    },
+    "/orders/:orderId/damage-photo/describe": {
+      "pikkuFuncId": "describeDamagePhoto",
+      "route": "/orders/:orderId/damage-photo/describe",
+      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "method": "post",
+      "auth": true,
+      "params": [
+        "orderId"
+      ],
       "middleware": [
         {
           "type": "http",

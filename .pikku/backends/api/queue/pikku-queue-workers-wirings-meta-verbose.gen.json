@@ -25,6 +25,10 @@
     "pikkuFuncId": "processExport",
     "name": "process-export"
   },
+  "wf-orchestrator-nightly-housekeeping": {
+    "name": "wf-orchestrator-nightly-housekeeping",
+    "pikkuFuncId": "pikkuWorkflowOrchestrator:nightlyHousekeeping"
+  },
   "wf-orchestrator-checkout-workflow": {
     "name": "wf-orchestrator-checkout-workflow",
     "pikkuFuncId": "pikkuWorkflowOrchestrator:checkoutWorkflow"
@@ -32,5 +36,13 @@
   "wf-orchestrator-refund-workflow": {
     "name": "wf-orchestrator-refund-workflow",
     "pikkuFuncId": "pikkuWorkflowOrchestrator:refundWorkflow"
+  },
+  "wf-orchestrator-refund-approval-workflow": {
+    "name": "wf-orchestrator-refund-approval-workflow",
+    "pikkuFuncId": "pikkuWorkflowOrchestrator:refundApprovalWorkflow"
+  },
+  "wf-orchestrator-refund-order-workflow": {
+    "name": "wf-orchestrator-refund-order-workflow",
+    "pikkuFuncId": "pikkuWorkflowOrchestrator:refundOrderWorkflow"
   }
 }

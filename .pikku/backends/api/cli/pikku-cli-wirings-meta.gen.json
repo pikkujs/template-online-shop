@@ -2,26 +2,7 @@
   "programs": {
     "shop": {
       "program": "shop",
-      "commands": {
-        "report": {
-          "pikkuFuncId": "dailySalesReport",
-          "positionals": [],
-          "options": {},
-          "description": "Generate the daily sales report"
-        },
-        "cleanup": {
-          "pikkuFuncId": "cleanupAbandonedBaskets",
-          "positionals": [],
-          "options": {},
-          "description": "Remove baskets abandoned for more than 24 h"
-        },
-        "items": {
-          "pikkuFuncId": "listItems",
-          "positionals": [],
-          "options": {},
-          "description": "List all items in the catalogue"
-        }
-      },
+      "commands": {},
       "options": {}
     }
   },

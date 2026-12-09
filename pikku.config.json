@@ -123,6 +123,9 @@
   "allowShadowedServices": [
     "emailService"
   ],
+  "allow": {
+    "complexWorkflows": true
+  },
   "lint": {
     "servicesNotDestructured": "error"
   }

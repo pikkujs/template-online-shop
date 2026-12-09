@@ -237,7 +237,9 @@ export const classificationManifest = {
       "total_cents": { classification: 'private', anonymize_strategy: null },
       "shipping_address": { classification: 'pii', anonymize_strategy: null },
       "created_at": { classification: 'private', anonymize_strategy: null },
-      "updated_at": { classification: 'private', anonymize_strategy: null }
+      "updated_at": { classification: 'private', anonymize_strategy: null },
+      "damage_photo_key": { classification: 'private', anonymize_strategy: null },
+      "damage_photo_type": { classification: 'private', anonymize_strategy: null }
     },
     "order_item": {
       "order_item_id": { classification: 'private', anonymize_strategy: null },

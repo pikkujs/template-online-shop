@@ -5,10 +5,16 @@ import { pikkuState } from '@pikku/core/state'
 import type { WorkflowsRuntimeMeta } from '@pikku/core/workflow'
 
 import checkoutWorkflowMeta from './meta/checkoutWorkflow.gen.json' with { type: 'json' }
+import nightlyHousekeepingMeta from './meta/nightlyHousekeeping.gen.json' with { type: 'json' }
+import refundApprovalWorkflowMeta from './meta/refundApprovalWorkflow.gen.json' with { type: 'json' }
+import refundOrderWorkflowMeta from './meta/refundOrderWorkflow.gen.json' with { type: 'json' }
 import refundWorkflowMeta from './meta/refundWorkflow.gen.json' with { type: 'json' }
 
 const workflowsMeta = {
   'checkoutWorkflow': checkoutWorkflowMeta,
+  'nightlyHousekeeping': nightlyHousekeepingMeta,
+  'refundApprovalWorkflow': refundApprovalWorkflowMeta,
+  'refundOrderWorkflow': refundOrderWorkflowMeta,
   'refundWorkflow': refundWorkflowMeta,
 } as WorkflowsRuntimeMeta
 

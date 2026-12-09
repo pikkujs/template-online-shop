@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"uploadUrl":{"type":"string"},"uploadMethod":{"type":"string","enum":["PUT","POST"]},"uploadHeaders":{"type":"object","propertyNames":{"type":"string"},"additionalProperties":{"type":"string"}},"fileKey":{"type":"string"}},"required":["uploadUrl","fileKey"],"additionalProperties":false}

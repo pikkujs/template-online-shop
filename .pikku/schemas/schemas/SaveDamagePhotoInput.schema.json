@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"orderId":{"type":"string"},"fileKey":{"type":"string","minLength":1},"contentType":{"type":"string","enum":["image/jpeg","image/png","image/webp"]}},"required":["orderId","fileKey","contentType"],"additionalProperties":false}

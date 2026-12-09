@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"waiting":{"type":"array","items":{"type":"object","properties":{"runId":{"type":"string"},"orderId":{"type":"string"},"reason":{"type":"string"}},"required":["runId","orderId","reason"],"additionalProperties":false}}},"required":["waiting"],"additionalProperties":false}

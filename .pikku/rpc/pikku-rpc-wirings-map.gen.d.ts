@@ -13,6 +13,8 @@ export type AgentApproveCallerInput = __PikkuCustomTypes.AgentApproveCallerInput
 export type AgentCallerInput = __PikkuCustomTypes.AgentCallerInput
 export type AgentResumeCallerInput = __PikkuCustomTypes.AgentResumeCallerInput
 export type AgentStreamCallerInput = __PikkuCustomTypes.AgentStreamCallerInput
+export type AnswerRefundApprovalInput = __PikkuCustomTypes.AnswerRefundApprovalInput
+export type AnswerRefundApprovalOutput = __PikkuCustomTypes.AnswerRefundApprovalOutput
 export type ApplyStripeEventInput = __PikkuCustomTypes.ApplyStripeEventInput
 export type ApplyStripeEventOutput = __PikkuCustomTypes.ApplyStripeEventOutput
 export type CallsMcpToolInput = __PikkuCustomTypes.CallsMcpToolInput
@@ -45,6 +47,8 @@ export type CredentialSchema_shipping_provider = __PikkuCustomTypes.CredentialSc
 export type DeleteAgentThreadInput = __PikkuCustomTypes.DeleteAgentThreadInput
 export type DeleteAgentThreadOutput = __PikkuCustomTypes.DeleteAgentThreadOutput
 export type DeleteOrderInput = __PikkuCustomTypes.DeleteOrderInput
+export type DescribeDamagePhotoInput = __PikkuCustomTypes.DescribeDamagePhotoInput
+export type DescribeDamagePhotoOutput = __PikkuCustomTypes.DescribeDamagePhotoOutput
 export type DoesNotSeeTextInput = __PikkuCustomTypes.DoesNotSeeTextInput
 export type DoesNotSeeTextOutput = __PikkuCustomTypes.DoesNotSeeTextOutput
 export type EveryFunctionRunsOutput = __PikkuCustomTypes.EveryFunctionRunsOutput
@@ -60,6 +64,8 @@ export type GetAgentThreadsInput = __PikkuCustomTypes.GetAgentThreadsInput
 export type GetAgentThreadsOutput = __PikkuCustomTypes.GetAgentThreadsOutput
 export type GetBasketInput = __PikkuCustomTypes.GetBasketInput
 export type GetBasketOutput = __PikkuCustomTypes.GetBasketOutput
+export type GetDamagePhotoUrlInput = __PikkuCustomTypes.GetDamagePhotoUrlInput
+export type GetDamagePhotoUrlOutput = __PikkuCustomTypes.GetDamagePhotoUrlOutput
 export type GetItemForAIInput = __PikkuCustomTypes.GetItemForAIInput
 export type GetItemForAIOutput = __PikkuCustomTypes.GetItemForAIOutput
 export type GetItemInput = __PikkuCustomTypes.GetItemInput
@@ -86,16 +92,21 @@ export type HttpPostAgentsOpsResumeInput = __PikkuCustomTypes.HttpPostAgentsOpsR
 export type HttpPostAgentsShopOutput = __PikkuCustomTypes.HttpPostAgentsShopOutput
 export type HttpPostAgentsShopStreamInput = __PikkuCustomTypes.HttpPostAgentsShopStreamInput
 export type HttpPostWebhooksStripeInput = __PikkuCustomTypes.HttpPostWebhooksStripeInput
+export type HttpPostWebhooksWarehouseInput = __PikkuCustomTypes.HttpPostWebhooksWarehouseInput
 export type IssueRefundInput = __PikkuCustomTypes.IssueRefundInput
 export type ListCategoriesOutput = __PikkuCustomTypes.ListCategoriesOutput
 export type ListCategoriesToolOutput = __PikkuCustomTypes.ListCategoriesToolOutput
 export type ListDueRestockAlertsOutput = __PikkuCustomTypes.ListDueRestockAlertsOutput
+export type ListItemRowsFilter = __PikkuCustomTypes.ListItemRowsFilter
+export type ListItemRowsInput = __PikkuCustomTypes.ListItemRowsInput
+export type ListItemRowsOutput = __PikkuCustomTypes.ListItemRowsOutput
 export type ListItemsInput = __PikkuCustomTypes.ListItemsInput
 export type ListItemsOutput = __PikkuCustomTypes.ListItemsOutput
 export type ListItemsToolInput = __PikkuCustomTypes.ListItemsToolInput
 export type ListItemsToolOutput = __PikkuCustomTypes.ListItemsToolOutput
 export type ListOrdersInput = __PikkuCustomTypes.ListOrdersInput
 export type ListOrdersOutput = __PikkuCustomTypes.ListOrdersOutput
+export type ListRefundsAwaitingApprovalOutput = __PikkuCustomTypes.ListRefundsAwaitingApprovalOutput
 export type ListVirtualUserRunsInput = __PikkuCustomTypes.ListVirtualUserRunsInput
 export type ListVirtualUserRunsOutput = __PikkuCustomTypes.ListVirtualUserRunsOutput
 export type ListVirtualUserSchedulesOutput = __PikkuCustomTypes.ListVirtualUserSchedulesOutput
@@ -109,18 +120,27 @@ export type ProcessExportInput = __PikkuCustomTypes.ProcessExportInput
 export type QueuePikkuIncomingWebhooksInput = __PikkuCustomTypes.QueuePikkuIncomingWebhooksInput
 export type RecordAnalyticsEventsInput = __PikkuCustomTypes.RecordAnalyticsEventsInput
 export type RecordAnalyticsEventsOutput = __PikkuCustomTypes.RecordAnalyticsEventsOutput
+export type RefundApprovalWorkflowInput = __PikkuCustomTypes.RefundApprovalWorkflowInput
+export type RefundApprovalWorkflowOutput = __PikkuCustomTypes.RefundApprovalWorkflowOutput
 export type RefundOrderInput = __PikkuCustomTypes.RefundOrderInput
+export type RefundOrderWorkflowInput = __PikkuCustomTypes.RefundOrderWorkflowInput
+export type RefundOrderWorkflowOutput = __PikkuCustomTypes.RefundOrderWorkflowOutput
 export type RefundWorkflowInput = __PikkuCustomTypes.RefundWorkflowInput
 export type RefundWorkflowOutput = __PikkuCustomTypes.RefundWorkflowOutput
 export type RemoveFromBasketInput = __PikkuCustomTypes.RemoveFromBasketInput
+export type RequestDamagePhotoUploadInput = __PikkuCustomTypes.RequestDamagePhotoUploadInput
+export type RequestDamagePhotoUploadOutput = __PikkuCustomTypes.RequestDamagePhotoUploadOutput
 export type RequestItemPhotoUploadInput = __PikkuCustomTypes.RequestItemPhotoUploadInput
 export type RequestItemPhotoUploadOutput = __PikkuCustomTypes.RequestItemPhotoUploadOutput
+export type RequestRefundInput = __PikkuCustomTypes.RequestRefundInput
+export type RequestRefundOutput = __PikkuCustomTypes.RequestRefundOutput
 export type RequestRestockAlertInput = __PikkuCustomTypes.RequestRestockAlertInput
 export type RestsOnPathInput = __PikkuCustomTypes.RestsOnPathInput
 export type RestsOnPathOutput = __PikkuCustomTypes.RestsOnPathOutput
 export type RpcCallerInput = __PikkuCustomTypes.RpcCallerInput
 export type RunVirtualUserInput = __PikkuCustomTypes.RunVirtualUserInput
 export type RunVirtualUserOutput = __PikkuCustomTypes.RunVirtualUserOutput
+export type SaveDamagePhotoInput = __PikkuCustomTypes.SaveDamagePhotoInput
 export type SaveItemPhotoInput = __PikkuCustomTypes.SaveItemPhotoInput
 export type SaveItemPhotoOutput = __PikkuCustomTypes.SaveItemPhotoOutput
 export type SecretSchema_atlassianOAuth = __PikkuCustomTypes.SecretSchema_atlassianOAuth
@@ -173,10 +193,14 @@ export type SignsUpShopperOutput = __PikkuCustomTypes.SignsUpShopperOutput
 export type StartCheckoutInput = __PikkuCustomTypes.StartCheckoutInput
 export type StartCheckoutOutput = __PikkuCustomTypes.StartCheckoutOutput
 export type StartExportOutput = __PikkuCustomTypes.StartExportOutput
+export type StartRefundApprovalInput = __PikkuCustomTypes.StartRefundApprovalInput
+export type StartRefundApprovalOutput = __PikkuCustomTypes.StartRefundApprovalOutput
 export type StartRefundInput = __PikkuCustomTypes.StartRefundInput
 export type StartRefundOutput = __PikkuCustomTypes.StartRefundOutput
 export type StartsCheckoutOverHttpInput = __PikkuCustomTypes.StartsCheckoutOverHttpInput
 export type StartsCheckoutOverHttpOutput = __PikkuCustomTypes.StartsCheckoutOverHttpOutput
+export type StreamOrderPreparationInput = __PikkuCustomTypes.StreamOrderPreparationInput
+export type StreamOrderPreparationOutput = __PikkuCustomTypes.StreamOrderPreparationOutput
 export type StripeReportsPaymentInput = __PikkuCustomTypes.StripeReportsPaymentInput
 export type SubscribesToChannelInput = __PikkuCustomTypes.SubscribesToChannelInput
 export type SubscribesToChannelOutput = __PikkuCustomTypes.SubscribesToChannelOutput
@@ -202,6 +226,10 @@ export type VariableSchema_oauthProxyUrl = __PikkuCustomTypes.VariableSchema_oau
 export type VariableSchema_seedDemoData = __PikkuCustomTypes.VariableSchema_seedDemoData
 export type VariableSchema_sessionCookieCacheMaxAge = __PikkuCustomTypes.VariableSchema_sessionCookieCacheMaxAge
 export type VariableSchema_virtualUserVerifyKey = __PikkuCustomTypes.VariableSchema_virtualUserVerifyKey
+export type VariableSchema_warehouseFeedUrl = __PikkuCustomTypes.VariableSchema_warehouseFeedUrl
+export type WarehouseStockFeedInput = __PikkuCustomTypes.WarehouseStockFeedInput
+export type WarehouseStockFeedOutput = __PikkuCustomTypes.WarehouseStockFeedOutput
+export type WarehouseWebhookReceiveOutput = __PikkuCustomTypes.WarehouseWebhookReceiveOutput
 export type WorkflowApproverInput = __PikkuCustomTypes.WorkflowApproverInput
 export type WorkflowApproverOutput = __PikkuCustomTypes.WorkflowApproverOutput
 export type WorkflowRunnerInput = __PikkuCustomTypes.WorkflowRunnerInput
@@ -228,16 +256,23 @@ export type RPCMap = {
   readonly 'createItem': RPCHandler<CreateItemInput, CreateItemOutput>,
   readonly 'getItemV1': RPCHandler<GetItemV1Input, GetItemV1Output>,
   readonly 'getItem': RPCHandler<GetItemInput, GetItemOutput>,
+  readonly 'listItemRows': RPCHandler<ListItemRowsInput, ListItemRowsOutput>,
   readonly 'listItems': RPCHandler<ListItemsInput, ListItemsOutput>,
   readonly 'requestItemPhotoUpload': RPCHandler<RequestItemPhotoUploadInput, RequestItemPhotoUploadOutput>,
   readonly 'saveItemPhoto': RPCHandler<SaveItemPhotoInput, SaveItemPhotoOutput>,
   readonly 'updateItem': RPCHandler<UpdateItemInput, null>,
+  readonly 'describeDamagePhoto': RPCHandler<DescribeDamagePhotoInput, DescribeDamagePhotoOutput>,
+  readonly 'getDamagePhotoUrl': RPCHandler<GetDamagePhotoUrlInput, GetDamagePhotoUrlOutput>,
+  readonly 'requestDamagePhotoUpload': RPCHandler<RequestDamagePhotoUploadInput, RequestDamagePhotoUploadOutput>,
+  readonly 'saveDamagePhoto': RPCHandler<SaveDamagePhotoInput, null>,
   readonly 'onLowStock': RPCHandler<OnLowStockInput, null>,
   readonly 'applyStripeEvent': RPCHandler<ApplyStripeEventInput, ApplyStripeEventOutput>,
   readonly 'cancelOrder': RPCHandler<CancelOrderInput, null>,
   readonly 'createOrder': RPCHandler<CreateOrderInput, CreateOrderOutput>,
   readonly 'getOrder': RPCHandler<GetOrderInput, GetOrderOutput>,
   readonly 'listOrders': RPCHandler<ListOrdersInput, ListOrdersOutput>,
+  readonly 'requestRefund': RPCHandler<RequestRefundInput, RequestRefundOutput>,
+  readonly 'streamOrderPreparation': RPCHandler<StreamOrderPreparationInput, StreamOrderPreparationOutput>,
   readonly 'cleanupAbandonedBaskets': RPCHandler<null, null>,
   readonly 'dailySalesReport': RPCHandler<null, null>,
   readonly 'listDueRestockAlerts': RPCHandler<null, ListDueRestockAlertsOutput>,
@@ -256,6 +291,9 @@ export type RPCMap = {
   readonly 'chargeCard': RPCHandler<ChargeCardInput, ChargeCardOutput>,
   readonly 'startCheckout': RPCHandler<StartCheckoutInput, StartCheckoutOutput>,
   readonly 'startRefund': RPCHandler<StartRefundInput, StartRefundOutput>,
+  readonly 'startRefundApproval': RPCHandler<StartRefundApprovalInput, StartRefundApprovalOutput>,
+  readonly 'answerRefundApproval': RPCHandler<AnswerRefundApprovalInput, AnswerRefundApprovalOutput>,
+  readonly 'listRefundsAwaitingApproval': RPCHandler<null, ListRefundsAwaitingApprovalOutput>,
   readonly 'conditionalReport': RPCHandler<null, null>,
   readonly 'startExport': RPCHandler<null, StartExportOutput>,
   readonly 'checkItemAvailability': RPCHandler<CheckItemAvailabilityInput, CheckItemAvailabilityOutput>,

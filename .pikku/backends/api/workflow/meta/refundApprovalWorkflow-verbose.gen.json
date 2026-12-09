@@ -1,0 +1,104 @@
+{
+  "name": "refundApprovalWorkflow",
+  "pikkuFuncId": "refundApprovalWorkflow",
+  "source": "dsl",
+  "title": "Refund Approval",
+  "tags": [
+    "orders"
+  ],
+  "nodes": {
+    "step_0": {
+      "nodeId": "step_0",
+      "flow": "approval",
+      "reason": "Manager approves the refund",
+      "outputVar": "decision",
+      "expiry": "3d",
+      "next": "step_1"
+    },
+    "step_1": {
+      "nodeId": "step_1",
+      "flow": "branch",
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "decision.status === 'expired'"
+          },
+          "entry": "step_1_branch0_0"
+        }
+      ],
+      "next": "step_2"
+    },
+    "step_1_branch0_0": {
+      "nodeId": "step_1_branch0_0",
+      "flow": "return",
+      "outputs": {
+        "outcome": {
+          "from": "expression",
+          "expression": "'expired' as const"
+        }
+      }
+    },
+    "step_2": {
+      "nodeId": "step_2",
+      "flow": "branch",
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "!decision.data.approve"
+          },
+          "entry": "step_2_branch0_0"
+        }
+      ],
+      "next": "Cancel the order"
+    },
+    "step_2_branch0_0": {
+      "nodeId": "step_2_branch0_0",
+      "flow": "return",
+      "outputs": {
+        "outcome": {
+          "from": "expression",
+          "expression": "'declined' as const"
+        }
+      }
+    },
+    "Cancel the order": {
+      "nodeId": "Cancel the order",
+      "rpcName": "cancelOrder",
+      "stepName": "Cancel the order",
+      "next": "step_4",
+      "input": {
+        "orderId": {
+          "$ref": "trigger",
+          "path": "orderId"
+        }
+      },
+      "stepHash": "e4c641b81cfd"
+    },
+    "step_4": {
+      "nodeId": "step_4",
+      "flow": "return",
+      "outputs": {
+        "outcome": {
+          "from": "expression",
+          "expression": "'refunded' as const"
+        }
+      }
+    }
+  },
+  "entryNodeIds": [
+    "step_0"
+  ],
+  "graphHash": "a777a150c48b",
+  "deterministic": false,
+  "plannedSteps": [
+    {
+      "stepName": "__workflow_approval:Manager approves the refund",
+      "displayName": "Manager approves the refund"
+    },
+    {
+      "stepName": "Cancel the order"
+    }
+  ]
+}

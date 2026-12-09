@@ -16,6 +16,13 @@ import { createOrder } from '../functions/orders/create-order.function.js'
 import { getOrder } from '../functions/orders/get-order.function.js'
 import { listOrders } from '../functions/orders/list-orders.function.js'
 import { cancelOrder } from '../functions/orders/cancel-order.function.js'
+import { streamOrderPreparation } from '../functions/orders/stream-order-preparation.function.js'
+import { requestItemPhotoUpload } from '../functions/items/request-item-photo-upload.function.js'
+import { saveItemPhoto } from '../functions/items/save-item-photo.function.js'
+import { requestDamagePhotoUpload } from '../functions/media/request-damage-photo-upload.function.js'
+import { saveDamagePhoto } from '../functions/media/save-damage-photo.function.js'
+import { getDamagePhotoUrl } from '../functions/media/get-damage-photo-url.function.js'
+import { describeDamagePhoto } from '../functions/media/describe-damage-photo.function.js'
 
 // @snippet start shopRoutes
 // @snippet start wireHttp
@@ -54,7 +61,9 @@ export const shopRoutes = defineHTTPRoutes({
 // @snippet end wireHttp
 // @snippet end shopRoutes
 
+// @snippet start httpRoutesWiring
 wireHTTPRoutes({ routes: { shop: shopRoutes } })
+// @snippet end httpRoutesWiring
 
 // @snippet start httpSingleRoute
 // Wire a single route — good for one-offs
@@ -101,3 +110,59 @@ wireHTTP({ method: 'get', route: '/items/:itemId', func: getItem, auth: false })
 
 wireHTTP({ method: 'post', route: '/exports', func: startExport, auth: true })
 wireHTTP({ method: 'post', route: '/reports/conditional', func: conditionalReport, auth: true })
+
+// @snippet start httpSse
+// One way, server to client: `sse: true` turns a GET into a stream the browser
+// reads with EventSource. The same function still answers as a plain RPC.
+wireHTTP({
+  method: 'get',
+  route: '/orders/:orderId/preparation',
+  func: streamOrderPreparation,
+  sse: true,
+  auth: true,
+})
+// @snippet end httpSse
+
+// @snippet start httpUpload
+// The browser PUTs the bytes straight at storage using the presigned URL, then
+// tells the server the file is there. The bytes never pass through this server.
+wireHTTP({
+  method: 'post',
+  route: '/items/:itemId/photo/upload',
+  func: requestItemPhotoUpload,
+  auth: true,
+})
+wireHTTP({
+  method: 'post',
+  route: '/items/:itemId/photo',
+  func: saveItemPhoto,
+  auth: true,
+})
+
+// A private file: the same loop, plus a permission on the call that hands out
+// the read URL, because whoever holds that URL can read the file until it expires.
+wireHTTP({
+  method: 'post',
+  route: '/orders/:orderId/damage-photo/upload',
+  func: requestDamagePhotoUpload,
+  auth: true,
+})
+wireHTTP({
+  method: 'post',
+  route: '/orders/:orderId/damage-photo',
+  func: saveDamagePhoto,
+  auth: true,
+})
+wireHTTP({
+  method: 'get',
+  route: '/orders/:orderId/damage-photo',
+  func: getDamagePhotoUrl,
+  auth: true,
+})
+wireHTTP({
+  method: 'post',
+  route: '/orders/:orderId/damage-photo/describe',
+  func: describeDamagePhoto,
+  auth: true,
+})
+// @snippet end httpUpload

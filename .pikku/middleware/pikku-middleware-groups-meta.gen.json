@@ -102,7 +102,7 @@
         {
           "exportName": null,
           "sourceFile": "packages/functions/src/wirings/shop.http.ts",
-          "position": 3518,
+          "position": 4225,
           "isFactory": false
         }
       ]
@@ -110,7 +110,7 @@
     "/orders": {
       "exportName": null,
       "sourceFile": "packages/functions/src/wirings/shop.http.ts",
-      "position": 3763,
+      "position": 4470,
       "services": {
         "optimized": false,
         "services": []

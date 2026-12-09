@@ -27,6 +27,19 @@ wireHTTP({
   }),
 })
 
+wireHTTP({
+  method: "post",
+  route: "/webhooks/warehouse",
+  auth: false,
+  tags: ['pikku'],
+  func: pikkuSessionlessFunc({
+    tags: ['pikku'],
+    input: WebhookSourceBody,
+    func: async (_services, _data, wire) =>
+      receiveWebhookSourceRequest("warehouse", wire),
+  }),
+})
+
 wireQueueWorker({
   name: 'pikku-incoming-webhooks',
   tags: ['pikku'],

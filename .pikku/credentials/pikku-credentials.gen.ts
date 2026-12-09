@@ -11,11 +11,13 @@ import { ShippingProviderSchema } from '../../packages/functions/src/wirings/sho
 
 export type CredentialsMap = {
   'shipping-provider': z.infer<typeof ShippingProviderSchema>
+  'warehouseWebhookSecret': string
 }
 
 const CREDENTIALS_META: Record<string, CredentialMetaInfo> = {
   'stripeWebhookSecret': { name: 'stripeWebhookSecret', displayName: "Stripe Webhook Signing Secret", type: 'singleton' },
-  'shipping-provider': { name: 'shipping-provider', displayName: "Shipping Provider", type: 'singleton', oauth2: true }
+  'shipping-provider': { name: 'shipping-provider', displayName: "Shipping Provider", type: 'singleton', oauth2: true },
+  'warehouseWebhookSecret': { name: 'warehouseWebhookSecret', displayName: "warehouse webhook secret", type: 'singleton' }
 }
 
 pikkuState(null, 'package', 'credentialsMeta', CREDENTIALS_META)

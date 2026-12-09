@@ -7,4 +7,4 @@ import metaData from './pikku-webhook-sources-meta.gen.json' with { type: 'json'
 
 pikkuState(null, 'trigger', 'webhookSourceMeta', metaData as WebhookSourcesMeta)
 
-export type WebhookSourceNames = 'stripe'
+export type WebhookSourceNames = 'stripe' | 'warehouse'

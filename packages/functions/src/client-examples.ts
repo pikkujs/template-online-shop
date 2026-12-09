@@ -67,3 +67,39 @@ async function agentStreamExamples() {
   return stream
 }
 // @snippet end aiAgentStreamClient
+
+// @snippet start contentBrowserUpload
+export async function uploadDamagePhoto(
+  orderId: string,
+  photo: File,
+  contentType: 'image/jpeg' | 'image/png' | 'image/webp'
+) {
+  const serverUrl = 'http://localhost:4000'
+  pikkuFetch.setServerUrl(serverUrl)
+  pikkuFetch.setAuthorizationJWT('user-jwt-token')
+
+  const upload = await pikkuFetch.post('/orders/:orderId/damage-photo/upload', {
+    orderId,
+    fileName: photo.name,
+    contentType,
+  })
+
+  // The file itself is the body, sent without the session: the URL is the
+  // grant. `uploadFile` resolves a relative URL against the server URL, and
+  // throws if the upload fails, so the key is only saved once the bytes landed.
+  const { fileKey } = await pikkuFetch.uploadFile(upload, photo, contentType)
+
+  await pikkuFetch.post('/orders/:orderId/damage-photo', {
+    orderId,
+    fileKey,
+    contentType,
+  })
+
+  // A fresh URL per view: it expires, the key does not. <img src={url} />
+  const { url } = await pikkuFetch.get('/orders/:orderId/damage-photo', {
+    orderId,
+  })
+  // `url` may be relative to the API server; absolute URLs pass through.
+  return new URL(url, serverUrl).toString()
+}
+// @snippet end contentBrowserUpload

@@ -27,7 +27,7 @@ export const createOrder = pikkuFunc({
   input: CreateOrderInput,
   output: CreateOrderOutput,
   func: async (
-    { kysely, queueService, audit },
+    { kysely, queueService, audit, analytics },
     { basketId, shippingAddress, cardToken },
     { session, rpc }
   ) => {
@@ -131,6 +131,15 @@ export const createOrder = pikkuFunc({
         metadata: { orderId, userId },
       })
       // @snippet end auditDispatch
+      // @snippet start checkoutCompleted
+      // `analytics` is optional: the runtime supplies it, and a missing one
+      // must not fail an order that is already paid.
+      await analytics?.record({
+        name: 'checkout_completed',
+        amount: totalCents / 100,
+        currency: 'GBP',
+      })
+      // @snippet end checkoutCompleted
     }
 
     return { orderId, status: orderStatus, totalCents }

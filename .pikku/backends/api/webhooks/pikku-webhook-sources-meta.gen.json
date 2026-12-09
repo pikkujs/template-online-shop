@@ -8,5 +8,20 @@
     "check": "stripe:stripeWebhookCheck",
     "setup": "stripe:stripeWebhookSetup",
     "teardown": "stripe:stripeWebhookTeardown"
+  },
+  "warehouse": {
+    "name": "warehouse",
+    "method": "post",
+    "route": "/webhooks/warehouse",
+    "events": [
+      "stock.low"
+    ],
+    "receive": "warehouseWebhookReceive",
+    "verify": {
+      "kind": "hmac",
+      "header": "x-warehouse-signature",
+      "algorithm": "sha256"
+    },
+    "credential": "warehouseWebhookSecret"
   }
 }

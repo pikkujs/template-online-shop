@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"approve":{"type":"boolean"},"note":{"type":"string","maxLength":500},"runId":{"type":"string"}},"required":["approve","runId"],"additionalProperties":false}

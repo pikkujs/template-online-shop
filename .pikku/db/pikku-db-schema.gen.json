@@ -1337,6 +1337,18 @@
           "type": "TEXT",
           "nullable": false,
           "isPrimaryKey": false
+        },
+        {
+          "name": "damage_photo_key",
+          "type": "TEXT",
+          "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "damage_photo_type",
+          "type": "TEXT",
+          "nullable": true,
+          "isPrimaryKey": false
         }
       ]
     },
