@@ -1,4 +1,4 @@
-import { Button, Text } from '@pikku/mantine/core'
+import { Button } from '@/components/ui/button'
 import { sep } from '@pikku/react'
 import { asI18n, m } from '@/i18n/messages'
 
@@ -12,7 +12,7 @@ export function AddButton({ name }: { name: string }) {
       <Button>Add to basket</Button>
 
       {/* data from the server is said to be data, not copy */}
-      <Text>{asI18n(name)}</Text>
+      <p>{asI18n(name)}</p>
     </>
   )
 }
@@ -22,11 +22,11 @@ export function AddButton({ name }: { name: string }) {
 export function Breadcrumb({ category, name }: { category: string; name: string }) {
   // punctuation is not translated, and sep only takes punctuation
   return (
-    <Text>
+    <p>
       {asI18n(category)}
       {sep(' · ')}
       {asI18n(name)}
-    </Text>
+    </p>
   )
 }
 // @snippet end tr-sep

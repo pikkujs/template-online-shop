@@ -1,17 +1,13 @@
 import type { FC } from 'react'
-import {
-  Alert,
-  Badge,
-  Box,
-  Card,
-  Skeleton,
-  Stack,
-  Table,
-  Text,
-  Title,
-} from '@pikku/mantine/core'
+import { Link } from '@tanstack/react-router'
+import { ChevronRight } from 'lucide-react'
+import { Alert } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
+import { PageHeader } from '@/components/ui/page-header'
+import { Skeleton } from '@/components/ui/skeleton'
 import { QueryErrorCard } from '@/components/QueryErrorCard'
-import { STATUS_TEXT_COLOR } from '@/lib/status-color'
+import { orderStatusTone } from '@/lib/status-color'
 import { usePikkuQuery } from '@sdk/api/pikku-react-query.gen'
 import { m, asI18n } from '@/i18n/messages'
 import { orderStatus } from '@/i18n/i18n-enum.gen'
@@ -20,15 +16,6 @@ import { useLocale } from '@/i18n/config'
 
 const money = (cents: number) =>
   new Intl.NumberFormat(undefined, { style: 'currency', currency: 'GBP' }).format(cents / 100)
-
-const STATUS_COLOR: Record<OrderStatusKey, string> = {
-  pending: 'gray',
-  paid: 'teal',
-  payment_failed: 'red',
-  shipped: 'blue',
-  cancelled: 'orange',
-  refunded: 'violet',
-}
 
 type Props = {
   /** Set immediately after checkout, so the receipt says the purchase worked. */
@@ -55,80 +42,79 @@ export const OrdersPage: FC<Props> = ({ justPlaced }) => {
   )
 
   return (
-    <Stack gap="lg">
-      <Box>
-        <Title order={1} fz={30} fw={650} style={{ letterSpacing: '-0.02em' }}>
-          {m.orders__title()}
-        </Title>
-        <Text c="dimmed" size="sm">
-          {m.orders__subtitle()}
-        </Text>
-      </Box>
+    <div className="flex flex-col gap-6">
+      <PageHeader title={m.orders__title()} description={m.orders__subtitle()} />
 
-      {justPlaced && (
-        <Alert color="teal" variant="light">
-          {m.orders__just_placed()}
-        </Alert>
-      )}
+      {justPlaced && <Alert tone="success">{m.orders__just_placed()}</Alert>}
 
       {orders.isError ? (
         <QueryErrorCard error={orders.error} onRetry={() => void orders.refetch()} />
       ) : orders.isLoading ? (
-        <Stack gap="xs">
+        <div className="flex flex-col gap-2">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} h={44} radius="sm" />
+            <Skeleton key={i} className="h-11" />
           ))}
-        </Stack>
+        </div>
       ) : (orders.data ?? []).length === 0 ? (
-        <Card withBorder radius="md" p="xl">
-          <Stack align="center" gap={4}>
-            <Text fw={600}>{m.orders__empty_title()}</Text>
-            <Text c="dimmed" size="sm">
-              {m.orders__empty_hint()}
-            </Text>
-          </Stack>
+        <Card className="flex flex-col items-center gap-1 px-6 py-12 text-center">
+          <p className="font-semibold">{m.orders__empty_title()}</p>
+          <p className="text-sm text-muted-foreground">{m.orders__empty_hint()}</p>
         </Card>
       ) : (
-        <Card withBorder radius="md" p={0}>
-          <Table.ScrollContainer minWidth={560} type="native">
-            <Table highlightOnHover verticalSpacing="sm" horizontalSpacing="md">
-              <Table.Thead>
-                <Table.Tr>
-                  <Table.Th>{m.orders__col_order()}</Table.Th>
-                  <Table.Th>{m.orders__col_status()}</Table.Th>
-                  <Table.Th>{m.orders__col_total()}</Table.Th>
-                </Table.Tr>
-              </Table.Thead>
-              <Table.Tbody>
-                {(orders.data ?? []).map((order) => (
-                  <Table.Tr key={order.orderId}>
-                    <Table.Td>
-                      <Text size="sm" ff="monospace">
-                        {asI18n(order.orderId.slice(0, 8))}
-                      </Text>
-                    </Table.Td>
-                    <Table.Td>
-                      <Badge
-                        size="md"
-                        variant="light"
-                        color={STATUS_COLOR[order.status as OrderStatusKey]}
-                        styles={{ label: { color: STATUS_TEXT_COLOR } }}
-                      >
-                        {orderStatus[order.status as OrderStatusKey]()}
-                      </Badge>
-                    </Table.Td>
-                    <Table.Td>
-                      <Text size="sm" fw={600}>
-                        {asI18n(money(order.totalCents))}
-                      </Text>
-                    </Table.Td>
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Table.ScrollContainer>
+        <Card className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b text-start text-xs text-muted-foreground">
+                <th scope="col" className="px-3 sm:px-4 py-2.5 text-start font-medium">
+                  {m.orders__col_order()}
+                </th>
+                <th scope="col" className="px-3 sm:px-4 py-2.5 text-start font-medium">
+                  {m.orders__col_status()}
+                </th>
+                <th scope="col" className="px-3 sm:px-4 py-2.5 text-end font-medium">
+                  {m.orders__col_total()}
+                </th>
+                <th scope="col" className="w-0 px-3 sm:px-4 py-2.5">
+                  <span className="sr-only">{m.order__view()}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {(orders.data ?? []).map((order) => (
+                <tr
+                  key={order.orderId}
+                  className="group relative border-b transition-colors last:border-b-0 hover:bg-muted/60"
+                >
+                  <td className="px-3 sm:px-4 py-3 font-mono text-[0.8125rem]">
+                    {asI18n(order.orderId.slice(0, 8))}
+                  </td>
+                  <td className="px-3 sm:px-4 py-3">
+                    <Badge tone={orderStatusTone(order.status)}>
+                      {orderStatus[order.status as OrderStatusKey]()}
+                    </Badge>
+                  </td>
+                  <td className="px-3 sm:px-4 py-3 text-end font-semibold tabular-nums">
+                    {asI18n(money(order.totalCents))}
+                  </td>
+                  <td className="px-3 sm:px-4 py-3 text-end">
+                    {/* The link covers the row (its ::after fills the relative <tr>),
+                        so the whole row opens the order while the link stays the
+                        one focusable, nameable target. */}
+                    <Link
+                      to="/app/orders/$orderId"
+                      params={{ orderId: order.orderId }}
+                      className="inline-flex items-center gap-1 rounded-sm align-middle text-[0.8125rem] font-medium text-muted-foreground outline-none group-hover:text-foreground after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-ring/40"
+                    >
+                      <span className="max-sm:sr-only">{m.order__view()}</span>
+                      <ChevronRight aria-hidden className="size-3.5 rtl:rotate-180" />
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </Card>
       )}
-    </Stack>
+    </div>
   )
 }

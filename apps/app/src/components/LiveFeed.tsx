@@ -1,5 +1,6 @@
 import { useEffect, useState, type FC } from 'react'
-import { Badge, Card, Group, Stack, Text } from '@pikku/mantine/core'
+import { Badge } from './ui/badge'
+import { Card, CardTitle } from './ui/card'
 import { m, asI18n } from '@/i18n/messages'
 import { apiUrl } from '@/lib/env'
 import { useLocale } from '@/i18n/config'
@@ -52,26 +53,26 @@ export const LiveFeed: FC = () => {
   }, [])
 
   return (
-    <Card withBorder radius="md" padding="lg">
-      <Stack gap="xs">
-        <Group justify="space-between">
-          <Text fw={600}>{m.live__title()}</Text>
-          <Badge size="sm" variant="light" color={connected ? 'teal' : 'gray'}>
-            {connected ? m.live__subtitle() : m.live__offline()}
-          </Badge>
-        </Group>
-        {events.length === 0 ? (
-          <Text c="dimmed" size="sm">
-            {connected ? m.live__waiting() : m.live__offline()}
-          </Text>
-        ) : (
-          events.map((event, index) => (
-            <Text key={index} size="xs" ff="monospace" c="dimmed" lineClamp={1}>
+    <Card className="flex flex-col gap-3 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <CardTitle>{m.live__title()}</CardTitle>
+        <Badge size="sm" tone={connected ? 'success' : 'neutral'}>
+          {connected ? m.live__subtitle() : m.live__offline()}
+        </Badge>
+      </div>
+      {events.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          {connected ? m.live__waiting() : m.live__offline()}
+        </p>
+      ) : (
+        <ul aria-live="polite" className="flex flex-col gap-1">
+          {events.map((event, index) => (
+            <li key={index} className="truncate font-mono text-xs text-muted-foreground">
               {asI18n(event)}
-            </Text>
-          ))
-        )}
-      </Stack>
+            </li>
+          ))}
+        </ul>
+      )}
     </Card>
   )
 }

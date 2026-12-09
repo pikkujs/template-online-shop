@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { paraglideEnums } from '@pikku/paraglide/vite'
@@ -25,6 +26,7 @@ export default defineConfig({
       enumsFile: '../../.pikku/db/enums.gen.ts',
     }),
     // @snippet end paraglide-enums-vite-config
+    tailwindcss(),
     tanstackStart({ spa: { enabled: true, prerender: { outputPath: '/index.html' } } }),
     react(),
     // Dev-only (apply: 'serve'), and nothing in src/ imports it: keeps the app

@@ -1,5 +1,4 @@
 import type { FC } from 'react'
-import { AppShell as MantineAppShell, Box, Stack } from '@pikku/mantine/core'
 import { Outlet } from '@tanstack/react-router'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
@@ -21,37 +20,35 @@ export const AppShell: FC = () => {
   const navItems = useNavItems()
 
   return (
-    <MantineAppShell
-      navbar={{ width: 236, breakpoint: 'sm', collapsed: { mobile: true } }}
-      // `xl` on a 390px phone spends 64 of 390 points on gutters.
-      padding={{ base: 'md', sm: 'xl' }}
-    >
-      <MantineAppShell.Navbar p="md">
-        <Stack h="100%" gap={4}>
-          <Box px="xs" py="sm">
-            <Wordmark name={m.app__name()} size={26} />
-          </Box>
+    <div className="min-h-svh md:grid md:grid-cols-[14.75rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-svh flex-col gap-1 border-e bg-background p-4 md:flex">
+        <div className="px-2.5 py-3">
+          <Wordmark name={m.app__name()} size={26} />
+        </div>
 
-          <Box mt="xs">
-            <NavList items={navItems} />
-          </Box>
+        <nav aria-label={m.app_shell__menu()} className="mt-2">
+          <NavList items={navItems} />
+        </nav>
 
-          <Box mt="auto">
-            <ShellSettings />
-          </Box>
-        </Stack>
-      </MantineAppShell.Navbar>
+        <div className="mt-auto">
+          <ShellSettings />
+        </div>
+      </aside>
 
-      {/* Flex column so a full-height page can fill the region with `flex: 1`. */}
-      <MantineAppShell.Main style={{ display: 'flex', flexDirection: 'column' }}>
-        <Outlet />
+      {/* Flex column so a full-height page can fill the region with `flex-1`.
+          The gutter is tighter on a phone: 32px a side would spend a sixth of
+          a 390px screen on margins. */}
+      <main className="flex min-w-0 flex-col px-4 py-6 sm:px-6 md:px-10 md:py-9">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">
+          <Outlet />
+        </div>
 
-        {/* Clears the foot bar. A spacer rather than padding on Main, so it can be
-            hidden above `sm` instead of leaving dead space on desktop. */}
-        <Box hiddenFrom="sm" style={{ flex: 'none', height: TAB_BAR_FOOT }} />
+        {/* Clears the foot bar. A spacer rather than padding on main, so it can be
+            hidden from `md` up instead of leaving dead space on desktop. */}
+        <div aria-hidden className="flex-none md:hidden" style={{ height: TAB_BAR_FOOT }} />
 
         <MobileTabBar items={navItems} />
-      </MantineAppShell.Main>
-    </MantineAppShell>
+      </main>
+    </div>
   )
 }

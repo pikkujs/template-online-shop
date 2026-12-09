@@ -1,3 +1,6 @@
+/** @jsxImportSource react */
+// Framework-level samples, shown on pikku.dev as written: plain React, so the
+// app's i18n gate (`@pikku/react/i18n-jsx`) is switched off for this file only.
 import { PikkuProvider, createPikku, createFeatureFlags, useFeatureFlag } from '@pikku/react'
 import { PikkuFetch } from '@sdk/api/pikku-fetch.gen'
 import { PikkuRPC } from '@sdk/api/pikku-rpc.gen'

@@ -1,56 +1,25 @@
 import type { FC } from 'react'
-import { ActionIcon, Box, useMantineColorScheme } from '@pikku/mantine/core'
+import { Moon, Sun } from 'lucide-react'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
-
-const SunGlyph = () => (
-  <svg
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-  </svg>
-)
-
-const MoonGlyph = () => (
-  <svg
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-  </svg>
-)
+import { useColorScheme } from '@/lib/color-scheme'
+import { Button } from './ui/button'
 
 export const ColorSchemeToggle: FC = () => {
   useLocale()
-  const { toggleColorScheme } = useMantineColorScheme()
+  const [, toggle] = useColorScheme()
 
+  // Both glyphs render and CSS picks one, so the server HTML is already right
+  // whichever scheme the head script applied before hydration.
   return (
-    <ActionIcon
-      variant="default"
-      size={30}
+    <Button
+      variant="outline"
+      size="icon-sm"
       aria-label={m.preferences__color_scheme()}
-      onClick={toggleColorScheme}
+      onClick={toggle}
     >
-      <Box component="span" lh={0} lightHidden>
-        <SunGlyph />
-      </Box>
-      <Box component="span" lh={0} darkHidden>
-        <MoonGlyph />
-      </Box>
-    </ActionIcon>
+      <Sun aria-hidden className="hidden dark:block" />
+      <Moon aria-hidden className="dark:hidden" />
+    </Button>
   )
 }

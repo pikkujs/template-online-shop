@@ -1,13 +1,13 @@
 import type { FC } from 'react'
-import { Button, Group, Stack } from '@pikku/mantine/core'
 import { useMutation } from '@tanstack/react-query'
+import { LogOut } from 'lucide-react'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
 import { signOut } from '@/lib/auth'
+import { cn } from '@/lib/utils'
 import { LanguageSelector } from '../LanguageSelector'
-import { ThemeSelector } from '../ThemeSelector'
 import { ColorSchemeToggle } from '../ColorSchemeToggle'
-import { SignOutGlyph } from './nav'
+import { Button } from '../ui/button'
 
 /**
  * Preferences + sign out — the foot of a sidebar, the end of a top bar, and the body
@@ -28,40 +28,39 @@ export const ShellSettings: FC<{ orientation?: 'vertical' | 'horizontal' }> = ({
     },
   })
 
+  const vertical = orientation === 'vertical'
+
   const signOutButton = (
     <Button
-      variant="subtle"
-      color="gray"
-      size={orientation === 'horizontal' ? 'xs' : undefined}
-      fullWidth={orientation === 'vertical'}
-      justify={orientation === 'vertical' ? 'flex-start' : undefined}
-      leftSection={<SignOutGlyph />}
+      variant="ghost"
+      size={vertical ? 'default' : 'xs'}
+      className={cn('text-muted-foreground hover:text-foreground', vertical && 'justify-start px-2.5')}
+      block={vertical}
       loading={signOutMutation.isPending}
       onClick={() => signOutMutation.mutate()}
     >
+      <LogOut aria-hidden strokeWidth={1.8} />
       {m.app_shell__sign_out()}
     </Button>
   )
 
-  if (orientation === 'horizontal') {
+  if (!vertical) {
     return (
-      <Group gap="xs" wrap="nowrap">
-        <ThemeSelector />
+      <div className="flex flex-nowrap items-center gap-2">
         <LanguageSelector />
         <ColorSchemeToggle />
         {signOutButton}
-      </Group>
+      </div>
     )
   }
 
   return (
-    <Stack gap="xs">
-      <ThemeSelector />
-      <Group gap="xs" wrap="nowrap">
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-nowrap items-center gap-2 px-1">
         <LanguageSelector />
         <ColorSchemeToggle />
-      </Group>
+      </div>
       {signOutButton}
-    </Stack>
+    </div>
   )
 }

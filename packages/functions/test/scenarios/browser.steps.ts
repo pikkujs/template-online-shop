@@ -242,7 +242,7 @@ export const capturesPage = pikkuScenarioStep({
     // still worth a picture, and the issue list will say why.
     await virtualUser.page.waitForLoadState('networkidle').catch(() => {})
     await virtualUser.page
-      .locator('[class*="mantine-Skeleton-root"]')
+      .locator('[data-slot="skeleton"]')
       .first()
       .waitFor({ state: 'detached', timeout: 5_000 })
       .catch(() => {})
@@ -401,7 +401,7 @@ export const clicksNear = pikkuScenarioStep({
     const virtualUser = session(browser)
     const control = virtualUser.page.getByRole('button', { name, exact: true })
     const container = virtualUser.page
-      .locator('[class*="mantine-Card-root"], tr, li, article')
+      .locator('[data-slot="card"], tr, li, article')
       .filter({ hasText: near })
       .filter({ has: control })
       .last()

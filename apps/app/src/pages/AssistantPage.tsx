@@ -1,5 +1,6 @@
 import type { FC } from 'react'
-import { Box, Stack, Text, Title } from '@pikku/mantine/core'
+import { Card } from '@/components/ui/card'
+import { PageHeader } from '@/components/ui/page-header'
 import { AgentChat } from '@/components/AgentChat'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
@@ -13,15 +14,11 @@ import { useLocale } from '@/i18n/config'
 export const AssistantPage: FC = () => {
   useLocale()
   return (
-    <Stack gap="lg" maw={720}>
-      <Box>
-        <Title order={1} fz={30} fw={650} style={{ letterSpacing: '-0.02em' }}>
-          {m.assistant__title()}
-        </Title>
-        <Text c="dimmed" size="sm">{m.assistant__subtitle()}</Text>
-      </Box>
-
-      <AgentChat agent="shop" />
-    </Stack>
+    <div className="flex max-w-3xl flex-col gap-6">
+      <PageHeader title={m.assistant__title()} description={m.assistant__subtitle()} />
+      <Card className="p-5">
+        <AgentChat agent="shop" />
+      </Card>
+    </div>
   )
 }

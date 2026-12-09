@@ -1,12 +1,14 @@
 import type { FC } from 'react'
 import type { I18nString } from '@pikku/react'
-import { Anchor, Button, PasswordInput, Stack, Text } from '@pikku/mantine/core'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { useMutation } from '@tanstack/react-query'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
+import { TextLink } from '@/components/TextLink'
 import { AuthShell } from '@/components/AuthShell'
+import { Button } from '@/components/ui/button'
+import { PasswordField } from '@/components/ui/field'
 import { RESET_TOKEN_INVALID, resetPassword } from '@/lib/auth'
 
 const MIN_PASSWORD = 8
@@ -36,9 +38,9 @@ export const ResetPasswordPage: FC = () => {
   const footer = (
     <>
       {m.auth__reset__footer_prompt()}{' '}
-      <Anchor component={Link} to="/app/login">
+      <TextLink to="/app/login">
         {m.auth__reset__footer_action()}
-      </Anchor>
+      </TextLink>
     </>
   )
 
@@ -52,8 +54,8 @@ export const ResetPasswordPage: FC = () => {
         description={m.auth__reset__missing_token()}
         footer={footer}
       >
-        <Button component={Link} to="/app/forgot-password" fullWidth>
-          {m.auth__forgot__cta()}
+        <Button asChild block>
+          <Link to="/app/forgot-password">{m.auth__forgot__cta()}</Link>
         </Button>
       </AuthShell>
     )
@@ -73,13 +75,14 @@ export const ResetPasswordPage: FC = () => {
       footer={footer}
     >
       <form
+        noValidate
         onSubmit={(event) => {
           event.preventDefault()
           event.stopPropagation()
           void form.handleSubmit()
         }}
       >
-        <Stack gap="sm">
+        <div className="flex flex-col gap-4">
           <form.Field
             name="password"
             validators={{
@@ -88,7 +91,7 @@ export const ResetPasswordPage: FC = () => {
             }}
           >
             {(field) => (
-              <PasswordInput
+              <PasswordField
                 label={m.auth__reset__password_label()}
                 placeholder={m.common__password_placeholder()}
                 value={field.state.value}
@@ -110,7 +113,7 @@ export const ResetPasswordPage: FC = () => {
                 }}
               >
                 {(field) => (
-                  <PasswordInput
+                  <PasswordField
                     label={m.auth__reset__confirm_label()}
                     placeholder={m.common__password_placeholder()}
                     value={field.state.value}
@@ -125,21 +128,21 @@ export const ResetPasswordPage: FC = () => {
           </form.Subscribe>
 
           {error ? (
-            <Text c="red" size="sm">
+            <p role="alert" className="text-sm text-destructive">
               {error}
-            </Text>
+            </p>
           ) : null}
 
           {reset.isSuccess ? (
-            <Text c="dimmed" size="sm">
+            <p role="status" className="text-sm text-muted-foreground">
               {m.auth__reset__success()}
-            </Text>
+            </p>
           ) : null}
 
-          <Button type="submit" loading={reset.isPending} fullWidth>
+          <Button type="submit" loading={reset.isPending} block>
             {m.auth__reset__cta()}
           </Button>
-        </Stack>
+        </div>
       </form>
     </AuthShell>
   )

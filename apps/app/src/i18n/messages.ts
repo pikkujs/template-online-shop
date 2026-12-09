@@ -1,6 +1,6 @@
 // Typed message functions for the app. `m.landing_title()` returns a branded
-// I18nString, so it satisfies the @pikku/mantine i18n gate with no call-site
-// boilerplate.
+// I18nString, so it satisfies the i18n gate (the `@pikku/react/i18n-jsx` JSX
+// runtime, plus the `WithText` component props) with no call-site boilerplate.
 //
 // Each message is wrapped once so i18n-debug masking (█) still works. Wrapping
 // the whole namespace forgoes Paraglide per-message tree-shaking — fine here:
@@ -28,5 +28,5 @@ export const m = _wrapped as unknown as Branded<typeof _m>
 // Re-export asI18n so every call site imports BOTH i18n helpers from this one
 // module — `import { asI18n, m } from '@/i18n/messages'`. asI18n brands an opaque
 // runtime string (a server name/slug/id or a formatted date/number) so it passes
-// the @pikku/mantine i18n gate; m.key() is for static copy. Keep them co-located.
+// the i18n gate; m.key() is for static copy. Keep them co-located.
 export { asI18n } from '@pikku/react'

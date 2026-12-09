@@ -3,7 +3,7 @@
 // reconciled against the database enum columns.
 import { m } from './messages.js'
 import type { I18nString } from '@pikku/react'
-import type { OrderStatus } from '../../../../.pikku/db/enums.gen.js'
+import type { OrderStatus, RestockAlertStatus } from '../../../../.pikku/db/enums.gen.js'
 
 /** A message accessor — call it at render time so the label tracks the active locale. */
 export type I18nMessage = () => I18nString
@@ -19,3 +19,9 @@ export const orderStatus = {
   refunded: m.enum__order_status__refunded,
 } satisfies EnumLabel<OrderStatus>
 export type OrderStatusKey = keyof typeof orderStatus
+
+export const restockAlertStatus = {
+  waiting: m.enum__restock_alert_status__waiting,
+  sent: m.enum__restock_alert_status__sent,
+} satisfies EnumLabel<RestockAlertStatus>
+export type RestockAlertStatusKey = keyof typeof restockAlertStatus

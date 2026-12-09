@@ -1,8 +1,9 @@
-import { Select } from '@pikku/mantine/core'
+import { asI18n } from '@pikku/react'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
 import { supportedLocales } from '@/i18n/config'
 import { usePreferences } from '@/contexts/preferences'
+import { Select } from './ui/select'
 
 const LOCALE_LABELS: Record<string, string> = {
   en: 'English',
@@ -20,20 +21,20 @@ export function LanguageSelector() {
   // (added via `fabric i18n --add-locale`, which registers it in settings.json).
   if (supportedLocales.length <= 1) return null
 
-  const data = supportedLocales.map((code) => ({
-    value: code,
-    label: LOCALE_LABELS[code] ?? code.toUpperCase(),
-  }))
+  const options = supportedLocales.map((code) => {
+    // A language's own name for itself is data, not copy to translate.
+    const name = LOCALE_LABELS[code] ?? code.toUpperCase()
+    return { value: code, label: asI18n(name) }
+  })
 
   return (
     <Select
       aria-label={m.preferences__language()}
-      data={data}
+      options={options}
       value={locale}
-      onChange={(v) => v && setLocale(v)}
-      size="xs"
-      w={110}
-      allowDeselect={false}
+      onChange={setLocale}
+      size="sm"
+      className="w-28"
     />
   )
 }

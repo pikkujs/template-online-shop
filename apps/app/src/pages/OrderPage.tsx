@@ -1,10 +1,14 @@
 import { useState, type FC } from 'react'
-import {
-  Alert, Anchor, Badge, Box, Button, Card, Divider, Group, Skeleton, Stack, Text, Title,
-} from '@pikku/mantine/core'
 import { Link } from '@tanstack/react-router'
+import { ArrowLeft } from 'lucide-react'
+import { Alert } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import { Skeleton } from '@/components/ui/skeleton'
 import { QueryErrorCard } from '@/components/QueryErrorCard'
-import { STATUS_TEXT_COLOR } from '@/lib/status-color'
+import { orderStatusTone } from '@/lib/status-color'
 import { usePikkuQuery, usePikkuMutation } from '@sdk/api/pikku-react-query.gen'
 import { m, asI18n } from '@/i18n/messages'
 import { orderStatus } from '@/i18n/i18n-enum.gen'
@@ -13,11 +17,6 @@ import { useLocale } from '@/i18n/config'
 
 const money = (cents: number) =>
   new Intl.NumberFormat(undefined, { style: 'currency', currency: 'GBP' }).format(cents / 100)
-
-const STATUS_COLOR: Record<string, string> = {
-  pending: 'gray', paid: 'teal', payment_failed: 'red',
-  shipped: 'blue', cancelled: 'orange', refunded: 'violet',
-}
 
 type Props = { orderId: string }
 
@@ -41,7 +40,7 @@ export const OrderPage: FC<Props> = ({ orderId }) => {
   const startRefund = usePikkuMutation('startRefund')
   const [failed, setFailed] = useState(false)
 
-  if (order.isLoading) return <Skeleton h={240} radius="md" />
+  if (order.isLoading) return <Skeleton className="h-60 max-w-3xl rounded-lg" />
   if (order.isError) {
     return <QueryErrorCard error={order.error} onRetry={() => void order.refetch()} />
   }
@@ -52,99 +51,86 @@ export const OrderPage: FC<Props> = ({ orderId }) => {
   // this again server-side — this only decides whether to offer the button.
   const refundable = data.status === 'paid' || data.status === 'shipped'
   const address = data.shippingAddress as Record<string, string>
+  const addressLine = [address.line1, address.line2, address.city, address.postcode, address.country]
+    .filter(Boolean)
+    .join(', ')
 
   return (
-    <Stack gap="lg" maw={720}>
-      <Anchor component={Link} to="/app/orders" size="sm">
+    <div className="flex max-w-3xl flex-col gap-6">
+      <Link
+        to="/app/orders"
+        className="inline-flex w-fit items-center gap-1.5 rounded-sm text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40"
+      >
+        <ArrowLeft aria-hidden className="size-4 rtl:rotate-180" />
         {m.order__back()}
-      </Anchor>
+      </Link>
 
-      <Group justify="space-between" align="flex-start" wrap="wrap">
-        <Box>
-          <Title order={1} fz={30} fw={650} style={{ letterSpacing: '-0.02em' }}>
-            {m.order__title({ ref: data.orderId.slice(0, 8) })}
-          </Title>
-        </Box>
-        <Badge
-          size="lg"
-          variant="light"
-          color={STATUS_COLOR[data.status] ?? 'gray'}
-          styles={{ label: { color: STATUS_TEXT_COLOR } }}
-        >
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-[1.75rem] leading-tight font-[650] tracking-[-0.02em] sm:text-[1.875rem]">
+          {m.order__title({ ref: data.orderId.slice(0, 8) })}
+        </h1>
+        <Badge size="lg" tone={orderStatusTone(data.status)}>
           {orderStatus[data.status as OrderStatusKey]?.() ?? asI18n(data.status)}
         </Badge>
-      </Group>
+      </header>
 
-      {failed && (
-        <Alert color="red" variant="light">
-          {m.order__cancel_failed()}
-        </Alert>
-      )}
+      {failed && <Alert tone="danger">{m.order__cancel_failed()}</Alert>}
 
-      <Card withBorder radius="md" padding="lg">
-        <Stack gap="sm">
+      <Card className="flex flex-col gap-3 p-5">
+        <ul className="flex flex-col gap-2.5">
           {data.items.map((line) => (
-            <Group key={line.itemId} justify="space-between" wrap="nowrap">
-              <Text size="sm">{asI18n(String(`${line.quantity} × ${line.name}`))}</Text>
-              <Text size="sm" fw={600} style={{ flexShrink: 0 }}>
+            <li key={line.itemId} className="flex items-baseline justify-between gap-4 text-sm">
+              <span className="min-w-0">{asI18n(String(`${line.quantity} × ${line.name}`))}</span>
+              <span className="shrink-0 font-semibold tabular-nums">
                 {asI18n(money(line.lineTotalCents))}
-              </Text>
-            </Group>
+              </span>
+            </li>
           ))}
-          <Divider />
-          <Group justify="space-between">
-            <Text fw={600}>{m.order__total()}</Text>
-            <Text fw={700} fz="lg">{asI18n(money(data.totalCents))}</Text>
-          </Group>
-        </Stack>
+        </ul>
+        <Separator />
+        <div className="flex items-baseline justify-between gap-4">
+          <span className="font-semibold">{m.order__total()}</span>
+          <span className="text-lg font-bold tabular-nums">{asI18n(money(data.totalCents))}</span>
+        </div>
+        <Separator />
+        <div className="flex flex-col gap-1">
+          <p className="text-sm font-semibold">{m.order__shipping()}</p>
+          <p className="text-sm text-muted-foreground">{asI18n(addressLine)}</p>
+        </div>
       </Card>
 
-      <Card withBorder radius="md" padding="lg">
-        <Stack gap={4}>
-          <Text fw={600} size="sm">{m.order__shipping()}</Text>
-          <Text c="dimmed" size="sm">
-            {asI18n([address.line1, address.line2, address.city, address.postcode, address.country]
-              .filter(Boolean)
-              .join(', '))}
-          </Text>
-        </Stack>
-      </Card>
-
-      <Group>
-        {refundable && (
-          <Button
-            variant="light"
-            color="violet"
-            loading={startRefund.isPending}
-            onClick={() =>
-              startRefund
-                .mutateAsync({ orderId, reason: 'requested_by_customer' })
-                .then(() => order.refetch())
-                .catch(() => setFailed(true))
-            }
-          >
-            {m.order__refund()}
-          </Button>
-        )}
-      </Group>
-
-      {cancellable && (
-        <Group>
-          <Button
-            variant="default"
-            color="red"
-            loading={cancelOrder.isPending}
-            onClick={() =>
-              cancelOrder
-                .mutateAsync({ orderId })
-                .then(() => order.refetch())
-                .catch(() => setFailed(true))
-            }
-          >
-            {m.order__cancel()}
-          </Button>
-        </Group>
+      {(refundable || cancellable) && (
+        <div className="flex flex-wrap gap-2">
+          {refundable && (
+            <Button
+              variant="outline"
+              loading={startRefund.isPending}
+              onClick={() =>
+                startRefund
+                  .mutateAsync({ orderId, reason: 'requested_by_customer' })
+                  .then(() => order.refetch())
+                  .catch(() => setFailed(true))
+              }
+            >
+              {m.order__refund()}
+            </Button>
+          )}
+          {cancellable && (
+            <Button
+              variant="ghost-destructive"
+              loading={cancelOrder.isPending}
+              onClick={() =>
+                cancelOrder
+                  .mutateAsync({ orderId })
+                  .then(() => order.refetch())
+                  .catch(() => setFailed(true))
+              }
+            >
+              {m.order__cancel()}
+            </Button>
+          )}
+        </div>
       )}
-    </Stack>
+    </div>
   )
 }

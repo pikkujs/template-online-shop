@@ -1,21 +1,23 @@
-import { useEffect, useState, type CSSProperties, type FC, type ReactNode } from 'react'
-import type { I18nString } from '@pikku/react'
-import { Box, Divider, Stack, Text, UnstyledButton, rem } from '@pikku/mantine/core'
+import { useEffect, useState, type FC } from 'react'
+import type { I18nNode, I18nString } from '@pikku/react'
 import { Link } from '@tanstack/react-router'
+import { Ellipsis } from 'lucide-react'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
+import { cn } from '@/lib/utils'
 import { Wordmark } from '../Wordmark'
+import { Separator } from '../ui/separator'
 import { MobileSheet } from './MobileSheet'
 import { ShellSettings } from './ShellSettings'
 import { TAB_BAR_HEIGHT, usePhone } from './mobileLayout'
-import { MoreGlyph, NavList, useActiveNavPath, type NavItem } from './nav'
+import { NavList, useActiveNavPath, type NavItem } from './nav'
 
 /** Five is the platform limit and the fifth slot keeps labels legible at 320px. */
 const MAX_TABS = 4
 
 export interface MobileTab {
   key: string
-  icon: ReactNode
+  icon: I18nNode
   label: I18nString
   active?: boolean
   onClick: () => void
@@ -23,36 +25,25 @@ export interface MobileTab {
   close?: () => void
 }
 
-function tabStyle(active: boolean): CSSProperties {
-  return {
-    flex: 1,
-    minWidth: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: rem(3),
-    color: active ? 'var(--mantine-primary-color-filled)' : 'var(--mantine-color-dimmed)',
-    transition: 'color 120ms ease',
-    WebkitTapHighlightColor: 'transparent',
-  }
-}
+const tabClasses = (active: boolean) =>
+  cn(
+    'flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-[3px] outline-none transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:bg-muted',
+    active ? 'text-foreground' : 'text-muted-foreground',
+  )
 
-const TabLabel: FC<{ children: I18nString }> = ({ children }) => (
-  <Text
-    component="span"
-    fz={10}
-    fw={500}
-    lh={1}
-    maw="100%"
-    style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+const TabLabel: FC<{ children: I18nString; active: boolean }> = ({ children, active }) => (
+  <span
+    className={cn(
+      'max-w-full truncate text-[0.625rem] leading-none',
+      active ? 'font-semibold' : 'font-medium',
+    )}
   >
     {children}
-  </Text>
+  </span>
 )
 
 /**
- * The phone's foot bar. Mount it once in the AppShell; it hides itself above 48em.
+ * The phone's foot bar. Mount it once in the AppShell; it hides itself from `md` up.
  *
  * Destinations get what's left of `MAX_TABS` after More and any `extraTabs`, and the
  * rest overflow into the More sheet — so adding screens can never break the layout.
@@ -76,6 +67,7 @@ export const MobileTabBar: FC<{
   const slots = Math.max(1, MAX_TABS - 1 - (extraTabs?.length ?? 0))
   const destinations = items.slice(0, slots)
   const overflow = items.slice(slots)
+  const overflowActive = overflow.some((item) => item.to === activePath)
 
   const closeExtras = (except?: string) => {
     for (const tab of extraTabs ?? []) if (tab.key !== except) tab.close?.()
@@ -83,45 +75,38 @@ export const MobileTabBar: FC<{
 
   return (
     <>
-      {/* `hiddenFrom`, not `usePhone`, so the server-rendered HTML is already correct. */}
-      <Box
-        component="nav"
-        hiddenFrom="sm"
+      {/* `md:hidden`, not `usePhone`, so the server-rendered HTML is already correct.
+          `pointer-events-auto` because an open sheet is modal, which switches
+          pointer events off for the rest of the page — the bar must stay live. */}
+      <nav
+        data-tab-bar
         aria-label={m.app_shell__menu()}
-        style={{
-          position: 'fixed',
-          insetInline: 0,
-          bottom: 0,
-          // Over the page, under Mantine's modal layer (200), so a sheet renders
-          // above the bar's siblings while the bar stays tappable beside it.
-          zIndex: 190,
-          display: 'flex',
-          alignItems: 'stretch',
-          height: `calc(${rem(TAB_BAR_HEIGHT)} + env(safe-area-inset-bottom, 0px))`,
-          paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-          background: 'var(--mantine-color-body)',
-          borderTop: '1px solid var(--mantine-color-default-border)',
-        }}
+        className="pointer-events-auto fixed inset-x-0 bottom-0 z-50 flex items-stretch border-t bg-background/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md md:hidden"
+        style={{ height: `calc(${TAB_BAR_HEIGHT / 16}rem + env(safe-area-inset-bottom, 0px))` }}
       >
-        {destinations.map(({ to, label, Icon }) => (
-          <UnstyledButton
-            key={to}
-            component={Link}
-            to={to}
-            aria-current={to === activePath ? 'page' : undefined}
-            onClick={() => {
-              setMoreOpen(false)
-              closeExtras()
-            }}
-            style={tabStyle(to === activePath)}
-          >
-            <Icon size={20} />
-            <TabLabel>{label}</TabLabel>
-          </UnstyledButton>
-        ))}
+        {destinations.map(({ to, label, Icon }) => {
+          const active = to === activePath && !moreOpen
+          return (
+            <Link
+              key={to}
+              to={to}
+              activeOptions={{ exact: true }}
+              aria-current={to === activePath ? 'page' : undefined}
+              onClick={() => {
+                setMoreOpen(false)
+                closeExtras()
+              }}
+              className={tabClasses(active)}
+            >
+              <Icon aria-hidden size={20} strokeWidth={active ? 2.1 : 1.8} />
+              <TabLabel active={active}>{label}</TabLabel>
+            </Link>
+          )
+        })}
 
         {extraTabs?.map(({ key, icon, label, active, onClick }) => (
-          <UnstyledButton
+          <button
+            type="button"
             key={key}
             // aria-pressed, not aria-current: these toggle a surface, not a location.
             aria-pressed={active}
@@ -130,38 +115,40 @@ export const MobileTabBar: FC<{
               closeExtras(key)
               onClick()
             }}
-            style={tabStyle(active ?? false)}
+            className={tabClasses(active ?? false)}
           >
             {icon}
-            <TabLabel>{label}</TabLabel>
-          </UnstyledButton>
+            <TabLabel active={active ?? false}>{label}</TabLabel>
+          </button>
         ))}
 
-        <UnstyledButton
+        <button
+          type="button"
           aria-haspopup="dialog"
           aria-expanded={moreOpen}
           onClick={() => {
             closeExtras()
             setMoreOpen((open) => !open)
           }}
-          style={tabStyle(moreOpen)}
+          className={tabClasses(moreOpen || overflowActive)}
         >
-          <MoreGlyph size={20} />
-          <TabLabel>{m.nav__more()}</TabLabel>
-        </UnstyledButton>
-      </Box>
+          <Ellipsis aria-hidden size={20} strokeWidth={1.8} />
+          <TabLabel active={moreOpen || overflowActive}>{m.nav__more()}</TabLabel>
+        </button>
+      </nav>
 
-      <MobileSheet opened={moreOpen} onClose={() => setMoreOpen(false)}>
-        <Stack gap="sm" p="md">
+      <MobileSheet opened={moreOpen} onClose={() => setMoreOpen(false)} title={m.nav__more()}>
+        <div className="flex flex-col gap-3 p-4">
+          <div className="mx-auto mb-1 h-1 w-9 rounded-full bg-border" aria-hidden />
           <Wordmark name={m.app__name()} size={20} />
           {overflow.length > 0 ? (
             <>
               <NavList items={overflow} onNavigate={() => setMoreOpen(false)} />
-              <Divider />
+              <Separator />
             </>
           ) : null}
           <ShellSettings />
-        </Stack>
+        </div>
       </MobileSheet>
     </>
   )

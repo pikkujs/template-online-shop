@@ -5,6 +5,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
+    "jsxImportSource": "@pikku/react/i18n-jsx",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,

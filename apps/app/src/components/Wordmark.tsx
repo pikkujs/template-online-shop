@@ -1,5 +1,4 @@
 import type { FC } from 'react'
-import { Text } from '@pikku/mantine/core'
 import type { I18nString } from '@pikku/react'
 
 // No icon mark — the generic rounded-square-with-lines glyph was a placeholder
@@ -8,8 +7,11 @@ import type { I18nString } from '@pikku/react'
 // the app's identity through typography alone: tight tracking + weight, no box.
 export const Wordmark: FC<{ name: I18nString; size?: number }> = ({ name, size = 30 }) => {
   return (
-    <Text fw={700} style={{ fontSize: size * 0.62, letterSpacing: '-0.03em', lineHeight: 1 }}>
+    <span
+      className="block font-heading leading-none font-bold tracking-[-0.03em]"
+      style={{ fontSize: size * 0.62 }}
+    >
       {name}
-    </Text>
+    </span>
   )
 }

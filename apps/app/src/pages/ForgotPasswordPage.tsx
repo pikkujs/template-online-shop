@@ -1,12 +1,14 @@
 import type { FC } from 'react'
 import type { I18nString } from '@pikku/react'
-import { Anchor, Button, Stack, Text, TextInput } from '@pikku/mantine/core'
 import { Link } from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { useMutation } from '@tanstack/react-query'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
+import { TextLink } from '@/components/TextLink'
 import { AuthShell } from '@/components/AuthShell'
+import { Button } from '@/components/ui/button'
+import { TextField } from '@/components/ui/field'
 import { requestPasswordReset } from '@/lib/auth'
 
 const validEmail = (value: string): I18nString | undefined => {
@@ -28,9 +30,9 @@ export const ForgotPasswordPage: FC = () => {
   const footer = (
     <>
       {m.auth__forgot__footer_prompt()}{' '}
-      <Anchor component={Link} to="/app/login">
+      <TextLink to="/app/login">
         {m.auth__forgot__footer_action()}
-      </Anchor>
+      </TextLink>
     </>
   )
 
@@ -44,8 +46,8 @@ export const ForgotPasswordPage: FC = () => {
         description={m.auth__forgot__sent_description({ email: request.variables })}
         footer={footer}
       >
-        <Button component={Link} to="/app/login" variant="default" fullWidth>
-          {m.auth__forgot__footer_action()}
+        <Button asChild variant="outline" block>
+          <Link to="/app/login">{m.auth__forgot__footer_action()}</Link>
         </Button>
       </AuthShell>
     )
@@ -59,16 +61,17 @@ export const ForgotPasswordPage: FC = () => {
       footer={footer}
     >
       <form
+        noValidate
         onSubmit={(event) => {
           event.preventDefault()
           event.stopPropagation()
           void form.handleSubmit()
         }}
       >
-        <Stack gap="sm">
+        <div className="flex flex-col gap-4">
           <form.Field name="email" validators={{ onChange: ({ value }) => validEmail(value) }}>
             {(field) => (
-              <TextInput
+              <TextField
                 label={m.common__email()}
                 placeholder={m.common__email_placeholder()}
                 value={field.state.value}
@@ -82,15 +85,15 @@ export const ForgotPasswordPage: FC = () => {
           </form.Field>
 
           {request.isError ? (
-            <Text c="red" size="sm">
+            <p role="alert" className="text-sm text-destructive">
               {m.auth__forgot__error()}
-            </Text>
+            </p>
           ) : null}
 
-          <Button type="submit" loading={request.isPending} fullWidth>
+          <Button type="submit" loading={request.isPending} block>
             {m.auth__forgot__cta()}
           </Button>
-        </Stack>
+        </div>
       </form>
     </AuthShell>
   )

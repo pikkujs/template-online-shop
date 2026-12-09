@@ -1,9 +1,9 @@
 import type { FC } from 'react'
-import { Anchor } from '@pikku/mantine/core'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { useMutation } from '@tanstack/react-query'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
+import { TextLink } from '@/components/TextLink'
 import { AuthCard, type AuthFormValues } from '@/components/AuthCard'
 import { DevVirtualUserSwitcher } from '@/components/DevVirtualUserSwitcher'
 import { INVALID_CREDENTIALS, signInWithGoogle, signInWithPassword } from '@/lib/auth'
@@ -42,16 +42,16 @@ export const LoginPage: FC = () => {
         onAuthSubmit={(values) => signIn.mutate(values)}
         onGoogle={() => google.mutate()}
         secondaryAction={
-          <Anchor component={Link} to="/app/forgot-password">
+          <TextLink to="/app/forgot-password">
             {m.auth__login__forgot_action()}
-          </Anchor>
+          </TextLink>
         }
         footer={
           <>
             {m.auth__login__footer_prompt()}{' '}
-            <Anchor component={Link} to="/app/signup">
+            <TextLink to="/app/signup">
               {m.auth__login__footer_action()}
-            </Anchor>
+            </TextLink>
           </>
         }
       />

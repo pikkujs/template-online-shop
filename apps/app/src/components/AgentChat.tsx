@@ -1,5 +1,7 @@
 import { useState, type FC } from 'react'
-import { Alert, Button, Card, Group, Stack, Text, Textarea } from '@pikku/mantine/core'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { Textarea } from './ui/input'
 import { apiUrl } from '@/lib/env'
 import { m, asI18n } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
@@ -69,37 +71,41 @@ export const AgentChat: FC<Props> = ({ agent }) => {
 
   const placeholder = PLACEHOLDER[agent]()
 
+  // No surface of its own: every screen that hosts a chat already puts it in a
+  // card with a heading, and a card inside a card is one border too many.
   return (
-    <Card withBorder radius="md" padding="lg">
-      <Stack gap="sm">
-        <Textarea
-          placeholder={placeholder}
-          aria-label={placeholder}
-          value={question}
-          onChange={(event) => setQuestion(event.currentTarget.value)}
-          autosize
-          minRows={2}
-        />
-        <Group>
-          <Button loading={pending} disabled={!question.trim()} onClick={() => void ask()}>
-            {pending ? m.assistant__thinking() : m.assistant__send()}
-          </Button>
-        </Group>
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(event) => {
+        event.preventDefault()
+        void ask()
+      }}
+    >
+      <Textarea
+        placeholder={placeholder}
+        aria-label={placeholder}
+        value={question}
+        onChange={(event) => setQuestion(event.currentTarget.value)}
+        onKeyDown={(event) => {
+          // Enter asks, Shift+Enter breaks the line — the convention every chat box shares.
+          if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+            event.preventDefault()
+            void ask()
+          }
+        }}
+        rows={2}
+      />
+      <Button type="submit" className="w-fit" loading={pending} disabled={!question.trim()}>
+        {pending ? m.assistant__thinking() : m.assistant__send()}
+      </Button>
 
-        {failed && (
-          <Alert color="yellow" variant="light">
-            {m.assistant__unavailable()}
-          </Alert>
-        )}
+      {failed && <Alert tone="warning">{m.assistant__unavailable()}</Alert>}
 
-        {answer && (
-          <Card withBorder radius="sm" padding="md" bg="var(--mantine-color-default-hover)">
-            <Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>
-              {asI18n(answer)}
-            </Text>
-          </Card>
-        )}
-      </Stack>
-    </Card>
+      {answer ? (
+        <div aria-live="polite" className="rounded-md bg-muted px-3.5 py-3 text-sm leading-relaxed whitespace-pre-wrap">
+          {asI18n(answer)}
+        </div>
+      ) : null}
+    </form>
   )
 }

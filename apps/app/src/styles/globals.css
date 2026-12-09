@@ -1,0 +1,40 @@
+/* The theme package is the only source of colour, type, radius, spacing and
+   shadow tokens: `pikku ui theme apply` regenerates theme.css, and everything
+   below reads those tokens through Tailwind (`bg-background`, `rounded-lg`,
+   `font-heading`…). Never hard-code a colour here or in a component. */
+@import '@project/theme/theme.css';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+    text-wrap: balance;
+  }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+  input,
+  textarea {
+    caret-color: var(--primary);
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  * {
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent) transparent;
+    scrollbar-width: thin;
+  }
+}

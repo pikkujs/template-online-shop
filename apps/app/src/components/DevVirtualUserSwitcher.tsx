@@ -1,5 +1,12 @@
 import type { FC } from 'react'
-import { Button, Menu, Text } from '@pikku/mantine/core'
+import { Button } from './ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from './ui/dropdown-menu'
 import { useNavigate } from '@tanstack/react-router'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { devVirtualUsers, signInAsVirtualUser } from '@/lib/auth'
@@ -20,43 +27,37 @@ export const DevVirtualUserSwitcher: FC = () => {
   })
   if (virtualUsers.length === 0) return null
   return (
-    <Menu position="top-end" withArrow>
-      <Menu.Target>
-        <Button
-          size="xs"
-          variant="light"
-          style={{ position: 'fixed', bottom: 16, right: 16, zIndex: 1000 }}
-        >
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button size="sm" variant="secondary" className="fixed end-4 bottom-4 z-50 shadow-md">
           {m.dev_virtual_users__cta()}
         </Button>
-      </Menu.Target>
-      <Menu.Dropdown>
-        <Menu.Label>{m.dev_virtual_users__label()}</Menu.Label>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent side="top" align="end">
+        <DropdownMenuLabel>{m.dev_virtual_users__label()}</DropdownMenuLabel>
         {virtualUsers.map((virtualUser) => {
           const busy = signIn.isPending && signIn.variables === virtualUser.id
           return (
-            <Menu.Item
+            <DropdownMenuItem
               key={virtualUser.id}
               disabled={signIn.isPending}
-              onClick={() => signIn.mutate(virtualUser.id)}
+              onSelect={() => signIn.mutate(virtualUser.id)}
             >
-              <Text size="sm" fw={500}>
+              <span className="text-sm font-medium">
                 {asI18n(busy ? `${virtualUser.name} …` : virtualUser.name)}
-              </Text>
+              </span>
               {virtualUser.jobTitle ? (
-                <Text size="xs" c="dimmed">
-                  {asI18n(virtualUser.jobTitle)}
-                </Text>
+                <span className="text-xs text-muted-foreground">{asI18n(virtualUser.jobTitle)}</span>
               ) : null}
-            </Menu.Item>
+            </DropdownMenuItem>
           )
         })}
         {signIn.isError ? (
-          <Text size="xs" c="red" px="sm" pt={4}>
+          <p role="alert" className="px-2 pt-1 pb-1.5 text-xs text-destructive">
             {m.dev_virtual_users__error()}
-          </Text>
+          </p>
         ) : null}
-      </Menu.Dropdown>
-    </Menu>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

@@ -1,8 +1,7 @@
-import { rem } from '@pikku/mantine/core'
-import { useMediaQuery } from '@mantine/hooks'
+import { useSyncExternalStore } from 'react'
 
-/** Mantine's `sm`. Agrees with every `hiddenFrom="sm"` in the shell. */
-export const PHONE_QUERY = '(max-width: 48em)'
+/** Below Tailwind's `md`. Agrees with every `md:hidden` / `max-md:` in the shell. */
+export const PHONE_QUERY = '(max-width: 47.999rem)'
 
 export const TAB_BAR_HEIGHT = 56
 
@@ -10,13 +9,21 @@ export const TAB_BAR_HEIGHT = 56
 export const MOBILE_HEADER_HEIGHT = 56
 
 /** The bar's full foot, home-indicator inset included. Sheets stop here. */
-export const TAB_BAR_FOOT = `calc(${rem(TAB_BAR_HEIGHT)} + env(safe-area-inset-bottom, 0px))`
+export const TAB_BAR_FOOT = `calc(${TAB_BAR_HEIGHT / 16}rem + env(safe-area-inset-bottom, 0px))`
 
 /**
  * For behaviour CSS cannot express — closing an open surface when the viewport
- * grows past the breakpoint. NOT for deciding what to render: `useMediaQuery`
- * returns `undefined` during SSR, so gate rendering with `hiddenFrom="sm"` instead.
+ * grows past the breakpoint. NOT for deciding what to render: the server cannot
+ * know the viewport and answers `false`, so gate rendering with `md:hidden` instead.
  */
 export function usePhone(): boolean {
-  return useMediaQuery(PHONE_QUERY) ?? false
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(PHONE_QUERY)
+      query.addEventListener('change', onChange)
+      return () => query.removeEventListener('change', onChange)
+    },
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
+  )
 }

@@ -1,9 +1,9 @@
 import type { FC } from 'react'
-import { Anchor } from '@pikku/mantine/core'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { useMutation } from '@tanstack/react-query'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
+import { TextLink } from '@/components/TextLink'
 import { AuthCard, type AuthFormValues } from '@/components/AuthCard'
 import { EMAIL_IN_USE, registerWithPassword, signInWithGoogle } from '@/lib/auth'
 import { useAnalytics } from '@/hooks/useAnalytics'
@@ -54,9 +54,9 @@ export const SignupPage: FC = () => {
       footer={
         <>
           {m.auth__signup__footer_prompt()}{' '}
-          <Anchor component={Link} to="/app/login">
+          <TextLink to="/app/login">
             {m.auth__signup__footer_action()}
-          </Anchor>
+          </TextLink>
         </>
       }
     />

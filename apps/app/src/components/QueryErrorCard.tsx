@@ -1,5 +1,6 @@
 import type { FC } from 'react'
-import { Button, Card, Stack, Text } from '@pikku/mantine/core'
+import { Button } from './ui/button'
+import { Card } from './ui/card'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
 
@@ -33,18 +34,16 @@ export const QueryErrorCard: FC<Props> = ({ error, onRetry }) => {
   const forbidden = isForbidden(error)
 
   return (
-    <Card withBorder radius="md" p="xl">
-      <Stack align="center" gap="xs">
-        <Text fw={600}>{m.list_error__title()}</Text>
-        <Text c="dimmed" size="sm" ta="center">
-          {forbidden ? m.list_error__forbidden() : m.list_error__hint()}
-        </Text>
-        {!forbidden && (
-          <Button variant="default" size="xs" mt="xs" onClick={onRetry}>
-            {m.error__retry()}
-          </Button>
-        )}
-      </Stack>
+    <Card role="alert" className="flex flex-col items-center gap-1.5 px-6 py-10 text-center">
+      <p className="font-semibold">{m.list_error__title()}</p>
+      <p className="max-w-[52ch] text-sm text-muted-foreground">
+        {forbidden ? m.list_error__forbidden() : m.list_error__hint()}
+      </p>
+      {!forbidden && (
+        <Button variant="outline" size="sm" className="mt-2" onClick={onRetry}>
+          {m.error__retry()}
+        </Button>
+      )}
     </Card>
   )
 }

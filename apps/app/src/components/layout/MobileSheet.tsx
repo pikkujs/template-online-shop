@@ -1,14 +1,15 @@
-import { Drawer, rem } from '@pikku/mantine/core'
-import type { ReactNode } from 'react'
+import type { I18nNode, I18nString } from '@pikku/react'
+import { cn } from '@/lib/utils'
+import { Sheet, SheetContent } from '../ui/sheet'
 import { TAB_BAR_FOOT } from './mobileLayout'
 
 /**
  * The bottom sheet every foot-bar tab opens, seated above the bar so the bar stays
  * tappable and a re-tap closes it.
  *
- * The `inner` and `overlay` styles are load-bearing: Mantine stretches the drawer
- * viewport across the cross axis, so `size="auto"` alone still renders a full-height
- * sheet. Both lines are required; neither works on its own.
+ * Both the sheet and its overlay stop at `TAB_BAR_FOOT`, and a press on the bar is
+ * not treated as "outside": the bar's own buttons decide what happens, so tapping
+ * another tab switches surface instead of only closing this one.
  *
  * @param fill - Fill the space above the bar, for a surface you work in rather than
  * pick from.
@@ -18,48 +19,38 @@ import { TAB_BAR_FOOT } from './mobileLayout'
 export function MobileSheet({
   opened,
   onClose,
+  title,
   children,
   fill,
   keepMounted,
 }: {
   opened: boolean
   onClose: () => void
-  children: ReactNode
+  /** Announced when the sheet opens. */
+  title: I18nString
+  children: I18nNode
   fill?: boolean
   keepMounted?: boolean
 }) {
   return (
-    <Drawer
-      opened={opened}
-      onClose={onClose}
-      position="bottom"
-      size={fill ? '100%' : 'auto'}
-      keepMounted={keepMounted}
-      withCloseButton={false}
-      padding={0}
-      overlayProps={{ backgroundOpacity: 0.55, blur: 2 }}
-      styles={{
-        inner: { bottom: TAB_BAR_FOOT, alignItems: 'flex-end' },
-        overlay: { bottom: TAB_BAR_FOOT },
-        content: {
-          borderTopLeftRadius: 'var(--mantine-radius-lg)',
-          borderTopRightRadius: 'var(--mantine-radius-lg)',
-          height: fill ? '100%' : 'auto',
-          maxHeight: `calc(100vh - ${TAB_BAR_FOOT} - ${rem(fill ? 24 : 64)})`,
-          display: 'flex',
-          flexDirection: 'column',
-        },
-        body: {
-          flex: 1,
-          minHeight: 0,
-          padding: fill ? 0 : `0 0 ${rem(8)}`,
-          display: 'flex',
-          flexDirection: 'column',
-          overflowY: 'auto',
-        },
-      }}
-    >
-      {children}
-    </Drawer>
+    <Sheet open={opened} onOpenChange={(open) => !open && onClose()}>
+      <SheetContent
+        side="bottom"
+        title={title}
+        forceMount={keepMounted ? true : undefined}
+        overlayStyle={{ bottom: TAB_BAR_FOOT }}
+        style={{
+          bottom: TAB_BAR_FOOT,
+          maxHeight: `calc(100svh - ${TAB_BAR_FOOT} - ${fill ? '1.5rem' : '4rem'})`,
+          height: fill ? `calc(100svh - ${TAB_BAR_FOOT} - 1.5rem)` : undefined,
+        }}
+        className={cn('overflow-y-auto', keepMounted && 'data-[state=closed]:hidden', !fill && 'pb-2')}
+        onPointerDownOutside={(event) => {
+          if ((event.target as Element | null)?.closest('[data-tab-bar]')) event.preventDefault()
+        }}
+      >
+        {children}
+      </SheetContent>
+    </Sheet>
   )
 }

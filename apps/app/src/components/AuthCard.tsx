@@ -1,7 +1,10 @@
 import type { FC } from 'react'
 import type { I18nNode, I18nString } from '@pikku/react'
 import { useForm } from '@tanstack/react-form'
-import { Button, Divider, PasswordInput, Stack, Text, TextInput } from '@pikku/mantine/core'
+import { ArrowRight } from 'lucide-react'
+import { Button } from './ui/button'
+import { PasswordField, TextField } from './ui/field'
+import { Separator } from './ui/separator'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
 import { AuthShell } from './AuthShell'
@@ -29,24 +32,8 @@ type AuthCardProps = {
   onGoogle: () => void
 }
 
-const ArrowGlyph = () => (
-  <svg
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.4"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <line x1="5" y1="12" x2="19" y2="12" />
-    <polyline points="12 5 19 12 12 19" />
-  </svg>
-)
-
 const GoogleGlyph = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24">
+  <svg aria-hidden width="16" height="16" viewBox="0 0 24 24">
     <path
       fill="#4285F4"
       d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.08-1.92 3.27-4.74 3.27-8.09Z"
@@ -89,90 +76,82 @@ export const AuthCard: FC<AuthCardProps> = (props) => {
       description={props.description}
       footer={props.footer}
     >
-      <>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            event.stopPropagation()
-            void form.handleSubmit()
-          }}
-        >
-          <Stack gap="sm">
-            {props.includeName ? (
-              <form.Field name="name" validators={{ onChange: ({ value }) => required(value) }}>
-                {(field) => (
-                  <TextInput
-                    label={m.common__name()}
-                    placeholder={m.common__name_placeholder()}
-                    value={field.state.value}
-                    onChange={(event) => field.handleChange(event.currentTarget.value)}
-                    onBlur={field.handleBlur}
-                    error={field.state.meta.errors[0] as I18nString | undefined}
-                    autoComplete="name"
-                  />
-                )}
-              </form.Field>
-            ) : null}
+      <form
+        className="flex flex-col gap-4"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault()
+          event.stopPropagation()
+          void form.handleSubmit()
+        }}
+      >
+        {props.includeName ? (
+          <form.Field name="name" validators={{ onChange: ({ value }) => required(value) }}>
+            {(field) => (
+              <TextField
+                label={m.common__name()}
+                placeholder={m.common__name_placeholder()}
+                value={field.state.value}
+                onChange={(event) => field.handleChange(event.currentTarget.value)}
+                onBlur={field.handleBlur}
+                error={field.state.meta.errors[0] as I18nString | undefined}
+                autoComplete="name"
+              />
+            )}
+          </form.Field>
+        ) : null}
 
-            <form.Field name="email" validators={{ onChange: ({ value }) => validEmail(value) }}>
-              {(field) => (
-                <TextInput
-                  label={m.common__email()}
-                  placeholder={m.common__email_placeholder()}
-                  value={field.state.value}
-                  onChange={(event) => field.handleChange(event.currentTarget.value)}
-                  onBlur={field.handleBlur}
-                  error={field.state.meta.errors[0] as I18nString | undefined}
-                  type="email"
-                  autoComplete="email"
-                />
-              )}
-            </form.Field>
+        <form.Field name="email" validators={{ onChange: ({ value }) => validEmail(value) }}>
+          {(field) => (
+            <TextField
+              label={m.common__email()}
+              placeholder={m.common__email_placeholder()}
+              value={field.state.value}
+              onChange={(event) => field.handleChange(event.currentTarget.value)}
+              onBlur={field.handleBlur}
+              error={field.state.meta.errors[0] as I18nString | undefined}
+              type="email"
+              autoComplete="email"
+            />
+          )}
+        </form.Field>
 
-            <form.Field name="password" validators={{ onChange: ({ value }) => required(value) }}>
-              {(field) => (
-                <PasswordInput
-                  label={m.common__password()}
-                  placeholder={m.common__password_placeholder()}
-                  value={field.state.value}
-                  onChange={(event) => field.handleChange(event.currentTarget.value)}
-                  onBlur={field.handleBlur}
-                  error={field.state.meta.errors[0] as I18nString | undefined}
-                  autoComplete={props.passwordAutoComplete}
-                />
-              )}
-            </form.Field>
+        <form.Field name="password" validators={{ onChange: ({ value }) => required(value) }}>
+          {(field) => (
+            <PasswordField
+              label={m.common__password()}
+              placeholder={m.common__password_placeholder()}
+              value={field.state.value}
+              onChange={(event) => field.handleChange(event.currentTarget.value)}
+              onBlur={field.handleBlur}
+              error={field.state.meta.errors[0] as I18nString | undefined}
+              autoComplete={props.passwordAutoComplete}
+            />
+          )}
+        </form.Field>
 
-            {props.error ? (
-              <Text c="red" size="sm">
-                {props.error}
-              </Text>
-            ) : null}
+        {props.error ? (
+          <p role="alert" className="text-sm text-destructive">
+            {props.error}
+          </p>
+        ) : null}
 
-            <Button type="submit" loading={props.busy} fullWidth rightSection={<ArrowGlyph />}>
-              {props.cta}
-            </Button>
-
-            {props.secondaryAction ? (
-              <Text ta="center" size="sm" c="dimmed">
-                {props.secondaryAction}
-              </Text>
-            ) : null}
-          </Stack>
-        </form>
-
-        <Divider label={m.auth__or()} labelPosition="center" />
-
-        <Button
-          variant="default"
-          fullWidth
-          loading={props.googleBusy}
-          leftSection={<GoogleGlyph />}
-          onClick={props.onGoogle}
-        >
-          {m.auth__continue_with_google()}
+        <Button type="submit" loading={props.busy} block className="mt-1">
+          {props.cta}
+          <ArrowRight aria-hidden className="rtl:rotate-180" />
         </Button>
-      </>
+
+        {props.secondaryAction ? (
+          <p className="text-center text-sm text-muted-foreground">{props.secondaryAction}</p>
+        ) : null}
+      </form>
+
+      <Separator>{m.auth__or()}</Separator>
+
+      <Button variant="outline" block loading={props.googleBusy} onClick={props.onGoogle}>
+        <GoogleGlyph />
+        {m.auth__continue_with_google()}
+      </Button>
     </AuthShell>
   )
 }

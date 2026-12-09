@@ -1,6 +1,7 @@
 import type { FC } from 'react'
-import { Box, Card, Group, SimpleGrid, Stack, Text, Title } from '@pikku/mantine/core'
 import { Link } from '@tanstack/react-router'
+import { ChevronRight } from 'lucide-react'
+import { PageHeader } from '@/components/ui/page-header'
 import { m } from '@/i18n/messages'
 import { useLocale } from '@/i18n/config'
 import { useNavItems } from '@/components/layout/nav'
@@ -25,51 +26,38 @@ export const HomePage: FC = () => {
   const destinations = useNavItems().filter((item) => item.to !== '/app')
 
   return (
-    <Stack gap="xl">
-      <Box>
-        <Title order={1} fz={30} fw={650} style={{ letterSpacing: '-0.02em' }}>
-          {m.home__title()}
-        </Title>
-        <Text c="dimmed" size="sm" maw={620} style={{ lineHeight: 1.6 }}>
-          {m.home__body()}
-        </Text>
-      </Box>
+    <div className="flex flex-col gap-8">
+      <PageHeader title={m.home__title()} description={m.home__body()} />
 
-      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {destinations.map(({ to, label, description, Icon }) => (
-          <Card
-            key={to}
-            component={Link}
-            to={to}
-            withBorder
-            radius="md"
-            padding="lg"
-            // The whole card is the target, so the click area matches the thing
-            // that looks clickable.
-            style={{ textDecoration: 'none' }}
-          >
-            <Group gap="sm" align="flex-start" wrap="nowrap">
-              <Box c="dimmed" style={{ flexShrink: 0, lineHeight: 0, paddingTop: 2 }}>
-                <Icon size={20} />
-              </Box>
-              <Stack gap={2}>
-                {/* A heading, not a Text. These cards are the page's sections,
+          <li key={to}>
+            {/* The whole tile is the link, so the click area matches the thing
+                that looks clickable. */}
+            <Link
+              to={to}
+              className="group flex h-full items-start gap-3.5 rounded-lg border bg-card p-5 shadow-xs transition-[border-color,box-shadow] outline-none hover:border-foreground/25 hover:shadow-sm focus-visible:ring-3 focus-visible:ring-ring/40"
+            >
+              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
+                <Icon aria-hidden size={18} strokeWidth={1.8} />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                {/* A heading, not plain text. These tiles are the page's sections,
                     and without them every screen was a lone h1 with nothing
-                    navigable beneath it. `fz`/`fw` hold the previous appearance
-                    so this is structure only. */}
-                <Title order={2} fz="md" fw={600} lh={1.4}>
-                  {label}
-                </Title>
+                    navigable beneath it. */}
+                <h2 className="text-[0.9375rem] leading-snug font-semibold">{label}</h2>
                 {description && (
-                  <Text c="dimmed" size="sm" style={{ lineHeight: 1.5 }}>
-                    {description}
-                  </Text>
+                  <span className="text-sm leading-normal text-muted-foreground">{description}</span>
                 )}
-              </Stack>
-            </Group>
-          </Card>
+              </div>
+              <ChevronRight
+                aria-hidden
+                className="mt-1 size-4 shrink-0 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+              />
+            </Link>
+          </li>
         ))}
-      </SimpleGrid>
-    </Stack>
+      </ul>
+    </div>
   )
 }

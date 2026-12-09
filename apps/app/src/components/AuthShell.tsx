@@ -1,7 +1,7 @@
-import type { FC, ReactNode } from 'react'
+import type { FC } from 'react'
 import type { I18nNode, I18nString } from '@pikku/react'
-import { Box, Card, Group, Stack, Text, Title } from '@pikku/mantine/core'
 import { useLocale } from '@/i18n/config'
+import { Card } from './ui/card'
 import { Wordmark } from './Wordmark'
 
 // The CHROME shared by every auth screen — sign in, sign up, forgot password,
@@ -13,46 +13,34 @@ type AuthShellProps = {
   title: I18nString
   description: I18nString
   footer: I18nNode
-  children: ReactNode
+  children: I18nNode
 }
 
 export const AuthShell: FC<AuthShellProps> = (props) => {
   useLocale()
 
   return (
-    <Box
-      mih="100vh"
-      style={{
-        display: 'grid',
-        placeItems: 'center',
-        background: 'var(--mantine-color-body)',
-      }}
-      p="xl"
-    >
-      <Stack w="100%" maw={380} gap="lg">
-        <Group justify="center">
+    <main className="grid min-h-svh place-items-center bg-background px-4 py-10 sm:px-8">
+      <div className="flex w-full max-w-[23.75rem] flex-col gap-6">
+        <div className="flex justify-center">
           <Wordmark name={props.appName} />
-        </Group>
+        </div>
 
-        <Card withBorder radius="lg" shadow="sm" padding="xl">
-          <Stack gap="lg">
-            <div>
-              <Title order={2} fz={21} fw={650} style={{ letterSpacing: '-0.025em' }}>
-                {props.title}
-              </Title>
-              <Text c="dimmed" size="sm" mt={4}>
-                {props.description}
-              </Text>
-            </div>
+        <Card className="flex flex-col gap-6 p-6 shadow-sm sm:p-7">
+          <div>
+            <h1 className="text-[1.3125rem] leading-tight font-[650] tracking-[-0.025em]">
+              {props.title}
+            </h1>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              {props.description}
+            </p>
+          </div>
 
-            {props.children}
-          </Stack>
+          {props.children}
         </Card>
 
-        <Text ta="center" size="sm" c="dimmed">
-          {props.footer}
-        </Text>
-      </Stack>
-    </Box>
+        <p className="text-center text-sm text-muted-foreground">{props.footer}</p>
+      </div>
+    </main>
   )
 }

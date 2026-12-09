@@ -1,7 +1,11 @@
 import { useState, type FC } from 'react'
-import {
-  Alert, Box, Button, Card, Group, NumberInput, Select, Stack, Text, TextInput, Title,
-} from '@pikku/mantine/core'
+import type { I18nString } from '@pikku/react'
+import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Card, CardDescription, CardTitle } from '@/components/ui/card'
+import { TextField } from '@/components/ui/field'
+import { PageHeader } from '@/components/ui/page-header'
+import { SelectField } from '@/components/ui/select'
 import { usePikkuQuery, usePikkuMutation } from '@sdk/api/pikku-react-query.gen'
 import { LiveFeed } from '@/components/LiveFeed'
 import { AgentChat } from '@/components/AgentChat'
@@ -38,16 +42,16 @@ export const AdminPage: FC = () => {
 
   const [categoryName, setCategoryName] = useState('')
   const [itemName, setItemName] = useState('')
-  const [price, setPrice] = useState<number | string>(1200)
-  const [stock, setStock] = useState<number | string>(10)
+  const [price, setPrice] = useState('1200')
+  const [stock, setStock] = useState('10')
   const [categoryId, setCategoryId] = useState<string | null>(null)
   const [restockId, setRestockId] = useState<string | null>(null)
-  const [restockTo, setRestockTo] = useState<number | string>(10)
+  const [restockTo, setRestockTo] = useState('10')
   const [note, setNote] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
 
-  const categoryOptions = (categories.data ?? []).map((c) => ({ value: c.categoryId, label: c.name }))
-  const itemOptions = (items.data?.items ?? []).map((i) => ({ value: i.itemId, label: i.name }))
+  const categoryOptions = (categories.data ?? []).map((c) => ({ value: c.categoryId, label: asI18n(c.name) }))
+  const itemOptions = (items.data?.items ?? []).map((i) => ({ value: i.itemId, label: asI18n(i.name) }))
   const chosenCategory = categoryId ?? categoryOptions[0]?.value ?? null
   const chosenItem = restockId ?? itemOptions[0]?.value ?? null
 
@@ -63,171 +67,171 @@ export const AdminPage: FC = () => {
     }
   }
 
+  const job = (label: I18nString, mutation: { isPending: boolean; mutateAsync: (input: null) => Promise<unknown> }) => (
+    <Button
+      variant="outline"
+      loading={mutation.isPending}
+      onClick={() => void run(() => mutation.mutateAsync(null))}
+    >
+      {label}
+    </Button>
+  )
+
   return (
-    <Stack gap="lg">
-      <Box>
-        <Title order={1} fz={30} fw={650} style={{ letterSpacing: '-0.02em' }}>
-          {m.admin__title()}
-        </Title>
-        <Text c="dimmed" size="sm">{m.admin__subtitle()}</Text>
-      </Box>
+    <div className="flex flex-col gap-6">
+      <PageHeader title={m.admin__title()} description={m.admin__subtitle()} />
 
-      {note && <Alert color="teal" variant="light">{asI18n(note)}</Alert>}
-      {failed && <Alert color="red" variant="light">{m.admin__failed()}</Alert>}
+      {note ? <Alert tone="success">{asI18n(note)}</Alert> : null}
+      {failed && <Alert tone="danger">{m.admin__failed()}</Alert>}
 
-      <Card withBorder radius="md" padding="lg">
-        <Stack gap="sm">
-          <Title order={2} fz="md" fw={600}>{m.admin__category_title()}</Title>
-          <Group align="flex-end">
-            <TextInput
-              label={m.admin__category_name()}
-              value={categoryName}
-              onChange={(e) => setCategoryName(e.currentTarget.value)}
-              w={280}
-            />
-            <Button
-              loading={createCategory.isPending}
-              disabled={!categoryName.trim()}
-              onClick={() =>
-                void run(async () => {
-                  await createCategory.mutateAsync({
-                    name: categoryName.trim(),
-                    slug: slugify(categoryName),
-                  })
-                  setCategoryName('')
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+        <Card asChild className="flex flex-col gap-4 p-5">
+          <form
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (!categoryName.trim()) return
+              void run(async () => {
+                await createCategory.mutateAsync({
+                  name: categoryName.trim(),
+                  slug: slugify(categoryName),
                 })
-              }
-            >
-              {m.admin__category_add()}
-            </Button>
-          </Group>
-        </Stack>
-      </Card>
+                setCategoryName('')
+              })
+            }}
+          >
+            <CardTitle>{m.admin__category_title()}</CardTitle>
+            <div className="flex flex-wrap items-end gap-3">
+              <TextField
+                label={m.admin__category_name()}
+                value={categoryName}
+                onChange={(e) => setCategoryName(e.currentTarget.value)}
+                className="w-full sm:w-72"
+              />
+              <Button type="submit" loading={createCategory.isPending} disabled={!categoryName.trim()}>
+                {m.admin__category_add()}
+              </Button>
+            </div>
+          </form>
+        </Card>
 
-      <Card withBorder radius="md" padding="lg">
-        <Stack gap="sm">
-          <Title order={2} fz="md" fw={600}>{m.admin__item_title()}</Title>
-          <Group align="flex-end" wrap="wrap">
-            <TextInput
+        <Card asChild className="flex flex-col gap-4 p-5">
+          <form
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (!chosenItem) return
+              void run(() => updateItem.mutateAsync({ itemId: chosenItem, stock: Number(restockTo) }))
+            }}
+          >
+            <CardTitle>{m.admin__restock_title()}</CardTitle>
+            <div className="flex flex-wrap items-end gap-3">
+              <SelectField
+                label={m.admin__restock_item()}
+                options={itemOptions}
+                value={chosenItem}
+                onChange={setRestockId}
+                className="w-full sm:w-64"
+              />
+              <TextField
+                label={m.admin__restock_to()}
+                type="number"
+                inputMode="numeric"
+                min={0}
+                value={restockTo}
+                onChange={(e) => setRestockTo(e.currentTarget.value)}
+                className="w-32"
+              />
+              <Button type="submit" variant="outline" loading={updateItem.isPending} disabled={!chosenItem}>
+                {m.admin__restock_action()}
+              </Button>
+            </div>
+          </form>
+        </Card>
+      </div>
+
+      <Card asChild className="flex flex-col gap-4 p-5">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!itemName.trim() || !chosenCategory) return
+            void run(async () => {
+              await createItem.mutateAsync({
+                categoryId: chosenCategory,
+                name: itemName.trim(),
+                slug: slugify(itemName),
+                priceCents: Number(price),
+                stock: Number(stock),
+              })
+              setItemName('')
+            })
+          }}
+        >
+          <CardTitle>{m.admin__item_title()}</CardTitle>
+          <div className="flex flex-wrap items-end gap-3">
+            <TextField
               label={m.admin__item_name()}
               value={itemName}
               onChange={(e) => setItemName(e.currentTarget.value)}
-              w={240}
+              className="w-full sm:w-60"
             />
-            <Select
+            <SelectField
               label={m.admin__item_category()}
-              data={categoryOptions}
+              options={categoryOptions}
               value={chosenCategory}
               onChange={setCategoryId}
-              allowDeselect={false}
-              w={200}
+              className="w-full sm:w-52"
             />
-            <NumberInput label={m.admin__item_price()} value={price} onChange={setPrice} w={140} min={1} />
-            <NumberInput label={m.admin__item_stock()} value={stock} onChange={setStock} w={120} min={0} />
+            <TextField
+              label={m.admin__item_price()}
+              type="number"
+              inputMode="numeric"
+              min={1}
+              value={price}
+              onChange={(e) => setPrice(e.currentTarget.value)}
+              className="w-[calc(50%-0.375rem)] sm:w-36"
+            />
+            <TextField
+              label={m.admin__item_stock()}
+              type="number"
+              inputMode="numeric"
+              min={0}
+              value={stock}
+              onChange={(e) => setStock(e.currentTarget.value)}
+              className="w-[calc(50%-0.375rem)] sm:w-28"
+            />
             <Button
+              type="submit"
               loading={createItem.isPending}
               disabled={!itemName.trim() || !chosenCategory}
-              onClick={() =>
-                void run(async () => {
-                  await createItem.mutateAsync({
-                    categoryId: chosenCategory!,
-                    name: itemName.trim(),
-                    slug: slugify(itemName),
-                    priceCents: Number(price),
-                    stock: Number(stock),
-                  })
-                  setItemName('')
-                })
-              }
             >
               {m.admin__item_add()}
             </Button>
-          </Group>
-        </Stack>
-      </Card>
-
-      <Card withBorder radius="md" padding="lg">
-        <Stack gap="sm">
-          <Title order={2} fz="md" fw={600}>{m.admin__restock_title()}</Title>
-          <Group align="flex-end">
-            <Select
-              data={itemOptions}
-              value={chosenItem}
-              onChange={setRestockId}
-              allowDeselect={false}
-              w={280}
-            />
-            <NumberInput value={restockTo} onChange={setRestockTo} w={120} min={0} />
-            <Button
-              variant="default"
-              loading={updateItem.isPending}
-              disabled={!chosenItem}
-              onClick={() =>
-                void run(() =>
-                  updateItem.mutateAsync({ itemId: chosenItem!, stock: Number(restockTo) }),
-                )
-              }
-            >
-              {m.admin__restock_action()}
-            </Button>
-          </Group>
-        </Stack>
+          </div>
+        </form>
       </Card>
 
       {/* The ops agent holds listOrders/getOrder/cancelOrder — the same three
           things this page is for, which is why it belongs here rather than on a
           separate screen. It was declared, wired to nothing and had no UI. */}
-      <Card withBorder radius="md" padding="lg">
-        <Stack gap="sm">
-          <Title order={2} fz="md" fw={600}>{m.assistant__ops_title()}</Title>
-          <AgentChat agent="ops" />
-        </Stack>
+      <Card className="flex flex-col gap-3 p-5">
+        <CardTitle>{m.assistant__ops_title()}</CardTitle>
+        <AgentChat agent="ops" />
       </Card>
 
-      <Card withBorder radius="md" padding="lg">
-        <Stack gap="sm">
-          <Title order={2} fz="md" fw={600}>{m.admin__jobs_title()}</Title>
-          <Text c="dimmed" size="sm">{m.admin__jobs_body()}</Text>
-          <Group>
-            <Button
-              variant="default"
-              loading={salesReport.isPending}
-              onClick={() => void run(() => salesReport.mutateAsync(null))}
-            >
-              {m.admin__report()}
-            </Button>
-            <Button
-              variant="default"
-              loading={sweepBaskets.isPending}
-              onClick={() => void run(() => sweepBaskets.mutateAsync(null))}
-            >
-              {m.admin__sweep()}
-            </Button>
-            <Button
-              variant="default"
-              loading={sweepStock.isPending}
-              onClick={() => void run(() => sweepStock.mutateAsync(null))}
-            >
-              {m.admin__sweep_stock()}
-            </Button>
-            <Button
-              variant="default"
-              loading={startExport.isPending}
-              onClick={() => void run(() => startExport.mutateAsync(null))}
-            >
-              {m.admin__export()}
-            </Button>
-            <Button
-              variant="default"
-              loading={conditionalReport.isPending}
-              onClick={() => void run(() => conditionalReport.mutateAsync(null))}
-            >
-              {m.admin__conditional()}
-            </Button>
-          </Group>
-        </Stack>
+      <Card className="flex flex-col gap-4 p-5">
+        <div className="flex flex-col gap-1">
+          <CardTitle>{m.admin__jobs_title()}</CardTitle>
+          <CardDescription>{m.admin__jobs_body()}</CardDescription>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {job(m.admin__report(), salesReport)}
+          {job(m.admin__sweep(), sweepBaskets)}
+          {job(m.admin__sweep_stock(), sweepStock)}
+          {job(m.admin__export(), startExport)}
+          {job(m.admin__conditional(), conditionalReport)}
+        </div>
       </Card>
+
       <LiveFeed />
-    </Stack>
+    </div>
   )
 }

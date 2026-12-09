@@ -31,9 +31,7 @@ export const addsToBasket = pikkuScenarioStep<{ name: string }, void>({
   browser: async (_services, { name }, { browser }) => {
     const user = browser as VirtualUserSession
     await user.gotoApp('/app/catalogue')
-    const card = user.page
-      .locator('[class*="mantine-Card-root"]')
-      .filter({ hasText: name })
+    const card = user.page.getByRole('article').filter({ hasText: name })
     await card.getByRole('button', { name: 'Add to basket' }).click()
     await user.page.waitForLoadState('networkidle')
   },

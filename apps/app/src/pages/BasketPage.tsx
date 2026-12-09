@@ -1,18 +1,11 @@
 import { useState, type FC } from 'react'
-import {
-  Alert,
-  Box,
-  Button,
-  Card,
-  Divider,
-  Group,
-  SimpleGrid,
-  Skeleton,
-  Stack,
-  Text,
-  TextInput,
-  Title,
-} from '@pikku/mantine/core'
+import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Card, CardTitle } from '@/components/ui/card'
+import { TextField } from '@/components/ui/field'
+import { PageHeader } from '@/components/ui/page-header'
+import { Separator } from '@/components/ui/separator'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useNavigate } from '@tanstack/react-router'
 import { QueryErrorCard } from '@/components/QueryErrorCard'
 import { usePikkuQuery, usePikkuMutation } from '@sdk/api/pikku-react-query.gen'
@@ -78,54 +71,47 @@ export const BasketPage: FC = () => {
   const items = basket.data?.items ?? []
 
   return (
-    <Stack gap="lg">
-      <Box>
-        <Title order={1} fz={30} fw={650} style={{ letterSpacing: '-0.02em' }}>
-          {m.basket__title()}
-        </Title>
-        <Text c="dimmed" size="sm">
-          {m.basket__subtitle()}
-        </Text>
-      </Box>
+    <div className="flex flex-col gap-6">
+      <PageHeader title={m.basket__title()} description={m.basket__subtitle()} />
 
       {basket.isError ? (
         <QueryErrorCard error={basket.error} onRetry={() => void basket.refetch()} />
       ) : basket.isLoading ? (
-        <Stack gap="xs">
+        <div className="flex flex-col gap-2">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} h={64} radius="md" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
           ))}
-        </Stack>
+        </div>
       ) : items.length === 0 ? (
-        <Card withBorder radius="md" p="xl">
-          <Stack align="center" gap={4}>
-            <Text fw={600}>{m.basket__empty_title()}</Text>
-            <Text c="dimmed" size="sm">
-              {m.basket__empty_hint()}
-            </Text>
-          </Stack>
+        <Card className="flex flex-col items-center gap-1 px-6 py-12 text-center">
+          <p className="font-semibold">{m.basket__empty_title()}</p>
+          <p className="text-sm text-muted-foreground">{m.basket__empty_hint()}</p>
         </Card>
       ) : (
-        <SimpleGrid cols={{ base: 1, lg: 2 }} spacing="lg">
-          <Stack gap="xs">
-            {items.map((line) => (
-              <Card key={line.basketItemId} withBorder radius="md" padding="md">
-                <Group justify="space-between" align="flex-start" wrap="nowrap" gap="md">
-                  <Stack gap={2}>
-                    <Text fw={600} size="sm">
-                      {asI18n(line.name)}
-                    </Text>
-                    <Text c="dimmed" size="xs">
+        // Three regions, placed by the grid: on a phone the address and checkout
+        // follow the lines directly, with the help chat last; from `lg` the
+        // checkout moves to its own column beside both.
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+          <Card asChild className="lg:col-start-1 lg:row-start-1">
+            <ul className="divide-y">
+              {items.map((line) => (
+                <li key={line.basketItemId} className="flex items-start justify-between gap-4 p-4">
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <p className="text-sm font-semibold">{asI18n(line.name)}</p>
+                    <p className="text-xs text-muted-foreground tabular-nums">
                       {m.basket__each({ price: money(line.priceCents) })}
-                    </Text>
-                  </Stack>
-                  <Stack gap={4} align="flex-end" style={{ flexShrink: 0 }}>
-                    <Text fw={650}>{asI18n(money(line.lineTotalCents))}</Text>
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <p className="font-[650] tabular-nums">{asI18n(money(line.lineTotalCents))}</p>
                     <Button
-                      size="compact-xs"
-                      variant="subtle"
-                      color="red"
-                      loading={removeFromBasket.isPending}
+                      size="xs"
+                      variant="ghost-destructive"
+                      className="-me-2.5"
+                      loading={
+                        removeFromBasket.isPending &&
+                        removeFromBasket.variables?.itemId === line.itemId
+                      }
                       onClick={() =>
                         removeFromBasket
                           .mutateAsync({ basketId: basket.data!.basketId, itemId: line.itemId })
@@ -134,75 +120,82 @@ export const BasketPage: FC = () => {
                     >
                       {m.basket__remove()}
                     </Button>
-                  </Stack>
-                </Group>
-              </Card>
-            ))}
-          </Stack>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <Card
+            asChild
+            className="flex flex-col gap-4 p-5 lg:sticky lg:top-9 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          >
+            <form
+              onSubmit={(event) => {
+                event.preventDefault()
+                void checkout()
+              }}
+            >
+              <CardTitle>{m.basket__where_title()}</CardTitle>
+              <TextField
+                label={m.basket__line1()}
+                value={address.line1}
+                autoComplete="address-line1"
+                onChange={(e) => setAddress({ ...address, line1: e.currentTarget.value })}
+              />
+              <TextField
+                label={m.basket__line2()}
+                value={address.line2}
+                autoComplete="address-line2"
+                onChange={(e) => setAddress({ ...address, line2: e.currentTarget.value })}
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <TextField
+                  label={m.basket__city()}
+                  value={address.city}
+                  autoComplete="address-level2"
+                  onChange={(e) => setAddress({ ...address, city: e.currentTarget.value })}
+                />
+                <TextField
+                  label={m.basket__postcode()}
+                  value={address.postcode}
+                  autoComplete="postal-code"
+                  onChange={(e) => setAddress({ ...address, postcode: e.currentTarget.value })}
+                />
+              </div>
+
+              <Separator className="my-1" />
+
+              <div className="flex items-baseline justify-between">
+                <span className="font-semibold">{m.basket__total()}</span>
+                <span className="text-lg font-bold tabular-nums">
+                  {asI18n(money(basket.data?.totalCents ?? 0))}
+                </span>
+              </div>
+
+              {failed && <Alert tone="danger">{m.basket__checkout_failed()}</Alert>}
+
+              <Button
+                type="submit"
+                size="lg"
+                block
+                loading={startCheckout.isPending}
+                disabled={items.length === 0}
+              >
+                {startCheckout.isPending ? m.basket__checkout_pending() : m.basket__checkout()}
+              </Button>
+            </form>
+          </Card>
 
           {/* `checkoutAssistant` reads the basket and delegates product
               questions to the shop assistant. It had no screen, so the one
               agent in the app that knew about checkout could not be asked. */}
-          <Card withBorder radius="md" padding="lg">
-            <Stack gap="sm">
-              <Text fw={600}>{m.assistant__checkout_title()}</Text>
-              <AgentChat agent="checkout" />
-            </Stack>
+          <Card className="flex flex-col gap-3 p-5 lg:col-start-1 lg:row-start-2">
+            <CardTitle>{m.assistant__checkout_title()}</CardTitle>
+            <AgentChat agent="checkout" />
           </Card>
-
-          <Card withBorder radius="md" padding="lg">
-            <Stack gap="sm">
-              <Text fw={600}>{m.basket__where_title()}</Text>
-              <TextInput
-                label={m.basket__line1()}
-                value={address.line1}
-                onChange={(e) => setAddress({ ...address, line1: e.currentTarget.value })}
-              />
-              <TextInput
-                label={m.basket__line2()}
-                value={address.line2}
-                onChange={(e) => setAddress({ ...address, line2: e.currentTarget.value })}
-              />
-              <Group grow>
-                <TextInput
-                  label={m.basket__city()}
-                  value={address.city}
-                  onChange={(e) => setAddress({ ...address, city: e.currentTarget.value })}
-                />
-                <TextInput
-                  label={m.basket__postcode()}
-                  value={address.postcode}
-                  onChange={(e) => setAddress({ ...address, postcode: e.currentTarget.value })}
-                />
-              </Group>
-
-              <Divider my="xs" />
-
-              <Group justify="space-between">
-                <Text fw={600}>{m.basket__total()}</Text>
-                <Text fw={700} fz="lg">
-                  {asI18n(money(basket.data?.totalCents ?? 0))}
-                </Text>
-              </Group>
-
-              {failed && (
-                <Alert color="red" variant="light">
-                  {m.basket__checkout_failed()}
-                </Alert>
-              )}
-
-              <Button
-                size="md"
-                loading={startCheckout.isPending}
-                disabled={items.length === 0}
-                onClick={() => void checkout()}
-              >
-                {startCheckout.isPending ? m.basket__checkout_pending() : m.basket__checkout()}
-              </Button>
-            </Stack>
-          </Card>
-        </SimpleGrid>
+        </div>
       )}
-    </Stack>
+    </div>
   )
 }

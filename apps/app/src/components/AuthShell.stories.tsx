@@ -1,8 +1,9 @@
-import { Button, Stack, TextInput } from '@pikku/mantine/core'
 import { asI18nStub } from '@pikku/react'
 
 import type { Story, StoryMeta } from './csf.types'
 import { AuthShell } from './AuthShell'
+import { Button } from './ui/button'
+import { TextField } from './ui/field'
 
 export default {
   title: 'AuthShell',
@@ -30,10 +31,10 @@ export const SignIn: Story = {
     title: asI18nStub('Welcome back'),
     description: asI18nStub('Sign in to continue.'),
     children: (
-      <Stack gap="sm">
-        <TextInput label={asI18nStub('Email')} placeholder={asI18nStub('you@acme.com')} />
-        <Button fullWidth>{asI18nStub('Sign in')}</Button>
-      </Stack>
+      <div className="flex flex-col gap-4">
+        <TextField label={asI18nStub('Email')} placeholder={asI18nStub('you@acme.com')} />
+        <Button block>{asI18nStub('Sign in')}</Button>
+      </div>
     ),
   },
 }
@@ -44,10 +45,10 @@ export const ForgotPassword: Story = {
     title: asI18nStub('Reset your password'),
     description: asI18nStub('We will email you a link to choose a new one.'),
     children: (
-      <Stack gap="sm">
-        <TextInput label={asI18nStub('Email')} placeholder={asI18nStub('you@acme.com')} />
-        <Button fullWidth>{asI18nStub('Send reset link')}</Button>
-      </Stack>
+      <div className="flex flex-col gap-4">
+        <TextField label={asI18nStub('Email')} placeholder={asI18nStub('you@acme.com')} />
+        <Button block>{asI18nStub('Send reset link')}</Button>
+      </div>
     ),
   },
 }
