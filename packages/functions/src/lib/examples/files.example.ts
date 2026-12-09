@@ -4,7 +4,9 @@
  */
 import { Readable } from 'node:stream'
 import { z } from 'zod'
-import { MissingServiceError, NotFoundError } from '@pikku/core/errors'
+import { S3Content } from '@pikku/aws-services'
+import { B2Content } from '@pikku/backblaze'
+import { NotFoundError } from '@pikku/core/errors'
 import { pikkuFunc, pikkuSessionlessFunc } from '#pikku/function'
 import { pikkuServices } from '#pikku/setup'
 import { BUCKET } from '../file-keys.js'
@@ -79,23 +81,35 @@ export const removeItemPhotos = pikkuFunc({
 })
 // @snippet end fi-delete
 
-// The shop never builds a content backend. The runtime picks one (the built-in
-// local store in `pikku dev`, S3 or B2 in a deployed stage) and passes it in as
-// `existingServices.content`; the app only names its buckets in pikku.config.json.
 export const s3Services = pikkuServices(async (_config, existingServices) => {
   // @snippet start fi-s3
-  // keep the content service the runtime passed in: S3 behind CloudFront in a deployed stage
-  const content = existingServices.content
-  if (!content) throw new MissingServiceError('content was not provided by the runtime')
+  // keep the content service the runtime passed in, or use S3 behind CloudFront
+  const content =
+    existingServices.content ??
+    new S3Content(
+      { bucketName: 'shop-files', region: 'eu-west-1' },
+      existingServices.logger!,
+      {
+        keyPairId: process.env.CLOUDFRONT_KEY_PAIR_ID!,
+        privateKey: process.env.CLOUDFRONT_PRIVATE_KEY!,
+      },
+    )
   // @snippet end fi-s3
   return { content }
 })
 
 export const b2Services = pikkuServices(async (_config, existingServices) => {
   // @snippet start fi-b2
-  // the same code runs on Backblaze B2: the backend is the runtime's choice, not the shop's
-  const content = existingServices.content
-  if (!content) throw new MissingServiceError('content was not provided by the runtime')
+  const content =
+    existingServices.content ??
+    new B2Content(
+      {
+        applicationKeyId: process.env.B2_KEY_ID!,
+        applicationKey: process.env.B2_KEY!,
+        bucketId: process.env.B2_BUCKET_ID!,
+      },
+      existingServices.logger!,
+    )
   // @snippet end fi-b2
   return { content }
 })
