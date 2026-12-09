@@ -4,10 +4,12 @@ import { ArrowLeft } from 'lucide-react'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { Card, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import { QueryErrorCard } from '@/components/QueryErrorCard'
+import { DamagePhoto } from '@/components/DamagePhoto'
+import { PackingProgress } from '@/components/PackingProgress'
 import { orderStatusTone } from '@/lib/status-color'
 import { usePikkuQuery, usePikkuMutation } from '@sdk/api/pikku-react-query.gen'
 import { m, asI18n } from '@/i18n/messages'
@@ -50,6 +52,9 @@ export const OrderPage: FC<Props> = ({ orderId }) => {
   // Only money that was actually taken can be given back. The workflow checks
   // this again server-side — this only decides whether to offer the button.
   const refundable = data.status === 'paid' || data.status === 'shipped'
+  // Damage is something you find when the parcel arrives, so the report is only
+  // offered once the order has left the warehouse.
+  const arrived = data.status === 'shipped' || data.status === 'refunded'
   const address = data.shippingAddress as Record<string, string>
   const addressLine = [address.line1, address.line2, address.city, address.postcode, address.country]
     .filter(Boolean)
@@ -98,6 +103,18 @@ export const OrderPage: FC<Props> = ({ orderId }) => {
           <p className="text-sm text-muted-foreground">{asI18n(addressLine)}</p>
         </div>
       </Card>
+
+      <Card className="flex flex-col gap-3 p-5">
+        <CardTitle>{m.order__prep_title()}</CardTitle>
+        <PackingProgress orderId={orderId} />
+      </Card>
+
+      {arrived && (
+        <Card className="flex flex-col gap-3 p-5">
+          <CardTitle>{m.order__damage_title()}</CardTitle>
+          <DamagePhoto orderId={orderId} />
+        </Card>
+      )}
 
       {(refundable || cancellable) && (
         <div className="flex flex-wrap gap-2">
