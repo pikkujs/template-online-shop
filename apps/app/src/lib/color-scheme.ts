@@ -30,7 +30,7 @@ function read(): ColorScheme {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
-export function setColorScheme(next: ColorScheme) {
+function setColorScheme(next: ColorScheme) {
   document.documentElement.classList.toggle('dark', next === 'dark')
   try {
     localStorage.setItem(COLOR_SCHEME_KEY, next)

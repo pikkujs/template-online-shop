@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { PageHeader } from '@/components/ui/page-header'
 import { Skeleton } from '@/components/ui/skeleton'
+import { RestockAlerts } from '@/components/RestockAlerts'
 import { QueryErrorCard } from '@/components/QueryErrorCard'
 import { usePikkuQuery, usePikkuMutation } from '@sdk/api/pikku-react-query.gen'
 import { m, asI18n } from '@/i18n/messages'
@@ -156,6 +157,7 @@ export const CataloguePage: FC = () => {
           ))}
         </div>
       )}
+      <RestockAlerts items={catalogue.data?.items.filter((item) => item.stock === 0) ?? []} />
     </div>
   )
 }

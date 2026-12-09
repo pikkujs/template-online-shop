@@ -33,7 +33,6 @@ const FLUSH_INTERVAL_MS = 5_000
 const MAX_BUFFER = 25
 
 let buffer: BufferedEvent[] = []
-let timer: ReturnType<typeof setInterval> | null = null
 let listenersBound = false
 
 function endpoint(): string {
@@ -80,7 +79,7 @@ function ensureStarted(): void {
   if (listenersBound || typeof window === 'undefined') return
   listenersBound = true
 
-  timer = setInterval(flush, FLUSH_INTERVAL_MS)
+  setInterval(flush, FLUSH_INTERVAL_MS)
 
   // `visibilitychange → hidden` is the reliable "the page may be going away"
   // signal on mobile, where `beforeunload`/`unload` often never fire at all
@@ -126,15 +125,4 @@ export function recordRawEvent(name: string, props: Record<string, unknown>): vo
   ensureStarted()
   buffer.push({ at: Date.now(), event: { name, ...props } as unknown as AnalyticsEvent })
   if (buffer.length >= MAX_BUFFER) flush()
-}
-
-/** Flush now. Exposed for tests and for a deliberate flush before a full page navigation. */
-export function flushAnalytics(): void {
-  flush()
-}
-
-/** Stop the interval. Only useful in tests — the client is a module singleton. */
-export function stopAnalytics(): void {
-  if (timer) clearInterval(timer)
-  timer = null
 }

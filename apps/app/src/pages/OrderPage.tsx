@@ -36,10 +36,10 @@ export const OrderPage: FC<Props> = ({ orderId }) => {
   const cancelOrder = usePikkuMutation('cancelOrder')
   // @snippet end ft-rpc-react
   // Refunding is a different act from cancelling: cancelling stops an order that
-  // has not shipped, refunding returns money for one that has. The workflow
-  // behind this — check eligibility, then issue — existed in full and had no way
-  // in, so a paid order could never be refunded from anywhere.
-  const startRefund = usePikkuMutation('startRefund')
+  // has not shipped, refunding returns money for one that has. `requestRefund`
+  // is the shopper's way in: it admits the order's owner (or support) and starts
+  // the refund workflow — check eligibility, then issue.
+  const requestRefund = usePikkuMutation('requestRefund')
   const [failed, setFailed] = useState(false)
 
   if (order.isLoading) return <Skeleton className="h-60 max-w-3xl rounded-lg" />
@@ -121,9 +121,9 @@ export const OrderPage: FC<Props> = ({ orderId }) => {
           {refundable && (
             <Button
               variant="outline"
-              loading={startRefund.isPending}
+              loading={requestRefund.isPending}
               onClick={() =>
-                startRefund
+                requestRefund
                   .mutateAsync({ orderId, reason: 'requested_by_customer' })
                   .then(() => order.refetch())
                   .catch(() => setFailed(true))

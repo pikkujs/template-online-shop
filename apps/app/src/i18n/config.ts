@@ -38,16 +38,6 @@ export function localeDir(locale: string = defaultLocale): 'rtl' | 'ltr' {
   return RTL_LOCALES.has(locale.split('-')[0]) ? 'rtl' : 'ltr'
 }
 
-export function detectLocale(pathname: string): Locale {
-  const segment = pathname.split('/')[1]
-  if (supportedLocales.includes(segment as Locale)) return segment as Locale
-  if (typeof navigator !== 'undefined') {
-    const browserLang = navigator.language?.split('-')[0]
-    if (supportedLocales.includes(browserLang as Locale)) return browserLang as Locale
-  }
-  return defaultLocale
-}
-
 // ── reactive locale store ────────────────────────────────────────────────────
 // Paraglide's `getLocale()` is a module-global, decoupled from React. We bridge
 // it to a tiny external store: `getLocale` reads `activeLocale`; components
@@ -91,7 +81,7 @@ export function useLocale(): {
 // readable text left on screen is text that never went through a message (a
 // hardcoded/inlined string) — missing i18n at a glance. Toggle with `?i18n-debug`
 // in the URL or `localStorage['i18n-debug'] = '1'` (`I18N_DEBUG=1` for SSR).
-export function isI18nDebug(): boolean {
+function isI18nDebug(): boolean {
   if (typeof process !== 'undefined' && process.env?.I18N_DEBUG === '1') return true
   if (typeof window === 'undefined') return false
   const params = new URLSearchParams(window.location.search)
