@@ -4,8 +4,8 @@ import { getAuthSession } from '@/lib/auth'
 
 // Client-side auth gates. They run only after hydration (useEffect never fires
 // during SSR), so the redirect decision never depends on the SSR worker seeing
-// the session cookie — which it can't on the multi-tenant pikkufabric.dev
-// domain, where the Auth.js cookie is host-only on the API origin and so is not
+// the session cookie — which it can't on the multi-tenant
+// platform domain, where the Auth.js cookie is host-only on the API origin and so is not
 // sent to the app host on a server-rendered request. The client fetch to the
 // API host does carry that cookie, so the check is correct on every deploy
 // topology (local, platform subdomains, custom domain).

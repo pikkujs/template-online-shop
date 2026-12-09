@@ -5,13 +5,12 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { paraglideEnums } from '@pikku/paraglide/vite'
 import { fileURLToPath, URL } from 'node:url'
-import { crossSiteSession } from './dev/cross-site-session.plugin'
 
 // Plain TanStack Start config (Node target) — used for local sandbox dev. This
 // template is deploy-provider agnostic: it ships NO @cloudflare/vite-plugin. At
-// deploy, fabric CI injects the CF adapter (vite.config.cf.ts merges cloudflare()
-// on top of this config) to emit the CF Workers SSR bundle. Do not add cloudflare
-// here — that would double-apply it and couple the template to a provider.
+// deploy, the deploy provider injects its adapter on top of this config. Do not
+// add cloudflare here — that would double-apply it and couple the template to a
+// provider.
 export default defineConfig({
   plugins: [
     // @snippet start paraglide-enums-vite-config
@@ -29,10 +28,6 @@ export default defineConfig({
     tailwindcss(),
     tanstackStart({ spa: { enabled: true, prerender: { outputPath: '/index.html' } } }),
     react(),
-    // Dev-only (apply: 'serve'), and nothing in src/ imports it: keeps the app
-    // signed in inside the console's cross-site preview iframe on browsers that
-    // drop third-party cookies. See dev/cross-site-session.plugin.ts.
-    crossSiteSession(),
   ],
   resolve: {
     alias: {

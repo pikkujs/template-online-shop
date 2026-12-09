@@ -29,14 +29,6 @@ const LOCALE_KEY = 'app-locale'
 // providers. Styling is one stylesheet: globals.css, which pulls the theme
 // package's tokens into Tailwind.
 
-function referrerOrigin(): string | undefined {
-  try {
-    return document.referrer ? new URL(document.referrer).origin : undefined
-  } catch {
-    return undefined
-  }
-}
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -113,28 +105,6 @@ function RootDocument({ children }: { children: ReactNode }) {
   useEffect(() => {
     recordEvent('page_viewed', { path: routeId })
   }, [routeId])
-
-  // Fabric console live-preview: the console posts a freshly generated theme.css
-  // and it is swapped in without being persisted. Dev only, and only from the
-  // page that frames this one — in production nothing may inject CSS.
-  useEffect(() => {
-    if (!import.meta.env.DEV) return
-    const framer = window.location.ancestorOrigins?.[0] ?? referrerOrigin()
-    const onMessage = (event: MessageEvent) => {
-      const data = event.data
-      if (event.source !== window.parent || !framer || event.origin !== framer) return
-      if (data?.source !== 'fabric-console' || data.type !== 'set-theme-css') return
-      let style = document.getElementById('theme-preview')
-      if (!style) {
-        style = document.createElement('style')
-        style.id = 'theme-preview'
-        document.head.appendChild(style)
-      }
-      style.textContent = typeof data.css === 'string' ? data.css : ''
-    }
-    window.addEventListener('message', onMessage)
-    return () => window.removeEventListener('message', onMessage)
-  }, [])
 
   const setLocale = (next: string) => {
     localStorage.setItem(LOCALE_KEY, next)
