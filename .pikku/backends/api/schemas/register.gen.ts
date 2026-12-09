@@ -27,14 +27,6 @@ import * as AgentStreamCallerInput from './schemas/AgentStreamCallerInput.schema
 addSchema('AgentStreamCallerInput', AgentStreamCallerInput)
 
 
-import * as AnswerRefundApprovalInput from './schemas/AnswerRefundApprovalInput.schema.json' with { type: 'json' }
-addSchema('AnswerRefundApprovalInput', AnswerRefundApprovalInput)
-
-
-import * as AnswerRefundApprovalOutput from './schemas/AnswerRefundApprovalOutput.schema.json' with { type: 'json' }
-addSchema('AnswerRefundApprovalOutput', AnswerRefundApprovalOutput)
-
-
 import * as ApplyStripeEventInput from './schemas/ApplyStripeEventInput.schema.json' with { type: 'json' }
 addSchema('ApplyStripeEventInput', ApplyStripeEventInput)
 
@@ -307,22 +299,6 @@ import * as ListCategoriesToolOutput from './schemas/ListCategoriesToolOutput.sc
 addSchema('ListCategoriesToolOutput', ListCategoriesToolOutput)
 
 
-import * as ListDueRestockAlertsOutput from './schemas/ListDueRestockAlertsOutput.schema.json' with { type: 'json' }
-addSchema('ListDueRestockAlertsOutput', ListDueRestockAlertsOutput)
-
-
-import * as ListItemRowsFilter from './schemas/ListItemRowsFilter.schema.json' with { type: 'json' }
-addSchema('ListItemRowsFilter', ListItemRowsFilter)
-
-
-import * as ListItemRowsInput from './schemas/ListItemRowsInput.schema.json' with { type: 'json' }
-addSchema('ListItemRowsInput', ListItemRowsInput)
-
-
-import * as ListItemRowsOutput from './schemas/ListItemRowsOutput.schema.json' with { type: 'json' }
-addSchema('ListItemRowsOutput', ListItemRowsOutput)
-
-
 import * as ListItemsInput from './schemas/ListItemsInput.schema.json' with { type: 'json' }
 addSchema('ListItemsInput', ListItemsInput)
 
@@ -345,10 +321,6 @@ addSchema('ListOrdersInput', ListOrdersInput)
 
 import * as ListOrdersOutput from './schemas/ListOrdersOutput.schema.json' with { type: 'json' }
 addSchema('ListOrdersOutput', ListOrdersOutput)
-
-
-import * as ListRefundsAwaitingApprovalOutput from './schemas/ListRefundsAwaitingApprovalOutput.schema.json' with { type: 'json' }
-addSchema('ListRefundsAwaitingApprovalOutput', ListRefundsAwaitingApprovalOutput)
 
 
 import * as ListVirtualUserRunsInput from './schemas/ListVirtualUserRunsInput.schema.json' with { type: 'json' }
@@ -391,24 +363,8 @@ import * as RecordAnalyticsEventsOutput from './schemas/RecordAnalyticsEventsOut
 addSchema('RecordAnalyticsEventsOutput', RecordAnalyticsEventsOutput)
 
 
-import * as RefundApprovalWorkflowInput from './schemas/RefundApprovalWorkflowInput.schema.json' with { type: 'json' }
-addSchema('RefundApprovalWorkflowInput', RefundApprovalWorkflowInput)
-
-
-import * as RefundApprovalWorkflowOutput from './schemas/RefundApprovalWorkflowOutput.schema.json' with { type: 'json' }
-addSchema('RefundApprovalWorkflowOutput', RefundApprovalWorkflowOutput)
-
-
 import * as RefundOrderInput from './schemas/RefundOrderInput.schema.json' with { type: 'json' }
 addSchema('RefundOrderInput', RefundOrderInput)
-
-
-import * as RefundOrderWorkflowInput from './schemas/RefundOrderWorkflowInput.schema.json' with { type: 'json' }
-addSchema('RefundOrderWorkflowInput', RefundOrderWorkflowInput)
-
-
-import * as RefundOrderWorkflowOutput from './schemas/RefundOrderWorkflowOutput.schema.json' with { type: 'json' }
-addSchema('RefundOrderWorkflowOutput', RefundOrderWorkflowOutput)
 
 
 import * as RefundWorkflowInput from './schemas/RefundWorkflowInput.schema.json' with { type: 'json' }
@@ -629,14 +585,6 @@ addSchema('StartCheckoutOutput', StartCheckoutOutput)
 
 import * as StartExportOutput from './schemas/StartExportOutput.schema.json' with { type: 'json' }
 addSchema('StartExportOutput', StartExportOutput)
-
-
-import * as StartRefundApprovalInput from './schemas/StartRefundApprovalInput.schema.json' with { type: 'json' }
-addSchema('StartRefundApprovalInput', StartRefundApprovalInput)
-
-
-import * as StartRefundApprovalOutput from './schemas/StartRefundApprovalOutput.schema.json' with { type: 'json' }
-addSchema('StartRefundApprovalOutput', StartRefundApprovalOutput)
 
 
 import * as StartRefundInput from './schemas/StartRefundInput.schema.json' with { type: 'json' }

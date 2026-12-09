@@ -4,7 +4,6 @@
 /* Import and register functions used by RPCs */
 import { addFunction } from '@pikku/core/function'
 import { addToBasket } from '../../packages/functions/src/functions/basket/add-to-basket.function.js'
-import { answerRefundApproval } from '../../packages/functions/src/wirings/refund-approval.workflow.js'
 import { applyStripeEvent } from '../../packages/functions/src/functions/orders/apply-stripe-event.function.js'
 import { cancelOrder } from '../../packages/functions/src/functions/orders/cancel-order.function.js'
 import { chargeCard } from '../../packages/functions/src/wirings/checkout.workflow.js'
@@ -38,16 +37,14 @@ import { getVirtualUserRunSteps } from '../../packages/functions/src/scaffold/vi
 import { issueRefund } from '../../packages/functions/src/wirings/checkout.workflow.js'
 import { listCategories } from '../../packages/functions/src/functions/categories/list-categories.function.js'
 import { listCategoriesTool } from '../../packages/functions/src/wirings/shop.mcp.js'
-import { listDueRestockAlerts } from '../../packages/functions/src/functions/restock/list-due-restock-alerts.function.js'
-import { listItemRows } from '../../packages/functions/src/functions/items/list-item-rows.function.js'
 import { listItems } from '../../packages/functions/src/functions/items/list-items.function.js'
 import { listItemsTool } from '../../packages/functions/src/wirings/shop.mcp.js'
 import { listOrders } from '../../packages/functions/src/functions/orders/list-orders.function.js'
-import { listRefundsAwaitingApproval } from '../../packages/functions/src/wirings/refund-approval.workflow.js'
 import { listVirtualUserRuns } from '../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
 import { listVirtualUserSchedules } from '../../packages/functions/src/scaffold/virtual-user/virtual-user.gen.js'
 import { notifyOrderShipped } from '../../packages/functions/src/wirings/shop.channel.js'
 import { onLowStock } from '../../packages/functions/src/functions/on-low-stock.function.js'
+import { refundOrder } from '../../packages/functions/src/functions/orders/refund-order.function.js'
 import { removeFromBasket } from '../../packages/functions/src/functions/basket/remove-from-basket.function.js'
 import { requestDamagePhotoUpload } from '../../packages/functions/src/functions/media/request-damage-photo-upload.function.js'
 import { requestItemPhotoUpload } from '../../packages/functions/src/functions/items/request-item-photo-upload.function.js'
@@ -60,7 +57,6 @@ import { setVirtualUserSchedule } from '../../packages/functions/src/scaffold/vi
 import { startCheckout } from '../../packages/functions/src/wirings/checkout.workflow.js'
 import { startExport } from '../../packages/functions/src/wirings/shop.queue.js'
 import { startRefund } from '../../packages/functions/src/wirings/checkout.workflow.js'
-import { startRefundApproval } from '../../packages/functions/src/wirings/refund-approval.workflow.js'
 import { streamOrderPreparation } from '../../packages/functions/src/functions/orders/stream-order-preparation.function.js'
 import { sweepLowStock } from '../../packages/functions/src/functions/sweep-low-stock.function.js'
 import { updateItem } from '../../packages/functions/src/functions/items/update-item.function.js'
@@ -68,7 +64,6 @@ import { updateStockTool } from '../../packages/functions/src/wirings/shop.mcp.j
 import { validateBasket } from '../../packages/functions/src/wirings/checkout.workflow.js'
 
 addFunction('addToBasket', addToBasket)
-addFunction('answerRefundApproval', answerRefundApproval)
 addFunction('applyStripeEvent', applyStripeEvent)
 addFunction('cancelOrder', cancelOrder)
 addFunction('chargeCard', chargeCard)
@@ -102,16 +97,14 @@ addFunction('getVirtualUserRunSteps', getVirtualUserRunSteps)
 addFunction('issueRefund', issueRefund)
 addFunction('listCategories', listCategories)
 addFunction('listCategoriesTool', listCategoriesTool)
-addFunction('listDueRestockAlerts', listDueRestockAlerts)
-addFunction('listItemRows', listItemRows)
 addFunction('listItems', listItems)
 addFunction('listItemsTool', listItemsTool)
 addFunction('listOrders', listOrders)
-addFunction('listRefundsAwaitingApproval', listRefundsAwaitingApproval)
 addFunction('listVirtualUserRuns', listVirtualUserRuns)
 addFunction('listVirtualUserSchedules', listVirtualUserSchedules)
 addFunction('notifyOrderShipped', notifyOrderShipped)
 addFunction('onLowStock', onLowStock)
+addFunction('refundOrder', refundOrder)
 addFunction('removeFromBasket', removeFromBasket)
 addFunction('requestDamagePhotoUpload', requestDamagePhotoUpload)
 addFunction('requestItemPhotoUpload', requestItemPhotoUpload)
@@ -124,7 +117,6 @@ addFunction('setVirtualUserSchedule', setVirtualUserSchedule)
 addFunction('startCheckout', startCheckout)
 addFunction('startExport', startExport)
 addFunction('startRefund', startRefund)
-addFunction('startRefundApproval', startRefundApproval)
 addFunction('streamOrderPreparation', streamOrderPreparation)
 addFunction('sweepLowStock', sweepLowStock)
 addFunction('updateItem', updateItem)

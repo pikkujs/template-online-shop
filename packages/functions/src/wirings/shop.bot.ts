@@ -9,6 +9,7 @@ import { removeFromBasket } from '../functions/basket/remove-from-basket.functio
 import { listOrders } from '../functions/orders/list-orders.function.js'
 import { getOrder } from '../functions/orders/get-order.function.js'
 import { cancelOrder } from '../functions/orders/cancel-order.function.js'
+import { refundOrder } from '../functions/orders/refund-order.function.js'
 
 // @snippet start aiAgent
 export const shopAssistant = pikkuAgent({
@@ -64,10 +65,10 @@ wireHTTP({
 
 export const opsAgent = pikkuAgent({
   name: 'ops-agent',
-  description: 'Manages orders; automates repeat ops tasks.',
+  description: 'Manages orders, refunds them once a person approves; automates repeat ops tasks.',
   goal: 'Manage orders and automate recurring ops as durable workflows.',
   model: 'openai/gpt-4o-mini',
-  tools: [listOrders, getOrder, cancelOrder],
+  tools: [listOrders, getOrder, cancelOrder, refundOrder],
   maxSteps: 8,
 })
 

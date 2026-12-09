@@ -2,7 +2,6 @@
   "backend": "api",
   "exposed": [
     "addToBasket",
-    "answerRefundApproval",
     "applyStripeEvent",
     "cancelOrder",
     "chargeCard",
@@ -30,11 +29,8 @@
     "getVirtualUserRun",
     "getVirtualUserRunSteps",
     "listCategories",
-    "listDueRestockAlerts",
-    "listItemRows",
     "listItems",
     "listOrders",
-    "listRefundsAwaitingApproval",
     "listVirtualUserRuns",
     "listVirtualUserSchedules",
     "onLowStock",
@@ -50,7 +46,6 @@
     "startCheckout",
     "startExport",
     "startRefund",
-    "startRefundApproval",
     "streamOrderPreparation",
     "sweepLowStock",
     "updateItem"

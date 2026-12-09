@@ -235,27 +235,6 @@
     "outputHash": "4dfde5cb",
     "singletonServicesOnly": true
   },
-  "listItemRows": {
-    "pikkuFuncId": "listItemRows",
-    "functionType": "user",
-    "funcWrapper": "pikkuListFunc",
-    "sessionless": true,
-    "name": "listItemRows",
-    "inputSchemaName": "ListItemRowsInput",
-    "outputSchemaName": "ListItemRowsOutput",
-    "inputs": [
-      "ListItemRowsInput"
-    ],
-    "outputs": [
-      "ListItemRowsOutput"
-    ],
-    "expose": true,
-    "implementationHash": "dc11f13792fcd542",
-    "contractHash": "17811704d1cb4b61",
-    "inputHash": "3e4e9c97",
-    "outputHash": "b9ddc41f",
-    "singletonServicesOnly": true
-  },
   "listItems": {
     "pikkuFuncId": "listItems",
     "functionType": "user",
@@ -675,11 +654,15 @@
     "outputs": [],
     "approvalRequired": true,
     "approvalDescription": "refundOrderApproval",
-    "implementationHash": "dce06e8ba50c867d",
+    "scopes": [
+      "orders:refund"
+    ],
+    "implementationHash": "3825023e2268355e",
     "contractHash": "44759267c6776624",
     "inputHash": "3f6d3497",
     "outputHash": "ad3bf0ec",
-    "singletonServicesOnly": true
+    "singletonServicesOnly": true,
+    "description": "Refund an order that has already been paid."
   },
   "requestRefund": {
     "pikkuFuncId": "requestRefund",
@@ -791,28 +774,6 @@
     "contractHash": "757e4681fc30dc55",
     "inputHash": "b3a8987e",
     "outputHash": "468747d0",
-    "singletonServicesOnly": true
-  },
-  "listDueRestockAlerts": {
-    "pikkuFuncId": "listDueRestockAlerts",
-    "functionType": "user",
-    "funcWrapper": "pikkuFunc",
-    "sessionless": false,
-    "name": "listDueRestockAlerts",
-    "inputSchemaName": null,
-    "outputSchemaName": "ListDueRestockAlertsOutput",
-    "inputs": [],
-    "outputs": [
-      "ListDueRestockAlertsOutput"
-    ],
-    "expose": true,
-    "scopes": [
-      "catalogue:write"
-    ],
-    "implementationHash": "27f010e117ef39e2",
-    "contractHash": "af5d45a6a606cac7",
-    "inputHash": "ad0bb8d5",
-    "outputHash": "a6e8b0bd",
     "singletonServicesOnly": true
   },
   "requestRestockAlert": {
@@ -1608,116 +1569,6 @@
     "contractHash": "05d9be905688f7f8",
     "inputHash": "2076ac67",
     "outputHash": "51d8e912",
-    "singletonServicesOnly": true
-  },
-  "refundApprovalWorkflow": {
-    "pikkuFuncId": "refundApprovalWorkflow",
-    "functionType": "user",
-    "funcWrapper": "pikkuWorkflowFunc",
-    "sessionless": false,
-    "name": "refundApprovalWorkflow",
-    "inputSchemaName": "RefundApprovalWorkflowInput",
-    "outputSchemaName": "RefundApprovalWorkflowOutput",
-    "inputs": [
-      "RefundApprovalWorkflowInput"
-    ],
-    "outputs": [
-      "RefundApprovalWorkflowOutput"
-    ],
-    "implementationHash": "75ffa5fec31837df",
-    "contractHash": "f7f71cc26cd77e4a",
-    "inputHash": "b656c606",
-    "outputHash": "681095f6",
-    "singletonServicesOnly": true
-  },
-  "startRefundApproval": {
-    "pikkuFuncId": "startRefundApproval",
-    "functionType": "user",
-    "funcWrapper": "pikkuFunc",
-    "sessionless": false,
-    "name": "startRefundApproval",
-    "inputSchemaName": "StartRefundApprovalInput",
-    "outputSchemaName": "StartRefundApprovalOutput",
-    "inputs": [
-      "StartRefundApprovalInput"
-    ],
-    "outputs": [
-      "StartRefundApprovalOutput"
-    ],
-    "expose": true,
-    "scopes": [
-      "orders:refund"
-    ],
-    "implementationHash": "6d0cc5ba036394dc",
-    "contractHash": "0b5afb8e47534934",
-    "inputHash": "67779c10",
-    "outputHash": "4f90a934",
-    "singletonServicesOnly": true
-  },
-  "answerRefundApproval": {
-    "pikkuFuncId": "answerRefundApproval",
-    "functionType": "user",
-    "funcWrapper": "pikkuFunc",
-    "sessionless": false,
-    "name": "answerRefundApproval",
-    "inputSchemaName": "AnswerRefundApprovalInput",
-    "outputSchemaName": "AnswerRefundApprovalOutput",
-    "inputs": [
-      "AnswerRefundApprovalInput"
-    ],
-    "outputs": [
-      "AnswerRefundApprovalOutput"
-    ],
-    "expose": true,
-    "scopes": [
-      "orders:refund"
-    ],
-    "implementationHash": "9e407117e57d0242",
-    "contractHash": "647211f26b153f73",
-    "inputHash": "b7e3d13b",
-    "outputHash": "faf1b013",
-    "singletonServicesOnly": true
-  },
-  "listRefundsAwaitingApproval": {
-    "pikkuFuncId": "listRefundsAwaitingApproval",
-    "functionType": "user",
-    "funcWrapper": "pikkuFunc",
-    "sessionless": false,
-    "name": "listRefundsAwaitingApproval",
-    "inputSchemaName": null,
-    "outputSchemaName": "ListRefundsAwaitingApprovalOutput",
-    "inputs": [],
-    "outputs": [
-      "ListRefundsAwaitingApprovalOutput"
-    ],
-    "expose": true,
-    "scopes": [
-      "orders:refund"
-    ],
-    "implementationHash": "ed1da6786141571a",
-    "contractHash": "d4b4ab844d35c840",
-    "inputHash": "0529bc22",
-    "outputHash": "43d78485",
-    "singletonServicesOnly": true
-  },
-  "refundOrderWorkflow": {
-    "pikkuFuncId": "refundOrderWorkflow",
-    "functionType": "user",
-    "funcWrapper": "pikkuWorkflowComplexFunc",
-    "sessionless": false,
-    "name": "refundOrderWorkflow",
-    "inputSchemaName": "RefundOrderWorkflowInput",
-    "outputSchemaName": "RefundOrderWorkflowOutput",
-    "inputs": [
-      "RefundOrderWorkflowInput"
-    ],
-    "outputs": [
-      "RefundOrderWorkflowOutput"
-    ],
-    "implementationHash": "c3da0779ab8dd0c4",
-    "contractHash": "dc2c370e03e126b6",
-    "inputHash": "4ea47562",
-    "outputHash": "ec996628",
     "singletonServicesOnly": true
   },
   "onConnect": {

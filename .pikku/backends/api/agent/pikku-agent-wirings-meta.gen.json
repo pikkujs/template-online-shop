@@ -26,7 +26,7 @@
     },
     "opsAgent": {
       "name": "ops-agent",
-      "description": "Manages orders; automates repeat ops tasks.",
+      "description": "Manages orders, refunds them once a person approves; automates repeat ops tasks.",
       "goal": "Manage orders and automate recurring ops as durable workflows.",
       "model": "openai/gpt-4o-mini",
       "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
@@ -35,7 +35,8 @@
       "tools": [
         "listOrders",
         "getOrder",
-        "cancelOrder"
+        "cancelOrder",
+        "refundOrder"
       ],
       "inputSchema": null,
       "outputSchema": null,

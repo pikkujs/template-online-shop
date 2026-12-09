@@ -21,6 +21,7 @@ export const refundOrderApproval = pikkuApprovalDescription(
 export const refundOrder = pikkuFunc({
   description: 'Refund an order that has already been paid.',
   input: RefundOrderInput,
+  scopes: ['orders:refund'],
   approvalRequired: true,
   approvalDescription: refundOrderApproval,
   func: async ({ kysely }, { orderId }) => {

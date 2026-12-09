@@ -7,7 +7,6 @@
 
 import type { ShippingAddress } from '../packages/functions/src/wirings/checkout.workflow.js'
 import type { AgentMessage, AgentRunRow, AgentThread } from '@pikku/core/agent'
-import type { ListInput } from '@pikku/core/function'
 
 export type AddToBasketInput = {
     basketId: string;
@@ -59,14 +58,6 @@ export type AgentStreamCallerInput = {
     model?: string | undefined;
     temperature?: number | undefined;
     context?: string | undefined;
-}
-export type AnswerRefundApprovalInput = {
-    approve: boolean;
-    note?: string | undefined;
-    runId: string;
-}
-export type AnswerRefundApprovalOutput = {
-    ok: true;
 }
 export type ApplyStripeEventInput = { type: string; data: { object: Record<string, any>; }; }
 export type ApplyStripeEventOutput = { applied: boolean; }
@@ -386,10 +377,6 @@ export type ListCategoriesOutput = {
     description: string | null;
 }[]
 export type ListCategoriesToolOutput = { type: "text"; text: string; }[]
-export type ListDueRestockAlertsOutput = { name: string; restockAlertId: string; }[]
-export type ListItemRowsFilter = { categorySlug: string; inStock: boolean; }
-export type ListItemRowsInput = Omit<ListInput<ListItemRowsFilter, never>, 'sort'>
-export type ListItemRowsOutput = { rows: Array<{ itemId: string; name: string; priceCents: number; stock: number; }>; nextCursor: string | null; totalCount?: number; }
 export type ListItemsInput = {
     categorySlug?: string | undefined;
     search?: string | undefined;
@@ -420,13 +407,6 @@ export type ListOrdersInput = {
     offset?: number | undefined;
 }
 export type ListOrdersOutput = { orderId: string; status: "cancelled" | "paid" | "payment_failed" | "pending" | "refunded" | "shipped"; totalCents: number; createdAt: string; }[]
-export type ListRefundsAwaitingApprovalOutput = {
-    waiting: {
-        runId: string;
-        orderId: string;
-        reason: string;
-    }[];
-}
 export type ListVirtualUserRunsInput = {
     virtualUserId?: string | undefined;
     limit?: number | undefined;
@@ -535,17 +515,9 @@ export type RecordAnalyticsEventsInput = {
 export type RecordAnalyticsEventsOutput = {
     accepted: number;
 }
-export type RefundApprovalWorkflowInput = {
-    orderId: string;
-}
-export type RefundApprovalWorkflowOutput = {
-    outcome: "declined" | "expired" | "refunded";
-}
 export type RefundOrderInput = {
     orderId: string;
 }
-export type RefundOrderWorkflowInput = { orderId: string; }
-export type RefundOrderWorkflowOutput = { refunded: number; }
 export type RefundWorkflowInput = { orderId: string; reason: string; }
 export type RefundWorkflowOutput = { orderId: string; refunded: boolean; message: string; }
 export type RemoveFromBasketInput = {
@@ -867,10 +839,6 @@ export type SignsUpShopperOutput = { email?: string | undefined; }
 export type StartCheckoutInput = { basketId: string; userId: string; shippingAddress: ShippingAddress; cardToken?: string | undefined; }
 export type StartCheckoutOutput = { runId: string; }
 export type StartExportOutput = { exportId: `${string}-${string}-${string}-${string}-${string}`; requestedBy: string; }
-export type StartRefundApprovalInput = {
-    orderId: string;
-}
-export type StartRefundApprovalOutput = { runId: string; }
 export type StartRefundInput = { orderId: string; reason: string; }
 export type StartRefundOutput = { runId: string; }
 export type StartsCheckoutOverHttpInput = { basketId: string; userId: string; }

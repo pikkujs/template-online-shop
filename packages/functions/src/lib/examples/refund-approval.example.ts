@@ -54,6 +54,7 @@ export const startRefundApproval = pikkuFunc({
   scopes: ['orders:refund'],
   input: RefundApprovalInput,
   func: async ({}, { orderId }, { rpc }) => {
+    // @ts-expect-error not wired in this template: `pikku all` ignores *.example.ts, so the workflow is not in the generated map
     return rpc.startWorkflow('refundApprovalWorkflow', { orderId })
   },
 })

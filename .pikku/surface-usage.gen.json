@@ -1640,13 +1640,9 @@
         "files": []
       },
       "MissingServiceError": {
-        "imports": 1,
-        "seenIn": [
-          "@project/functions"
-        ],
-        "files": [
-          "packages/functions/src/wirings/refund-approval.workflow.ts"
-        ]
+        "imports": 0,
+        "seenIn": [],
+        "files": []
       },
       "MissingSessionError": {
         "imports": 0,
@@ -1831,7 +1827,7 @@
         "files": []
       },
       "pikkuFunc": {
-        "imports": 25,
+        "imports": 23,
         "seenIn": [
           "@project/functions"
         ],
@@ -1855,9 +1851,7 @@
           "packages/functions/src/functions/orders/refund-order.function.ts",
           "packages/functions/src/functions/orders/request-refund.function.ts",
           "packages/functions/src/functions/orders/stream-order-preparation.function.ts",
-          "packages/functions/src/functions/restock/list-due-restock-alerts.function.ts",
           "packages/functions/src/wirings/checkout.workflow.ts",
-          "packages/functions/src/wirings/refund-approval.workflow.ts",
           "packages/functions/src/wirings/shop.channel.ts",
           "packages/functions/src/wirings/shop.queue.ts",
           "packages/functions/src/wirings/shop.rpc.ts"
@@ -1879,13 +1873,9 @@
         "files": []
       },
       "pikkuListFunc": {
-        "imports": 1,
-        "seenIn": [
-          "@project/functions"
-        ],
-        "files": [
-          "packages/functions/src/functions/items/list-item-rows.function.ts"
-        ]
+        "imports": 0,
+        "seenIn": [],
+        "files": []
       },
       "pikkuRemoteChannelFunc": {
         "imports": 1,
@@ -2685,22 +2675,17 @@
         "files": []
       },
       "pikkuWorkflowComplexFunc": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "pikkuWorkflowFunc": {
         "imports": 1,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
-          "packages/functions/src/wirings/refund.workflow.ts"
-        ]
-      },
-      "pikkuWorkflowFunc": {
-        "imports": 2,
-        "seenIn": [
-          "@project/functions"
-        ],
-        "files": [
-          "packages/functions/src/wirings/checkout.workflow.ts",
-          "packages/functions/src/wirings/refund-approval.workflow.ts"
+          "packages/functions/src/wirings/checkout.workflow.ts"
         ]
       },
       "pikkuWorkflowGraph": {
@@ -2709,7 +2694,7 @@
           "@project/functions"
         ],
         "files": [
-          "packages/functions/src/wirings/refund.workflow.ts"
+          "packages/functions/src/wirings/housekeeping.workflow.ts"
         ]
       },
       "TypedWorkflow": {

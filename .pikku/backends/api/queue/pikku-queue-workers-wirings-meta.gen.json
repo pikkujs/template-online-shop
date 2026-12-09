@@ -30,13 +30,5 @@
   "wf-orchestrator-refund-workflow": {
     "name": "wf-orchestrator-refund-workflow",
     "pikkuFuncId": "pikkuWorkflowOrchestrator:refundWorkflow"
-  },
-  "wf-orchestrator-refund-approval-workflow": {
-    "name": "wf-orchestrator-refund-approval-workflow",
-    "pikkuFuncId": "pikkuWorkflowOrchestrator:refundApprovalWorkflow"
-  },
-  "wf-orchestrator-refund-order-workflow": {
-    "name": "wf-orchestrator-refund-order-workflow",
-    "pikkuFuncId": "pikkuWorkflowOrchestrator:refundOrderWorkflow"
   }
 }

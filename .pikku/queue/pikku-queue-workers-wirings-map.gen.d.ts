@@ -12,8 +12,6 @@ export type AgentApproveCallerInput = __PikkuCustomTypes.AgentApproveCallerInput
 export type AgentCallerInput = __PikkuCustomTypes.AgentCallerInput
 export type AgentResumeCallerInput = __PikkuCustomTypes.AgentResumeCallerInput
 export type AgentStreamCallerInput = __PikkuCustomTypes.AgentStreamCallerInput
-export type AnswerRefundApprovalInput = __PikkuCustomTypes.AnswerRefundApprovalInput
-export type AnswerRefundApprovalOutput = __PikkuCustomTypes.AnswerRefundApprovalOutput
 export type ApplyStripeEventInput = __PikkuCustomTypes.ApplyStripeEventInput
 export type ApplyStripeEventOutput = __PikkuCustomTypes.ApplyStripeEventOutput
 export type CallsMcpToolInput = __PikkuCustomTypes.CallsMcpToolInput
@@ -95,17 +93,12 @@ export type HttpPostWebhooksWarehouseInput = __PikkuCustomTypes.HttpPostWebhooks
 export type IssueRefundInput = __PikkuCustomTypes.IssueRefundInput
 export type ListCategoriesOutput = __PikkuCustomTypes.ListCategoriesOutput
 export type ListCategoriesToolOutput = __PikkuCustomTypes.ListCategoriesToolOutput
-export type ListDueRestockAlertsOutput = __PikkuCustomTypes.ListDueRestockAlertsOutput
-export type ListItemRowsFilter = __PikkuCustomTypes.ListItemRowsFilter
-export type ListItemRowsInput = __PikkuCustomTypes.ListItemRowsInput
-export type ListItemRowsOutput = __PikkuCustomTypes.ListItemRowsOutput
 export type ListItemsInput = __PikkuCustomTypes.ListItemsInput
 export type ListItemsOutput = __PikkuCustomTypes.ListItemsOutput
 export type ListItemsToolInput = __PikkuCustomTypes.ListItemsToolInput
 export type ListItemsToolOutput = __PikkuCustomTypes.ListItemsToolOutput
 export type ListOrdersInput = __PikkuCustomTypes.ListOrdersInput
 export type ListOrdersOutput = __PikkuCustomTypes.ListOrdersOutput
-export type ListRefundsAwaitingApprovalOutput = __PikkuCustomTypes.ListRefundsAwaitingApprovalOutput
 export type ListVirtualUserRunsInput = __PikkuCustomTypes.ListVirtualUserRunsInput
 export type ListVirtualUserRunsOutput = __PikkuCustomTypes.ListVirtualUserRunsOutput
 export type ListVirtualUserSchedulesOutput = __PikkuCustomTypes.ListVirtualUserSchedulesOutput
@@ -119,11 +112,7 @@ export type ProcessExportInput = __PikkuCustomTypes.ProcessExportInput
 export type QueuePikkuIncomingWebhooksInput = __PikkuCustomTypes.QueuePikkuIncomingWebhooksInput
 export type RecordAnalyticsEventsInput = __PikkuCustomTypes.RecordAnalyticsEventsInput
 export type RecordAnalyticsEventsOutput = __PikkuCustomTypes.RecordAnalyticsEventsOutput
-export type RefundApprovalWorkflowInput = __PikkuCustomTypes.RefundApprovalWorkflowInput
-export type RefundApprovalWorkflowOutput = __PikkuCustomTypes.RefundApprovalWorkflowOutput
 export type RefundOrderInput = __PikkuCustomTypes.RefundOrderInput
-export type RefundOrderWorkflowInput = __PikkuCustomTypes.RefundOrderWorkflowInput
-export type RefundOrderWorkflowOutput = __PikkuCustomTypes.RefundOrderWorkflowOutput
 export type RefundWorkflowInput = __PikkuCustomTypes.RefundWorkflowInput
 export type RefundWorkflowOutput = __PikkuCustomTypes.RefundWorkflowOutput
 export type RemoveFromBasketInput = __PikkuCustomTypes.RemoveFromBasketInput
@@ -192,8 +181,6 @@ export type SignsUpShopperOutput = __PikkuCustomTypes.SignsUpShopperOutput
 export type StartCheckoutInput = __PikkuCustomTypes.StartCheckoutInput
 export type StartCheckoutOutput = __PikkuCustomTypes.StartCheckoutOutput
 export type StartExportOutput = __PikkuCustomTypes.StartExportOutput
-export type StartRefundApprovalInput = __PikkuCustomTypes.StartRefundApprovalInput
-export type StartRefundApprovalOutput = __PikkuCustomTypes.StartRefundApprovalOutput
 export type StartRefundInput = __PikkuCustomTypes.StartRefundInput
 export type StartRefundOutput = __PikkuCustomTypes.StartRefundOutput
 export type StartsCheckoutOverHttpInput = __PikkuCustomTypes.StartsCheckoutOverHttpInput
@@ -256,8 +243,6 @@ export type QueueMap = {
   readonly 'wf-orchestrator-nightly-housekeeping': QueueHandler<null, null>,
   readonly 'wf-orchestrator-checkout-workflow': QueueHandler<null, null>,
   readonly 'wf-orchestrator-refund-workflow': QueueHandler<null, null>,
-  readonly 'wf-orchestrator-refund-approval-workflow': QueueHandler<null, null>,
-  readonly 'wf-orchestrator-refund-order-workflow': QueueHandler<null, null>,
 };
 
 
