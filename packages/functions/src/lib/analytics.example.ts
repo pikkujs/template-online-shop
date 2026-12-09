@@ -7,7 +7,6 @@ import {
   anonymousAnalyticsIdentity,
   mintCookie,
   randomDigits,
-  LoggerAnalyticsService,
 } from '#pikku/analytics'
 import type {
   AnalyticsIdentityResolver,
@@ -15,8 +14,7 @@ import type {
   AnalyticsRecord,
   AnalyticsService,
 } from '#pikku/analytics'
-import { fanOutAnalytics, type AnalyticsSinkRegistry } from '@pikku/core/analytics'
-import type { Logger } from '@pikku/core/services'
+import type { AnalyticsSinkRegistry } from '@pikku/core/analytics'
 import type { AnalyticsEvent } from '../analytics/registry.js'
 
 // @snippet start analyticsEvents
@@ -123,12 +121,3 @@ export const analyticsServices = (analyticsSinks: AnalyticsSinkRegistry) => {
   return { analyticsIdentity: shopAnalyticsIdentity }
 }
 // @snippet end analyticsServices
-
-// @snippet start fanOutAnalytics
-// Writes go to every registered sink that asked for the event, or to the
-// fallback while none is registered
-export const fanOutShopAnalytics = (
-  analyticsSinks: AnalyticsSinkRegistry,
-  logger: Logger
-) => fanOutAnalytics(analyticsSinks, new LoggerAnalyticsService(logger))
-// @snippet end fanOutAnalytics
