@@ -1192,14 +1192,7 @@
     "services": {
       "optimized": true,
       "services": [
-        "variables",
-        "queueService"
-      ]
-    },
-    "wires": {
-      "optimized": true,
-      "wires": [
-        "session"
+        "analytics"
       ]
     },
     "inputSchemaName": "RecordAnalyticsEventsInput",
@@ -1211,7 +1204,7 @@
       "RecordAnalyticsEventsOutput"
     ],
     "auth": false,
-    "implementationHash": "9d9165f0b52dd16c",
+    "implementationHash": "5940d879edaccbd0",
     "tags": [
       "analytics"
     ],
@@ -1219,8 +1212,8 @@
     "isDirectFunction": false,
     "sourceFile": "packages/functions/src/functions/record-analytics-events.function.ts",
     "exportedName": "recordAnalyticsEvents",
-    "bodyStart": 44,
-    "bodyEnd": 53,
+    "bodyStart": 46,
+    "bodyEnd": 50,
     "contractHash": "72e0ba8d189e8018",
     "inputHash": "792b8885",
     "outputHash": "0aad28eb",
