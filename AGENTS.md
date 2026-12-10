@@ -17,6 +17,15 @@ Three fixed slots, so a URL means the same thing in every app built from this te
   app's own gate forwards a signed-out visitor to `/app/login`. Building a landing page means
   replacing `src/routes/index.tsx` with a component; nothing else changes.
 
+## Database
+
+`db/tables.ts` (`defineTables`) is the only schema the app owns. The SQL under `db/sqlite/` is
+generated from it, together with Better Auth's and the Pikku runtime's tables, and is not
+checked in: run `pikku db generate` before `pikku db migrate` (the `db:*` scripts and
+`bun run dev` do). Change a table by editing `db/tables.ts`, never by writing SQL; Better
+Auth's `user` columns are added through `additionalFields` in `packages/functions/src/auth.ts`.
+`bun run db:reset` rebuilds the dev database and applies `db/sqlite-dev-seed.sql`.
+
 ## Navigation and the phone
 
 `useNavItems()` in `src/components/layout/nav.tsx` is the ONE place navigation is defined. Add

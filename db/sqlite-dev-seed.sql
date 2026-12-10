@@ -1,4 +1,6 @@
--- Dev seed (applied via `pikku db reset` after `pikku db migrate`).
+-- Dev seed, applied by `bun run db:reset`: `pikku db generate` writes the
+-- migrations from db/tables.ts, then `pikku db reset` replays them on an empty
+-- database and runs this file.
 --
 -- A café supplier's catalogue, because that is what this template says it is in
 -- three separate places: `home__title` ("Everything the café needs"), the

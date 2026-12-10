@@ -6,7 +6,7 @@
 //    Better Auth then fails sign-up with an opaque "Requested secret not found".
 //  - BETTER_AUTH_SECRET is generated on first run. A committed one would be the
 //    same secret in every scaffold; a missing one is a 500 on the first sign-up.
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -41,6 +41,22 @@ for (const line of readFileSync(envPath, 'utf8').split('\n')) {
 // `node:sqlite`, which node only ships unflagged from 24 — on anything older this
 // dies with `ERR_UNKNOWN_BUILTIN_MODULE: No such built-in module: node:sqlite`.
 // `--bun` ignores the shebang and runs it on bun, which has that module.
+//
+// The migrations are not checked in: db/tables.ts is the schema, so they are
+// generated from it (and from Better Auth and the Pikku runtime) and applied
+// before the API starts. Both are no-ops when nothing changed. A first run gets
+// an empty database; `bun run db:reset` fills it with the dev seed.
+for (const args of [
+  ['--bun', 'pikku', 'db', 'generate'],
+  ['--bun', 'pikku', 'db', 'migrate'],
+]) {
+  const result = spawnSync('bunx', args, { cwd: root, env, stdio: 'inherit' })
+  if (result.status !== 0) {
+    console.error(`dev: \`pikku ${args.slice(2).join(' ')}\` failed`)
+    process.exit(result.status ?? 1)
+  }
+}
+
 const children = [
   spawn('bunx', ['--bun', 'pikku', 'dev', '--no-frontends'], { cwd: root, env, stdio: 'inherit' }),
   spawn('bun', ['run', '--filter', '@project/app', 'dev'], { cwd: root, env, stdio: 'inherit' }),
