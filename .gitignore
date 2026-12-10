@@ -12,3 +12,7 @@ apps/*/src/paraglide/
 *.bun-build
 
 .pikku-runtime/dev.db*
+
+# Migrations are generated from db/tables.ts by `pikku db generate`; not source.
+db/sqlite/*.sql
+db/postgres/*.sql

@@ -72,62 +72,10 @@ export const classificationManifest = {
       "agent_run_id": { classification: 'private', anonymize_strategy: null },
       "display_tool_name": { classification: 'private', anonymize_strategy: null },
       "display_args": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null },
-      "approval_expires_at": { classification: 'private', anonymize_strategy: null }
+      "approval_expires_at": { classification: 'private', anonymize_strategy: null },
+      "created_at": { classification: 'private', anonymize_strategy: null }
     },
     "agent_working_memory": {
-      "id": { classification: 'private', anonymize_strategy: null },
-      "scope": { classification: 'private', anonymize_strategy: null },
-      "data": { classification: 'private', anonymize_strategy: null },
-      "updated_at": { classification: 'private', anonymize_strategy: null }
-    },
-    "ai_message": {
-      "id": { classification: 'private', anonymize_strategy: null },
-      "thread_id": { classification: 'private', anonymize_strategy: null },
-      "role": { classification: 'private', anonymize_strategy: null },
-      "content": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null }
-    },
-    "ai_run": {
-      "run_id": { classification: 'private', anonymize_strategy: null },
-      "agent_name": { classification: 'private', anonymize_strategy: null },
-      "thread_id": { classification: 'private', anonymize_strategy: null },
-      "resource_id": { classification: 'private', anonymize_strategy: null },
-      "status": { classification: 'private', anonymize_strategy: null },
-      "error_message": { classification: 'private', anonymize_strategy: null },
-      "suspend_reason": { classification: 'private', anonymize_strategy: null },
-      "missing_rpcs": { classification: 'private', anonymize_strategy: null },
-      "pending_approvals": { classification: 'private', anonymize_strategy: null },
-      "usage_input_tokens": { classification: 'private', anonymize_strategy: null },
-      "usage_output_tokens": { classification: 'private', anonymize_strategy: null },
-      "usage_model": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null },
-      "updated_at": { classification: 'private', anonymize_strategy: null }
-    },
-    "ai_threads": {
-      "id": { classification: 'private', anonymize_strategy: null },
-      "resource_id": { classification: 'private', anonymize_strategy: null },
-      "title": { classification: 'private', anonymize_strategy: null },
-      "metadata": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null },
-      "updated_at": { classification: 'private', anonymize_strategy: null }
-    },
-    "ai_tool_call": {
-      "id": { classification: 'private', anonymize_strategy: null },
-      "thread_id": { classification: 'private', anonymize_strategy: null },
-      "message_id": { classification: 'private', anonymize_strategy: null },
-      "run_id": { classification: 'private', anonymize_strategy: null },
-      "tool_name": { classification: 'private', anonymize_strategy: null },
-      "args": { classification: 'private', anonymize_strategy: null },
-      "result": { classification: 'private', anonymize_strategy: null },
-      "approval_status": { classification: 'private', anonymize_strategy: null },
-      "approval_type": { classification: 'private', anonymize_strategy: null },
-      "agent_run_id": { classification: 'private', anonymize_strategy: null },
-      "display_tool_name": { classification: 'private', anonymize_strategy: null },
-      "display_args": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null }
-    },
-    "ai_working_memory": {
       "id": { classification: 'private', anonymize_strategy: null },
       "scope": { classification: 'private', anonymize_strategy: null },
       "data": { classification: 'private', anonymize_strategy: null },
@@ -191,10 +139,10 @@ export const classificationManifest = {
       "channel_name": { classification: 'private', anonymize_strategy: null },
       "created_at": { classification: 'private', anonymize_strategy: null },
       "opening_data": { classification: 'private', anonymize_strategy: null },
+      "traceparent": { classification: 'private', anonymize_strategy: null },
       "pikku_user_id": { classification: 'private', anonymize_strategy: null },
       "state": { classification: 'private', anonymize_strategy: null },
-      "last_wire": { classification: 'private', anonymize_strategy: null },
-      "traceparent": { classification: 'private', anonymize_strategy: null }
+      "last_wire": { classification: 'private', anonymize_strategy: null }
     },
     "credential_kek_salts": {
       "key_version": { classification: 'private', anonymize_strategy: null },
@@ -300,9 +248,9 @@ export const classificationManifest = {
     "pikku_roles": {
       "name": { classification: 'private', anonymize_strategy: null },
       "description": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null },
       "system": { classification: 'private', anonymize_strategy: null },
-      "declared": { classification: 'private', anonymize_strategy: null }
+      "declared": { classification: 'private', anonymize_strategy: null },
+      "created_at": { classification: 'private', anonymize_strategy: null }
     },
     "pikku_scopes": {
       "name": { classification: 'private', anonymize_strategy: null },
@@ -365,9 +313,8 @@ export const classificationManifest = {
       "created_at": { classification: 'private', anonymize_strategy: null },
       "updated_at": { classification: 'private', anonymize_strategy: null },
       "ip_address": { classification: 'pii', anonymize_strategy: null },
-      "user_agent": { classification: 'private', anonymize_strategy: null },
-      "user_id": { classification: 'private', anonymize_strategy: null },
-      "impersonated_by": { classification: 'private', anonymize_strategy: null }
+      "user_agent": { classification: 'pii', anonymize_strategy: null },
+      "user_id": { classification: 'private', anonymize_strategy: null }
     },
     "user": {
       "id": { classification: 'private', anonymize_strategy: null },
@@ -378,11 +325,10 @@ export const classificationManifest = {
       "created_at": { classification: 'private', anonymize_strategy: null },
       "updated_at": { classification: 'private', anonymize_strategy: null },
       "virtual_user": { classification: 'private', anonymize_strategy: null },
-      "role": { classification: 'private', anonymize_strategy: null },
       "banned": { classification: 'private', anonymize_strategy: null },
       "ban_reason": { classification: 'private', anonymize_strategy: null },
       "ban_expires": { classification: 'private', anonymize_strategy: null },
-      "fabric": { classification: 'private', anonymize_strategy: null }
+      "role": { classification: 'private', anonymize_strategy: null }
     },
     "verification": {
       "id": { classification: 'private', anonymize_strategy: null },
@@ -433,26 +379,6 @@ export const classificationManifest = {
       "last_run_id": { classification: 'private', anonymize_strategy: null },
       "last_run_at": { classification: 'private', anonymize_strategy: null }
     },
-    "webhook_delivery": {
-      "delivery_id": { classification: 'private', anonymize_strategy: null },
-      "organization_id": { classification: 'private', anonymize_strategy: null },
-      "url": { classification: 'private', anonymize_strategy: null },
-      "event": { classification: 'private', anonymize_strategy: null },
-      "status": { classification: 'private', anonymize_strategy: null },
-      "attempts": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null },
-      "updated_at": { classification: 'private', anonymize_strategy: null },
-      "delivered_at": { classification: 'private', anonymize_strategy: null }
-    },
-    "webhook_delivery_attempt": {
-      "attempt_id": { classification: 'private', anonymize_strategy: null },
-      "delivery_id": { classification: 'private', anonymize_strategy: null },
-      "attempt_number": { classification: 'private', anonymize_strategy: null },
-      "status_code": { classification: 'private', anonymize_strategy: null },
-      "response_body": { classification: 'private', anonymize_strategy: null },
-      "error": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null }
-    },
     "webhook_receipt": {
       "receipt_id": { classification: 'private', anonymize_strategy: null },
       "source": { classification: 'private', anonymize_strategy: null },
@@ -494,10 +420,10 @@ export const classificationManifest = {
       "retries": { classification: 'private', anonymize_strategy: null },
       "retry_delay": { classification: 'private', anonymize_strategy: null },
       "from_step_name": { classification: 'private', anonymize_strategy: null },
-      "created_at": { classification: 'private', anonymize_strategy: null },
-      "updated_at": { classification: 'private', anonymize_strategy: null },
       "current_attempt": { classification: 'private', anonymize_strategy: null },
-      "lease_expires_at": { classification: 'private', anonymize_strategy: null }
+      "lease_expires_at": { classification: 'private', anonymize_strategy: null },
+      "created_at": { classification: 'private', anonymize_strategy: null },
+      "updated_at": { classification: 'private', anonymize_strategy: null }
     },
     "workflow_step_history": {
       "history_id": { classification: 'private', anonymize_strategy: null },
@@ -505,12 +431,12 @@ export const classificationManifest = {
       "status": { classification: 'private', anonymize_strategy: null },
       "result": { classification: 'private', anonymize_strategy: null },
       "error": { classification: 'private', anonymize_strategy: null },
+      "attempt": { classification: 'private', anonymize_strategy: null },
       "created_at": { classification: 'private', anonymize_strategy: null },
       "running_at": { classification: 'private', anonymize_strategy: null },
       "scheduled_at": { classification: 'private', anonymize_strategy: null },
       "succeeded_at": { classification: 'private', anonymize_strategy: null },
-      "failed_at": { classification: 'private', anonymize_strategy: null },
-      "attempt": { classification: 'private', anonymize_strategy: null }
+      "failed_at": { classification: 'private', anonymize_strategy: null }
     },
     "workflow_versions": {
       "workflow_name": { classification: 'private', anonymize_strategy: null },

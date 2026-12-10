@@ -32,6 +32,9 @@ export const coercionMap = {
   "pikku_lease": {
     "expires_at": "bigint"
   },
+  "restock_alert": {
+    "notified_at": "date"
+  },
   "virtual_user_run": {
     "seed": "bigint"
   },

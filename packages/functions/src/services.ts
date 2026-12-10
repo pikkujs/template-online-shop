@@ -139,7 +139,7 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   // and `agentRunState`: KyselyAgentStorageService implements both, and threads
   // and runs share the same tables, so splitting them across two instances would
   // only duplicate the connection. `init()` requires the agent_* tables (created
-  // by db/sqlite/0005-pikku-runtime.sql) rather than creating them.
+  // by the runtime migration `pikku db generate` writes) rather than creating them.
   const agentStorage =
     (existingServices?.agentStorage as KyselyAgentStorageService | undefined) ??
     new KyselyAgentStorageService(kysely as unknown as Kysely<KyselyPikkuDB>)

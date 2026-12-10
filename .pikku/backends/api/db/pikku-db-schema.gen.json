@@ -407,324 +407,21 @@
           "isPrimaryKey": false
         },
         {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
           "name": "approval_expires_at",
           "type": "bigint",
           "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
           "isPrimaryKey": false
         }
       ]
     },
     {
       "name": "agent_working_memory",
-      "source": "pikku-runtime",
-      "origin": "@pikku/kysely's runtime services",
-      "columns": [
-        {
-          "name": "id",
-          "type": "varchar(255)",
-          "nullable": false,
-          "isPrimaryKey": true
-        },
-        {
-          "name": "scope",
-          "type": "varchar(50)",
-          "nullable": false,
-          "isPrimaryKey": true
-        },
-        {
-          "name": "data",
-          "type": "TEXT",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "updated_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        }
-      ]
-    },
-    {
-      "name": "ai_message",
-      "source": "pikku-runtime",
-      "origin": "@pikku/kysely's runtime services",
-      "columns": [
-        {
-          "name": "id",
-          "type": "varchar(36)",
-          "nullable": false,
-          "isPrimaryKey": true
-        },
-        {
-          "name": "thread_id",
-          "type": "varchar(36)",
-          "nullable": false,
-          "isPrimaryKey": false,
-          "foreignKey": {
-            "table": "ai_threads",
-            "column": "id"
-          }
-        },
-        {
-          "name": "role",
-          "type": "varchar(50)",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "content",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        }
-      ]
-    },
-    {
-      "name": "ai_run",
-      "source": "pikku-runtime",
-      "origin": "@pikku/kysely's runtime services",
-      "columns": [
-        {
-          "name": "run_id",
-          "type": "varchar(36)",
-          "nullable": false,
-          "isPrimaryKey": true
-        },
-        {
-          "name": "agent_name",
-          "type": "varchar(255)",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "thread_id",
-          "type": "varchar(36)",
-          "nullable": false,
-          "isPrimaryKey": false,
-          "foreignKey": {
-            "table": "ai_threads",
-            "column": "id"
-          }
-        },
-        {
-          "name": "resource_id",
-          "type": "varchar(255)",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "status",
-          "type": "varchar(50)",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "error_message",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "suspend_reason",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "missing_rpcs",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "pending_approvals",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "usage_input_tokens",
-          "type": "INTEGER",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "usage_output_tokens",
-          "type": "INTEGER",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "usage_model",
-          "type": "varchar(255)",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "updated_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        }
-      ]
-    },
-    {
-      "name": "ai_threads",
-      "source": "pikku-runtime",
-      "origin": "@pikku/kysely's runtime services",
-      "columns": [
-        {
-          "name": "id",
-          "type": "varchar(36)",
-          "nullable": false,
-          "isPrimaryKey": true
-        },
-        {
-          "name": "resource_id",
-          "type": "varchar(255)",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "title",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "metadata",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "updated_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        }
-      ]
-    },
-    {
-      "name": "ai_tool_call",
-      "source": "pikku-runtime",
-      "origin": "@pikku/kysely's runtime services",
-      "columns": [
-        {
-          "name": "id",
-          "type": "varchar(36)",
-          "nullable": false,
-          "isPrimaryKey": true
-        },
-        {
-          "name": "thread_id",
-          "type": "varchar(36)",
-          "nullable": false,
-          "isPrimaryKey": false,
-          "foreignKey": {
-            "table": "ai_threads",
-            "column": "id"
-          }
-        },
-        {
-          "name": "message_id",
-          "type": "varchar(36)",
-          "nullable": false,
-          "isPrimaryKey": false,
-          "foreignKey": {
-            "table": "ai_message",
-            "column": "id"
-          }
-        },
-        {
-          "name": "run_id",
-          "type": "varchar(36)",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "tool_name",
-          "type": "varchar(255)",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "args",
-          "type": "TEXT",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "result",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "approval_status",
-          "type": "varchar(50)",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "approval_type",
-          "type": "varchar(50)",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "agent_run_id",
-          "type": "varchar(36)",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "display_tool_name",
-          "type": "varchar(255)",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "display_args",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        }
-      ]
-    },
-    {
-      "name": "ai_working_memory",
       "source": "pikku-runtime",
       "origin": "@pikku/kysely's runtime services",
       "columns": [
@@ -911,7 +608,7 @@
         },
         {
           "name": "created_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         }
@@ -941,13 +638,13 @@
         },
         {
           "name": "created_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         },
         {
           "name": "updated_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         }
@@ -1021,7 +718,7 @@
         },
         {
           "name": "created_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         }
@@ -1080,6 +777,12 @@
           "isPrimaryKey": false
         },
         {
+          "name": "traceparent",
+          "type": "TEXT",
+          "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
           "name": "pikku_user_id",
           "type": "TEXT",
           "nullable": true,
@@ -1095,12 +798,6 @@
           "name": "last_wire",
           "type": "timestamp",
           "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "traceparent",
-          "type": "TEXT",
-          "nullable": true,
           "isPrimaryKey": false
         }
       ]
@@ -1280,13 +977,13 @@
         },
         {
           "name": "created_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         },
         {
           "name": "updated_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         }
@@ -1328,14 +1025,26 @@
         },
         {
           "name": "created_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         },
         {
           "name": "updated_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "damage_photo_key",
+          "type": "TEXT",
+          "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "damage_photo_type",
+          "type": "TEXT",
+          "nullable": true,
           "isPrimaryKey": false
         }
       ]
@@ -1436,7 +1145,7 @@
         },
         {
           "name": "created_at",
-          "type": "TEXT",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         }
@@ -1680,12 +1389,6 @@
           "isPrimaryKey": false
         },
         {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
           "name": "system",
           "type": "boolean",
           "nullable": false,
@@ -1694,6 +1397,12 @@
         {
           "name": "declared",
           "type": "boolean",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
           "nullable": false,
           "isPrimaryKey": false
         }
@@ -1829,6 +1538,76 @@
           "name": "updated_at",
           "type": "timestamp",
           "nullable": false,
+          "isPrimaryKey": false
+        }
+      ]
+    },
+    {
+      "name": "restock_alert",
+      "source": "app",
+      "columns": [
+        {
+          "name": "restock_alert_id",
+          "type": "TEXT",
+          "nullable": false,
+          "isPrimaryKey": true
+        },
+        {
+          "name": "item_id",
+          "type": "TEXT",
+          "nullable": false,
+          "isPrimaryKey": false,
+          "foreignKey": {
+            "table": "item",
+            "column": "item_id"
+          }
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "phone",
+          "type": "TEXT",
+          "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "unsubscribe_token",
+          "type": "TEXT",
+          "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "notified_at",
+          "type": "timestamp",
+          "nullable": true,
           "isPrimaryKey": false
         }
       ]
@@ -1988,12 +1767,6 @@
             "table": "user",
             "column": "id"
           }
-        },
-        {
-          "name": "impersonated_by",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
         }
       ]
     },
@@ -2051,12 +1824,6 @@
           "isPrimaryKey": false
         },
         {
-          "name": "role",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
           "name": "banned",
           "type": "INTEGER",
           "nullable": true,
@@ -2075,8 +1842,8 @@
           "isPrimaryKey": false
         },
         {
-          "name": "fabric",
-          "type": "INTEGER",
+          "name": "role",
+          "type": "TEXT",
           "nullable": true,
           "isPrimaryKey": false
         }
@@ -2357,120 +2124,6 @@
       ]
     },
     {
-      "name": "webhook_delivery",
-      "source": "pikku-runtime",
-      "origin": "@pikku/kysely's runtime services",
-      "columns": [
-        {
-          "name": "delivery_id",
-          "type": "TEXT",
-          "nullable": false,
-          "isPrimaryKey": true
-        },
-        {
-          "name": "organization_id",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "url",
-          "type": "TEXT",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "event",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "status",
-          "type": "TEXT",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "attempts",
-          "type": "INTEGER",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "updated_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "delivered_at",
-          "type": "timestamp",
-          "nullable": true,
-          "isPrimaryKey": false
-        }
-      ]
-    },
-    {
-      "name": "webhook_delivery_attempt",
-      "source": "pikku-runtime",
-      "origin": "@pikku/kysely's runtime services",
-      "columns": [
-        {
-          "name": "attempt_id",
-          "type": "TEXT",
-          "nullable": false,
-          "isPrimaryKey": true
-        },
-        {
-          "name": "delivery_id",
-          "type": "TEXT",
-          "nullable": false,
-          "isPrimaryKey": false,
-          "foreignKey": {
-            "table": "webhook_delivery",
-            "column": "delivery_id"
-          }
-        },
-        {
-          "name": "attempt_number",
-          "type": "INTEGER",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "status_code",
-          "type": "INTEGER",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "response_body",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "error",
-          "type": "TEXT",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        }
-      ]
-    },
-    {
       "name": "webhook_receipt",
       "source": "pikku-runtime",
       "origin": "@pikku/kysely's runtime services",
@@ -2710,18 +2363,6 @@
           "isPrimaryKey": false
         },
         {
-          "name": "created_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "updated_at",
-          "type": "timestamp",
-          "nullable": false,
-          "isPrimaryKey": false
-        },
-        {
           "name": "current_attempt",
           "type": "INTEGER",
           "nullable": true,
@@ -2731,6 +2372,18 @@
           "name": "lease_expires_at",
           "type": "bigint",
           "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
           "isPrimaryKey": false
         }
       ]
@@ -2775,6 +2428,12 @@
           "isPrimaryKey": false
         },
         {
+          "name": "attempt",
+          "type": "INTEGER",
+          "nullable": true,
+          "isPrimaryKey": false
+        },
+        {
           "name": "created_at",
           "type": "timestamp",
           "nullable": false,
@@ -2801,12 +2460,6 @@
         {
           "name": "failed_at",
           "type": "timestamp",
-          "nullable": true,
-          "isPrimaryKey": false
-        },
-        {
-          "name": "attempt",
-          "type": "INTEGER",
           "nullable": true,
           "isPrimaryKey": false
         }

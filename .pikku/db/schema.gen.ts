@@ -86,68 +86,11 @@ export interface AgentToolCall {
   agentRunId: ColumnType<Private<string> | null, string | null, string | null>
   displayToolName: ColumnType<Private<string> | null, string | null, string | null>
   displayArgs: ColumnType<Private<string> | null, string | null, string | null>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
   approvalExpiresAt: ColumnType<Private<number> | null, number | null, number | null>
+  createdAt: ColumnType<Private<string>, string | undefined, string>
 }
 
 export interface AgentWorkingMemory {
-  id: ColumnType<Private<string>, string, string>
-  scope: ColumnType<Private<string>, string, string>
-  data: ColumnType<Private<string>, string, string>
-  updatedAt: ColumnType<Private<string>, string | undefined, string>
-}
-
-export interface AiMessage {
-  id: ColumnType<Private<string>, string, string>
-  threadId: ColumnType<Private<string>, string, string>
-  role: ColumnType<Private<string>, string, string>
-  content: ColumnType<Private<string> | null, string | null, string | null>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
-}
-
-export interface AiRun {
-  runId: ColumnType<Private<string>, string, string>
-  agentName: ColumnType<Private<string>, string, string>
-  threadId: ColumnType<Private<string>, string, string>
-  resourceId: ColumnType<Private<string>, string, string>
-  status: ColumnType<Private<string>, string | undefined, string>
-  errorMessage: ColumnType<Private<string> | null, string | null, string | null>
-  suspendReason: ColumnType<Private<string> | null, string | null, string | null>
-  missingRpcs: ColumnType<Private<string> | null, string | null, string | null>
-  pendingApprovals: ColumnType<Private<string> | null, string | null, string | null>
-  usageInputTokens: ColumnType<Private<number>, number | undefined, number>
-  usageOutputTokens: ColumnType<Private<number>, number | undefined, number>
-  usageModel: ColumnType<Private<string>, string | undefined, string>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
-  updatedAt: ColumnType<Private<string>, string | undefined, string>
-}
-
-export interface AiThreads {
-  id: ColumnType<Private<string>, string, string>
-  resourceId: ColumnType<Private<string>, string, string>
-  title: ColumnType<Private<string> | null, string | null, string | null>
-  metadata: ColumnType<Private<string> | null, string | null, string | null>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
-  updatedAt: ColumnType<Private<string>, string | undefined, string>
-}
-
-export interface AiToolCall {
-  id: ColumnType<Private<string>, string, string>
-  threadId: ColumnType<Private<string>, string, string>
-  messageId: ColumnType<Private<string>, string, string>
-  runId: ColumnType<Private<string> | null, string | null, string | null>
-  toolName: ColumnType<Private<string>, string, string>
-  args: ColumnType<Private<string>, string, string>
-  result: ColumnType<Private<string> | null, string | null, string | null>
-  approvalStatus: ColumnType<Private<string> | null, string | null, string | null>
-  approvalType: ColumnType<Private<string> | null, string | null, string | null>
-  agentRunId: ColumnType<Private<string> | null, string | null, string | null>
-  displayToolName: ColumnType<Private<string> | null, string | null, string | null>
-  displayArgs: ColumnType<Private<string> | null, string | null, string | null>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
-}
-
-export interface AiWorkingMemory {
   id: ColumnType<Private<string>, string, string>
   scope: ColumnType<Private<string>, string, string>
   data: ColumnType<Private<string>, string, string>
@@ -218,10 +161,10 @@ export interface Channels {
   channelName: ColumnType<Private<string>, string, string>
   createdAt: ColumnType<Private<string>, string | undefined, string>
   openingData: ColumnType<Private<string>, string | undefined, string>
+  traceparent: ColumnType<Private<string> | null, string | null, string | null>
   pikkuUserId: ColumnType<Private<string> | null, string | null, string | null>
   state: ColumnType<Private<string> | null, string | null, string | null>
   lastWire: ColumnType<Private<string>, string | undefined, string>
-  traceparent: ColumnType<Private<string> | null, string | null, string | null>
 }
 
 export interface CredentialKekSalts {
@@ -341,9 +284,9 @@ export interface PikkuRoleScopes {
 export interface PikkuRoles {
   name: ColumnType<Private<string>, string, string>
   description: ColumnType<Private<string> | null, string | null, string | null>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
   system: ColumnType<Private<boolean>, boolean | undefined, boolean>
   declared: ColumnType<Private<boolean>, boolean | undefined, boolean>
+  createdAt: ColumnType<Private<string>, string | undefined, string>
 }
 
 export interface PikkuScopes {
@@ -415,9 +358,8 @@ export interface Session {
   createdAt: ColumnType<Private<string>, string, string>
   updatedAt: ColumnType<Private<string>, string, string>
   ipAddress: ColumnType<Pii<string> | null, string | null, string | null>
-  userAgent: ColumnType<Private<string> | null, string | null, string | null>
+  userAgent: ColumnType<Pii<string> | null, string | null, string | null>
   userId: ColumnType<Private<string>, string, string>
-  impersonatedBy: ColumnType<Private<string> | null, string | null, string | null>
 }
 
 export interface User {
@@ -429,11 +371,10 @@ export interface User {
   createdAt: ColumnType<Private<string>, string, string>
   updatedAt: ColumnType<Private<string>, string, string>
   virtualUser: ColumnType<Private<number> | null, number | null, number | null>
-  role: ColumnType<Private<string> | null, string | null, string | null>
   banned: ColumnType<Private<number> | null, number | null, number | null>
   banReason: ColumnType<Private<string> | null, string | null, string | null>
   banExpires: ColumnType<Private<string> | null, string | null, string | null>
-  fabric: ColumnType<Private<number> | null, number | null, number | null>
+  role: ColumnType<Private<string> | null, string | null, string | null>
 }
 
 export interface Verification {
@@ -489,28 +430,6 @@ export interface VirtualUserSchedule {
   lastRunAt: ColumnType<Private<string> | null, string | null, string | null>
 }
 
-export interface WebhookDelivery {
-  deliveryId: ColumnType<Private<string>, string, string>
-  organizationId: ColumnType<Private<string> | null, string | null, string | null>
-  url: ColumnType<Private<string>, string, string>
-  event: ColumnType<Private<string> | null, string | null, string | null>
-  status: ColumnType<Private<string>, string | undefined, string>
-  attempts: ColumnType<Private<number>, number | undefined, number>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
-  updatedAt: ColumnType<Private<string>, string | undefined, string>
-  deliveredAt: ColumnType<Private<string> | null, string | null, string | null>
-}
-
-export interface WebhookDeliveryAttempt {
-  attemptId: ColumnType<Private<string>, string, string>
-  deliveryId: ColumnType<Private<string>, string, string>
-  attemptNumber: ColumnType<Private<number>, number, number>
-  statusCode: ColumnType<Private<number> | null, number | null, number | null>
-  responseBody: ColumnType<Private<string> | null, string | null, string | null>
-  error: ColumnType<Private<string> | null, string | null, string | null>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
-}
-
 export interface WebhookReceipt {
   receiptId: ColumnType<Private<string>, string, string>
   source: ColumnType<Private<string>, string, string>
@@ -554,10 +473,10 @@ export interface WorkflowStep {
   retries: ColumnType<Private<number> | null, number | null, number | null>
   retryDelay: ColumnType<Private<string> | null, string | null, string | null>
   fromStepName: ColumnType<Private<string> | null, string | null, string | null>
-  createdAt: ColumnType<Private<string>, string | undefined, string>
-  updatedAt: ColumnType<Private<string>, string | undefined, string>
   currentAttempt: ColumnType<Private<number> | null, number | null, number | null>
   leaseExpiresAt: ColumnType<Private<number> | null, number | null, number | null>
+  createdAt: ColumnType<Private<string>, string | undefined, string>
+  updatedAt: ColumnType<Private<string>, string | undefined, string>
 }
 
 export interface WorkflowStepHistory {
@@ -566,12 +485,12 @@ export interface WorkflowStepHistory {
   status: ColumnType<Private<string>, string, string>
   result: ColumnType<Private<string> | null, string | null, string | null>
   error: ColumnType<Private<string> | null, string | null, string | null>
+  attempt: ColumnType<Private<number> | null, number | null, number | null>
   createdAt: ColumnType<Private<string>, string | undefined, string>
   runningAt: ColumnType<Private<string> | null, string | null, string | null>
   scheduledAt: ColumnType<Private<string> | null, string | null, string | null>
   succeededAt: ColumnType<Private<string> | null, string | null, string | null>
   failedAt: ColumnType<Private<string> | null, string | null, string | null>
-  attempt: ColumnType<Private<number> | null, number | null, number | null>
 }
 
 export interface WorkflowVersions {
@@ -591,11 +510,6 @@ export interface DB {
   agentThreads: AgentThreads
   agentToolCall: AgentToolCall
   agentWorkingMemory: AgentWorkingMemory
-  aiMessage: AiMessage
-  aiRun: AiRun
-  aiThreads: AiThreads
-  aiToolCall: AiToolCall
-  aiWorkingMemory: AiWorkingMemory
   audit: Audit
   auditLog: AuditLog
   basket: Basket
@@ -631,8 +545,6 @@ export interface DB {
   virtualUserRun: VirtualUserRun
   virtualUserRunStep: VirtualUserRunStep
   virtualUserSchedule: VirtualUserSchedule
-  webhookDelivery: WebhookDelivery
-  webhookDeliveryAttempt: WebhookDeliveryAttempt
   webhookReceipt: WebhookReceipt
   workflowRuns: WorkflowRuns
   workflowStep: WorkflowStep

@@ -146,8 +146,8 @@ export const AgentToolCallZ = z.object({
   agentRunId: z.string().nullable(),
   displayToolName: z.string().nullable(),
   displayArgs: z.string().nullable(),
-  createdAt: z.string(),
   approvalExpiresAt: z.number().int().nullable(),
+  createdAt: z.string(),
 })
 
 export const AgentToolCallInsertZ = z.object({
@@ -163,8 +163,8 @@ export const AgentToolCallInsertZ = z.object({
   agentRunId: z.string().nullable(),
   displayToolName: z.string().nullable(),
   displayArgs: z.string().nullable(),
-  createdAt: z.string().optional(),
   approvalExpiresAt: z.number().int().nullable(),
+  createdAt: z.string().optional(),
 })
 
 export const AgentToolCallPatchZ = AgentToolCallZ.partial()
@@ -184,130 +184,6 @@ export const AgentWorkingMemoryInsertZ = z.object({
 })
 
 export const AgentWorkingMemoryPatchZ = AgentWorkingMemoryZ.partial()
-
-export const AiMessageZ = z.object({
-  id: z.string(),
-  threadId: z.string(),
-  role: z.string(),
-  content: z.string().nullable(),
-  createdAt: z.string(),
-})
-
-export const AiMessageInsertZ = z.object({
-  id: z.string(),
-  threadId: z.string(),
-  role: z.string(),
-  content: z.string().nullable(),
-  createdAt: z.string().optional(),
-})
-
-export const AiMessagePatchZ = AiMessageZ.partial()
-
-export const AiRunZ = z.object({
-  runId: z.string(),
-  agentName: z.string(),
-  threadId: z.string(),
-  resourceId: z.string(),
-  status: z.string(),
-  errorMessage: z.string().nullable(),
-  suspendReason: z.string().nullable(),
-  missingRpcs: z.string().nullable(),
-  pendingApprovals: z.string().nullable(),
-  usageInputTokens: z.number().int(),
-  usageOutputTokens: z.number().int(),
-  usageModel: z.string(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-})
-
-export const AiRunInsertZ = z.object({
-  runId: z.string(),
-  agentName: z.string(),
-  threadId: z.string(),
-  resourceId: z.string(),
-  status: z.string().optional(),
-  errorMessage: z.string().nullable(),
-  suspendReason: z.string().nullable(),
-  missingRpcs: z.string().nullable(),
-  pendingApprovals: z.string().nullable(),
-  usageInputTokens: z.number().int().optional(),
-  usageOutputTokens: z.number().int().optional(),
-  usageModel: z.string().optional(),
-  createdAt: z.string().optional(),
-  updatedAt: z.string().optional(),
-})
-
-export const AiRunPatchZ = AiRunZ.partial()
-
-export const AiThreadsZ = z.object({
-  id: z.string(),
-  resourceId: z.string(),
-  title: z.string().nullable(),
-  metadata: z.string().nullable(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-})
-
-export const AiThreadsInsertZ = z.object({
-  id: z.string(),
-  resourceId: z.string(),
-  title: z.string().nullable(),
-  metadata: z.string().nullable(),
-  createdAt: z.string().optional(),
-  updatedAt: z.string().optional(),
-})
-
-export const AiThreadsPatchZ = AiThreadsZ.partial()
-
-export const AiToolCallZ = z.object({
-  id: z.string(),
-  threadId: z.string(),
-  messageId: z.string(),
-  runId: z.string().nullable(),
-  toolName: z.string(),
-  args: z.string(),
-  result: z.string().nullable(),
-  approvalStatus: z.string().nullable(),
-  approvalType: z.string().nullable(),
-  agentRunId: z.string().nullable(),
-  displayToolName: z.string().nullable(),
-  displayArgs: z.string().nullable(),
-  createdAt: z.string(),
-})
-
-export const AiToolCallInsertZ = z.object({
-  id: z.string(),
-  threadId: z.string(),
-  messageId: z.string(),
-  runId: z.string().nullable(),
-  toolName: z.string(),
-  args: z.string(),
-  result: z.string().nullable(),
-  approvalStatus: z.string().nullable(),
-  approvalType: z.string().nullable(),
-  agentRunId: z.string().nullable(),
-  displayToolName: z.string().nullable(),
-  displayArgs: z.string().nullable(),
-  createdAt: z.string().optional(),
-})
-
-export const AiToolCallPatchZ = AiToolCallZ.partial()
-
-export const AiWorkingMemoryZ = z.object({
-  id: z.string(),
-  scope: z.string(),
-  data: z.string(),
-  updatedAt: z.string(),
-})
-
-export const AiWorkingMemoryInsertZ = z.object({
-  id: z.string(),
-  scope: z.string(),
-  data: z.string(),
-  updatedAt: z.string().optional(),
-})
-
-export const AiWorkingMemoryPatchZ = AiWorkingMemoryZ.partial()
 
 export const AuditZ = z.object({
   auditId: z.string(),
@@ -444,10 +320,10 @@ export const ChannelsZ = z.object({
   channelName: z.string(),
   createdAt: z.string(),
   openingData: z.string(),
+  traceparent: z.string().nullable(),
   pikkuUserId: z.string().nullable(),
   state: z.string().nullable(),
   lastWire: z.string(),
-  traceparent: z.string().nullable(),
 })
 
 export const ChannelsInsertZ = z.object({
@@ -455,10 +331,10 @@ export const ChannelsInsertZ = z.object({
   channelName: z.string(),
   createdAt: z.string().optional(),
   openingData: z.string().optional(),
+  traceparent: z.string().nullable(),
   pikkuUserId: z.string().nullable(),
   state: z.string().nullable(),
   lastWire: z.string().optional(),
-  traceparent: z.string().nullable(),
 })
 
 export const ChannelsPatchZ = ChannelsZ.partial()
@@ -720,17 +596,17 @@ export const PikkuRoleScopesPatchZ = PikkuRoleScopesZ.partial()
 export const PikkuRolesZ = z.object({
   name: z.string(),
   description: z.string().nullable(),
-  createdAt: z.string(),
   system: z.boolean(),
   declared: z.boolean(),
+  createdAt: z.string(),
 })
 
 export const PikkuRolesInsertZ = z.object({
   name: z.string(),
   description: z.string().nullable(),
-  createdAt: z.string().optional(),
   system: z.boolean().optional(),
   declared: z.boolean().optional(),
+  createdAt: z.string().optional(),
 })
 
 export const PikkuRolesPatchZ = PikkuRolesZ.partial()
@@ -883,7 +759,6 @@ export const SessionZ = z.object({
   ipAddress: z.string().nullable(),
   userAgent: z.string().nullable(),
   userId: z.string(),
-  impersonatedBy: z.string().nullable(),
 })
 
 export const SessionInsertZ = z.object({
@@ -895,7 +770,6 @@ export const SessionInsertZ = z.object({
   ipAddress: z.string().nullable(),
   userAgent: z.string().nullable(),
   userId: z.string(),
-  impersonatedBy: z.string().nullable(),
 })
 
 export const SessionPatchZ = SessionZ.partial()
@@ -909,11 +783,10 @@ export const UserZ = z.object({
   createdAt: z.string(),
   updatedAt: z.string(),
   virtualUser: z.number().int().nullable(),
-  role: z.string().nullable(),
   banned: z.number().int().nullable(),
   banReason: z.string().nullable(),
   banExpires: z.string().nullable(),
-  fabric: z.number().int().nullable(),
+  role: z.string().nullable(),
 })
 
 export const UserInsertZ = z.object({
@@ -925,11 +798,10 @@ export const UserInsertZ = z.object({
   createdAt: z.string(),
   updatedAt: z.string(),
   virtualUser: z.number().int().nullable(),
-  role: z.string().nullable(),
   banned: z.number().int().nullable(),
   banReason: z.string().nullable(),
   banExpires: z.string().nullable(),
-  fabric: z.number().int().nullable(),
+  role: z.string().nullable(),
 })
 
 export const UserPatchZ = UserZ.partial()
@@ -1048,54 +920,6 @@ export const VirtualUserScheduleInsertZ = z.object({
 
 export const VirtualUserSchedulePatchZ = VirtualUserScheduleZ.partial()
 
-export const WebhookDeliveryZ = z.object({
-  deliveryId: z.string(),
-  organizationId: z.string().nullable(),
-  url: z.string(),
-  event: z.string().nullable(),
-  status: z.string(),
-  attempts: z.number().int(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-  deliveredAt: z.string().nullable(),
-})
-
-export const WebhookDeliveryInsertZ = z.object({
-  deliveryId: z.string(),
-  organizationId: z.string().nullable(),
-  url: z.string(),
-  event: z.string().nullable(),
-  status: z.string().optional(),
-  attempts: z.number().int().optional(),
-  createdAt: z.string().optional(),
-  updatedAt: z.string().optional(),
-  deliveredAt: z.string().nullable(),
-})
-
-export const WebhookDeliveryPatchZ = WebhookDeliveryZ.partial()
-
-export const WebhookDeliveryAttemptZ = z.object({
-  attemptId: z.string(),
-  deliveryId: z.string(),
-  attemptNumber: z.number().int(),
-  statusCode: z.number().int().nullable(),
-  responseBody: z.string().nullable(),
-  error: z.string().nullable(),
-  createdAt: z.string(),
-})
-
-export const WebhookDeliveryAttemptInsertZ = z.object({
-  attemptId: z.string(),
-  deliveryId: z.string(),
-  attemptNumber: z.number().int(),
-  statusCode: z.number().int().nullable(),
-  responseBody: z.string().nullable(),
-  error: z.string().nullable(),
-  createdAt: z.string().optional(),
-})
-
-export const WebhookDeliveryAttemptPatchZ = WebhookDeliveryAttemptZ.partial()
-
 export const WebhookReceiptZ = z.object({
   receiptId: z.string(),
   source: z.string(),
@@ -1172,10 +996,10 @@ export const WorkflowStepZ = z.object({
   retries: z.number().int().nullable(),
   retryDelay: z.string().nullable(),
   fromStepName: z.string().nullable(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
   currentAttempt: z.number().int().nullable(),
   leaseExpiresAt: z.number().int().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
 })
 
 export const WorkflowStepInsertZ = z.object({
@@ -1192,10 +1016,10 @@ export const WorkflowStepInsertZ = z.object({
   retries: z.number().int().nullable(),
   retryDelay: z.string().nullable(),
   fromStepName: z.string().nullable(),
-  createdAt: z.string().optional(),
-  updatedAt: z.string().optional(),
   currentAttempt: z.number().int().nullable(),
   leaseExpiresAt: z.number().int().nullable(),
+  createdAt: z.string().optional(),
+  updatedAt: z.string().optional(),
 })
 
 export const WorkflowStepPatchZ = WorkflowStepZ.partial()
@@ -1206,12 +1030,12 @@ export const WorkflowStepHistoryZ = z.object({
   status: z.string(),
   result: z.string().nullable(),
   error: z.string().nullable(),
+  attempt: z.number().int().nullable(),
   createdAt: z.string(),
   runningAt: z.string().nullable(),
   scheduledAt: z.string().nullable(),
   succeededAt: z.string().nullable(),
   failedAt: z.string().nullable(),
-  attempt: z.number().int().nullable(),
 })
 
 export const WorkflowStepHistoryInsertZ = z.object({
@@ -1220,12 +1044,12 @@ export const WorkflowStepHistoryInsertZ = z.object({
   status: z.string(),
   result: z.string().nullable(),
   error: z.string().nullable(),
+  attempt: z.number().int().nullable(),
   createdAt: z.string().optional(),
   runningAt: z.string().nullable(),
   scheduledAt: z.string().nullable(),
   succeededAt: z.string().nullable(),
   failedAt: z.string().nullable(),
-  attempt: z.number().int().nullable(),
 })
 
 export const WorkflowStepHistoryPatchZ = WorkflowStepHistoryZ.partial()

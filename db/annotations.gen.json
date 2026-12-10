@@ -1,4 +1,20 @@
 {
+  "order": {
+    "status": {
+      "enum": [
+        "pending",
+        "paid",
+        "payment_failed",
+        "shipped",
+        "cancelled",
+        "refunded"
+      ]
+    },
+    "shipping_address": {
+      "security": "pii",
+      "description": "Where the parcel goes"
+    }
+  },
   "restock_alert": {
     "email": {
       "security": "pii",
@@ -31,10 +47,10 @@
       "kind": "date"
     }
   },
-  "order": {
-    "shipping_address": {
+  "session": {
+    "user_agent": {
       "security": "pii",
-      "description": "Where the parcel goes"
+      "description": "The browser the session was created from"
     }
   }
 }

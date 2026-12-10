@@ -20,7 +20,7 @@ import { pikkuBetterAuth } from '#pikku/auth'
  * (and the database) off the injected `services`; the resolved instance is then
  * available to every function as `services.auth`. Better Auth is given the app's
  * own kysely: the CamelCasePlugin maps Better Auth's camelCase field names onto
- * the snake_case columns created in db/sqlite/0001-init.sql, keeping the whole DB
+ * the snake_case columns `pikku db generate` writes to db/sqlite/, keeping the whole DB
  * on one naming convention. To offer Google / GitHub / ... add a `socialProviders`
  * entry (and a button on the login page) — the CLI will wire its secret too.
  */
@@ -68,12 +68,21 @@ export const auth = pikkuBetterAuth(async ({ kysely, secrets, variables, emailSe
     // units verify the signed cookie instead of bundling better-auth. pikku #737.
     session: { cookieCache: { enabled: true } },
     advanced: { database: { generateId: 'uuid' } },
+    // The shop's own profile field. Better Auth owns the `user` table, so the
+    // column is declared here and `pikku db generate` writes it with the rest of
+    // Better Auth's schema; db/tables.ts never redeclares it. `input: false`
+    // keeps sign-up from setting it.
+    user: {
+      additionalFields: {
+        role: { type: 'string', required: false, input: false },
+      },
+    },
     // Scenario virtual users: synthetic users (user.virtualUser = true) that
     // sign in with a short-lived signed statement, never a password. The same
     // plugin serves the "Sign in as" switcher. Never signs in real users.
     //
-    // pikkuBan(): adds the `banned`/`banReason`/`banExpires` columns (see
-    // db/sqlite/0003-admin.sql) and the checks that refuse a banned user's
+    // pikkuBan(): adds the `banned`/`banReason`/`banExpires` columns (`pikku db
+    // generate` writes them) and the checks that refuse a banned user's
     // sign-in.
     plugins: [
       pikkuVirtualUser({
