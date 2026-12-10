@@ -1,7 +1,7 @@
 ---
 type: Overview
 title: Knowledge base
-description: What this app is, in the Fabric profile of the Open Knowledge Format (OKF).
+description: What this app is, in the Studio profile of the Open Knowledge Format (OKF).
 tags: [meta, okf]
 ---
 
@@ -25,11 +25,11 @@ Knowledge is the context introspection can't surface:
 - **Decisions and their reasons** — _why_ an approach was chosen, trade-offs accepted
 - **Constraints** — external facts (a partner API's quirk, a compliance rule) agreed with the user
 
-## Format — OKF v0.1, Fabric profile
+## Format — OKF v0.1, Studio profile
 
 Each note is a markdown file whose **path is its identity**, with YAML frontmatter and a
 markdown body. Frontmatter: `type` is required; `title`, `description`, `tags`, `resource`
-and `timestamp` are optional. Fabric adds two scalars — `status` (`proposed` → `dispatched`
+and `timestamp` are optional. Studio adds two scalars — `status` (`proposed` → `dispatched`
 → `built`) and `entities` (max 3) — on milestone notes. Cross-link notes with plain markdown
 links: that is what makes this a graph instead of a pile of files.
 
@@ -78,8 +78,7 @@ in the code, discoverable with `pikku meta`.
 
 `questions/` holds what you asked and never got an answer to; a question that gets answered
 becomes a decision note linking back to it. `wishlist/` holds what the user wants one day,
-one wish per note — `fabric project wishlist` is where they come from — and is the one
-section a build never starts from.
+one wish per note — and is the one section a build never starts from.
 
 A milestone note carries its scenario as a fenced ```gherkin block written in the **third
 person** (`Given 'owner' …`, never `Given I …`), because the scenario runs AS someone. A

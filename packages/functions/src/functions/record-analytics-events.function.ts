@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/function'
 import { analyticsEvent } from '../analytics/registry.js'
-import { forwardAnalyticsEvents } from '../__fabric_analytics__/fabric-analytics.js'
 
 export const RecordAnalyticsEventsInput = z.object({
   events: z
@@ -40,15 +39,13 @@ export const recordAnalyticsEvents = pikkuSessionlessFunc({
   description: 'Records product-analytics events from the browser.',
   input: RecordAnalyticsEventsInput,
   output: RecordAnalyticsEventsOutput,
-  func: async ({ variables, queueService }, { events }, { session }) => {
-    await forwardAnalyticsEvents(
-      { variables, queueService },
-      events.map(({ at, event }) => {
-        const { name, ...props } = event
-        return { name, props, at }
-      }),
-      { userId: session?.userId ?? null },
-    )
+  func: async ({ analytics }, { events }) => {
+    // The invocation's analytics log stamps the user from the session and
+    // flushes to the app's analytics sinks (the logger until one is registered).
+    // A browser timestamp rides along as `at`, never as identity.
+    for (const { at, event } of events) {
+      await analytics?.record(event, { at })
+    }
 
     return { accepted: events.length }
   },

@@ -54,8 +54,8 @@ Components type their props with `GatedProps<'div'>` / `WithText<...>`
 
 ## Components
 
-A reusable **component kit** is available via `fabric scaffold --name component-kit` — lay it
-down ONCE into `apps/app/src/components/`, then import each from `@/components/<Name>`.
+A reusable **component kit** lives in `apps/app/src/components/` — import each from
+`@/components/<Name>`.
 **Compose these instead of hand-rolling UI** — it is faster, consistent, and already themed.
 
 ## Available components

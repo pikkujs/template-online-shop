@@ -127,7 +127,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />
-        {/* Fabric's own tab mark (not app-specific — the app's identity is the
+        {/* The platform's tab mark (not app-specific — the app's identity is the
             wordmark text, see Wordmark.tsx). Two variants so the tab icon reads
             on both a light and a dark OS/browser chrome, picked natively via
             prefers-color-scheme (no JS); each is a touch smaller/lighter than
