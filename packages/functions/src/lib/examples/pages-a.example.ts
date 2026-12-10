@@ -18,6 +18,7 @@ import { SYSTEM_ROLES } from '#pikku/scopes/pikku-roles.gen.js'
 import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
 import { defineCredential } from '@pikku/core/credential'
+import { pikkuPlatformServices } from '@pikku/core/lifecycle'
 import {
   InMemoryRateLimitService,
   JsonConsoleLogger,
@@ -45,7 +46,7 @@ import { InMemoryWorkflowService } from '@pikku/core/services/in-memory-workflow
 import { LocalContent } from '@pikku/core/services/local-content'
 import { OtlpHttpExporter, OtlpTracer } from '@pikku/core/otlp'
 import { MissingServiceError, UnauthorizedError } from '@pikku/core/errors'
-import { AWSSecrets, S3Content, SQSQueueService } from '@pikku/aws-services'
+import { AWSSecrets, SQSQueueService } from '@pikku/aws-services'
 import { JoseJWTService } from '@pikku/jose'
 import { CFWorkerSchemaService } from '@pikku/schema-cfworker'
 import { InMemorySchedulerService } from '@pikku/schedule'
@@ -174,10 +175,12 @@ export const createShopConfig = pikkuConfig(async () => ({
 }))
 // @snippet end pa-key-config
 
-export const buildBuiltInServices = async (
-  config: Config,
-  db: Kysely<KyselyPikkuDB>
-) => {
+// These are Pikku's own services, so a host supplies them from its platform
+// services module; the app's `pikkuServices` factory only adds its own.
+export const createBuiltInPlatformServices = pikkuPlatformServices<
+  Record<string, any>
+>(async (_env, services) => {
+  const db = services.kysely as Kysely<KyselyPikkuDB>
   // @snippet start pa-key-logger
   const logger = new JsonConsoleLogger()
   // @snippet end pa-key-logger
@@ -298,7 +301,6 @@ export const buildBuiltInServices = async (
   // @snippet end pa-key-tracer
 
   return {
-    config,
     logger,
     variables,
     secrets,
@@ -319,12 +321,7 @@ export const buildBuiltInServices = async (
     deploymentService,
     tracer,
   }
-}
-
-export const buildS3Content = (
-  logger: Logger,
-  signing: { keyPairId: string; privateKey: string }
-) => new S3Content({ bucketName: 'shop', region: 'eu-west-2' }, logger, signing)
+})
 
 // @snippet start pa-email-provider
 class ProviderEmailService implements EmailService {
@@ -389,10 +386,11 @@ export const readStripeKey = async (secrets: TypedSecretService) => {
 // @snippet end pa-secret-typed
 
 // @snippet start pa-secret-store
-export const buildSecretStore = async (
-  db: Kysely<KyselyPikkuDB>,
-  variables: VariablesService
-) => {
+export const createSecretPlatformServices = pikkuPlatformServices<
+  Record<string, any>
+>(async (_env, services) => {
+  const db = services.kysely as Kysely<KyselyPikkuDB>
+  const variables = services.variables as VariablesService
   // while you build: your environment
   const local = new LocalSecretService(variables)
 
@@ -405,10 +403,12 @@ export const buildSecretStore = async (
   })
   await database.init()
 
-  return new TypedSecretService(
-    process.env.NODE_ENV === 'production' ? aws : local
-  )
-}
+  return {
+    secrets: new TypedSecretService(
+      process.env.NODE_ENV === 'production' ? aws : local
+    ),
+  }
+})
 // @snippet end pa-secret-store
 
 // @snippet start pa-secret-wrapped

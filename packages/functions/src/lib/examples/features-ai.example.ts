@@ -8,7 +8,8 @@ import type { Logger } from '@pikku/core/services'
 import { pikkuFunc } from '#pikku/function'
 import { pikkuAgent } from '#pikku/agent'
 import { pikkuMiddleware } from '#pikku/middleware'
-import { pikkuConfig, pikkuServices } from '#pikku/setup'
+import { pikkuConfig } from '#pikku/setup'
+import { pikkuPlatformServices } from '@pikku/core/lifecycle'
 import { pikkuWorkflowFunc, pikkuWorkflowGraph } from '#pikku/workflow/pikku-workflow-types.gen.js'
 import { SQLiteKyselyWorkflowService } from '@pikku/kysely-sqlite'
 import { KyselyLeaseService } from '@pikku/kysely'
@@ -186,8 +187,10 @@ export const createWorkflowConfig = pikkuConfig(async () => ({
 }))
 // @snippet end ft-wf-recovery
 
-export const workflowServices = pikkuServices(async (_config, existing) => {
-  const { kysely, queueService } = existing!
+// The workflow store is one of Pikku's services, so the host's platform services
+// module supplies it; the app's `pikkuServices` factory never builds it.
+export const workflowServices = pikkuPlatformServices<Record<string, any>>(async (_env, existing) => {
+  const { kysely } = existing
   // @snippet start ft-wf-store
   const leaseService = new KyselyLeaseService(kysely as never)
   await leaseService.init()
@@ -200,5 +203,5 @@ export const workflowServices = pikkuServices(async (_config, existing) => {
   })
   await workflowService.init()
   // @snippet end ft-wf-store
-  return { ...existing, leaseService, workflowService, queueService } as never
+  return { leaseService, workflowService }
 })

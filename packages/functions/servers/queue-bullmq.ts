@@ -6,10 +6,15 @@ import { BullServiceFactory } from '@pikku/queue-bullmq'
 import type { DB } from '#pikku/db/schema.gen.js'
 import { createConfig } from '../src/config.js'
 import { createSingletonServices } from '../src/services.js'
+import { createPlatformServices } from './platform.js'
 
 const config = await createConfig()
 const kysely = createBunSqliteKysely<DB>({ filename: '.pikku-runtime/dev.db' })
-const platform = await createLocalServices({}, { kysely })
+const local = await createLocalServices({}, { kysely })
+const platform = {
+  ...local,
+  ...(await createPlatformServices(process.env, local, { requiredServices: [] })),
+}
 
 // no argument means Redis on localhost:6379; pass ioredis options to change it
 const bull = new BullServiceFactory({ host: process.env.REDIS_HOST ?? 'localhost' })

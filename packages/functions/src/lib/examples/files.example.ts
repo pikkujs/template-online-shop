@@ -4,11 +4,8 @@
  */
 import { Readable } from 'node:stream'
 import { z } from 'zod'
-import { S3Content } from '@pikku/aws-services'
-import { B2Content } from '@pikku/backblaze'
 import { NotFoundError } from '@pikku/core/errors'
 import { pikkuFunc, pikkuSessionlessFunc } from '#pikku/function'
-import { pikkuServices } from '#pikku/setup'
 import { BUCKET } from '../file-keys.js'
 import { isOrderOwner } from '../../wirings/shop.security.js'
 
@@ -80,36 +77,3 @@ export const removeItemPhotos = pikkuFunc({
   },
 })
 // @snippet end fi-delete
-
-export const s3Services = pikkuServices(async (_config, existingServices) => {
-  // @snippet start fi-s3
-  // keep the content service the runtime passed in, or use S3 behind CloudFront
-  const content =
-    existingServices.content ??
-    new S3Content(
-      { bucketName: 'shop-files', region: 'eu-west-1' },
-      existingServices.logger!,
-      {
-        keyPairId: process.env.CLOUDFRONT_KEY_PAIR_ID!,
-        privateKey: process.env.CLOUDFRONT_PRIVATE_KEY!,
-      },
-    )
-  // @snippet end fi-s3
-  return { content }
-})
-
-export const b2Services = pikkuServices(async (_config, existingServices) => {
-  // @snippet start fi-b2
-  const content =
-    existingServices.content ??
-    new B2Content(
-      {
-        applicationKeyId: process.env.B2_KEY_ID!,
-        applicationKey: process.env.B2_KEY!,
-        bucketId: process.env.B2_BUCKET_ID!,
-      },
-      existingServices.logger!,
-    )
-  // @snippet end fi-b2
-  return { content }
-})

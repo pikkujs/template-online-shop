@@ -12,8 +12,8 @@ import { pikkuFunc, pikkuSessionlessFunc } from '#pikku/function'
 import { wireHTTP } from '#pikku/http'
 import { wireQueueWorker } from '#pikku/queue'
 import { pikkuServices } from '#pikku/setup'
+import { pikkuPlatformServices } from '@pikku/core/lifecycle'
 import { pikkuWorkflowGraph } from '#pikku/workflow'
-import { requiredSingletonServices } from '#pikku/pikku-services.gen.js'
 import { PikkuRPC } from '../../../../../.pikku/sdk/api/exposed/pikku-rpc.gen.js'
 import { z } from 'zod'
 import * as emails from '@project/emails'
@@ -145,15 +145,14 @@ export const rebuildSearchIndex = pikkuSessionlessFunc({
 // @snippet end ts-deploy-server
 
 // @snippet start ts-lazy-services
-export const createLeanServices = pikkuServices(
-  async (config, existingServices) => {
-    let agentRunner = existingServices?.agentRunner
+// The runner is one of Pikku's services, so it comes from the host's platform
+// services module; the build only constructs it when a function uses it.
+export const createLeanPlatformServices = pikkuPlatformServices(
+  async (_env, _services, { requiredServices }) => {
     // true only in a build whose functions use it
-    if (requiredSingletonServices.agentRunner && !agentRunner) {
-      const { VercelAgentRunner } = await import('@pikku/ai-vercel')
-      agentRunner = new VercelAgentRunner({})
-    }
-    return { ...existingServices, config, agentRunner }
+    if (!requiredServices.includes('agentRunner')) return {}
+    const { VercelAgentRunner } = await import('@pikku/ai-vercel')
+    return { agentRunner: new VercelAgentRunner({}) }
   }
 )
 // @snippet end ts-lazy-services

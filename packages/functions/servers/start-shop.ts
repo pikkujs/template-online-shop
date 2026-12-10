@@ -5,6 +5,7 @@ import { createBunSqliteKysely } from '@pikku/kysely-bun-sqlite'
 import type { DB } from '#pikku/db/schema.gen.js'
 import { createConfig } from '../src/config.js'
 import { createSingletonServices } from '../src/services.js'
+import { createPlatformServices } from './platform.js'
 
 export async function startShop() {
   const config = await createConfig()
@@ -12,6 +13,10 @@ export async function startShop() {
     filename: process.env.SHOP_DB ?? '.pikku-runtime/dev.db',
   })
   // the services pikku dev would hand you, over your database
-  const platform = await createLocalServices({}, { kysely })
+  const local = await createLocalServices({}, { kysely })
+const platform = {
+  ...local,
+  ...(await createPlatformServices(process.env, local, { requiredServices: [] })),
+}
   return createSingletonServices(config, platform)
 }

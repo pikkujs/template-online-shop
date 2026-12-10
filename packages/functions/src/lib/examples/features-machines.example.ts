@@ -18,15 +18,16 @@ import {
 } from '#pikku/trigger/pikku-trigger-types.gen.js'
 import { wireGateway } from '#pikku/gateway'
 import type { GatewayAdapter } from '#pikku/gateway'
-import { pikkuServices } from '#pikku/setup'
+import { pikkuPlatformServices } from '@pikku/core/lifecycle'
 import { sendOrderConfirmation } from '../../functions/notifications/send-order-confirmation.function.js'
 import { onLowStock } from '../../functions/on-low-stock.function.js'
 import { handleChatMessage } from '../../functions/gateway/handle-chat-message.function.js'
 
 // ---------------------------------------------------------------- Queue
 
-export const queueIdentity = pikkuServices(async (_config, existing) => {
-  const { secrets, logger } = existing!
+// The queue is one of Pikku's services, so the host's platform services module supplies it.
+export const queueIdentity = pikkuPlatformServices(async (_env, existing) => {
+  const { secrets, logger } = existing
   // @snippet start ft-queue-signed
   // signs the user id with the PIKKU_QUEUE_IDENTITY_SECRET secret
   const queueService = new SignedQueueService(
@@ -35,7 +36,7 @@ export const queueIdentity = pikkuServices(async (_config, existing) => {
     logger!
   )
   // @snippet end ft-queue-signed
-  return { ...existing, queueService } as never
+  return { queueService }
 })
 
 export const confirmAsUser = pikkuSessionlessFunc({

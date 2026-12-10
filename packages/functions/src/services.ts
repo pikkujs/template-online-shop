@@ -1,40 +1,29 @@
-import {
-  JsonConsoleLogger,
-  TemplateEmailService,
-  LocalSecretService,
-  LocalVariablesService,
-  NoopAuditService,
-  createInvocationAudit,
-} from '@pikku/core/services'
-import {
-  createAuditedKysely,
-  KyselyAgentRunService,
-  KyselyAgentStorageService,
-  KyselyScopeService,
-} from '@pikku/kysely'
-import { SQLiteKyselyWorkflowService } from '@pikku/kysely-sqlite'
-import { KyselyLeaseService } from '@pikku/kysely'
+import { TemplateEmailService, createInvocationAudit } from '@pikku/core/services'
+import { createAuditedKysely } from '@pikku/kysely'
 import type { KyselyPikkuDB } from '@pikku/kysely'
 import { pikkuServices, pikkuWireServices } from '#pikku/setup'
 import { SCOPES } from '#pikku/scopes/pikku-scopes.gen.js'
 import { SYSTEM_ROLES } from '#pikku/scopes/pikku-roles.gen.js'
 import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
-import { CFWorkerSchemaService } from '@pikku/schema-cfworker'
 import type { Kysely } from 'kysely'
-import type { VercelAgentRunner } from '@pikku/ai-vercel'
 import * as emails from '@project/emails'
 import type { DB } from '#pikku/db/schema.gen.js'
 
 // @snippet start shopServices
 export const createSingletonServices = pikkuServices(async (config, existingServices) => {
   // @snippet hide
-  const variables =
-    existingServices?.variables ?? new TypedVariablesService(new LocalVariablesService())
-  const secrets =
-    existingServices?.secrets ?? new TypedSecretService(new LocalSecretService(variables))
-  const logger = existingServices?.logger ?? new JsonConsoleLogger()
-  const schema = existingServices?.schema ?? new CFWorkerSchemaService(logger)
+  // Pikku's own services come from the host's platform services module
+  // (servers/platform.ts when this app runs standalone). The app only wraps them
+  // in its typed facades and adds its own services below.
+  const { logger, schema } = existingServices
+  if (!existingServices.variables || !existingServices.secrets || !logger || !schema) {
+    throw new Error(
+      'logger, variables, secrets and schema must come from the platform services'
+    )
+  }
+  const variables = new TypedVariablesService(existingServices.variables)
+  const secrets = new TypedSecretService(existingServices.secrets)
   // @snippet show
   // @snippet start em-wire
   // What a runtime injects is the transport: `pikku dev` passes one that only
@@ -45,9 +34,9 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   })
   // @snippet end em-wire
   // @snippet hide
-  // The durable audit sink. A deployed stage injects the platform's
-  // audit service; locally it falls back to a no-op so nothing is persisted.
-  const audit = existingServices?.audit ?? new NoopAuditService()
+  // The durable audit sink is the platform's: a deployed stage injects its
+  // audit service, and with none, nothing is persisted.
+  const audit = existingServices?.audit
   // @snippet show
   // kysely is injected by pikku dev (node:sqlite) or the CF Worker workflow (libsql).
   // The template never constructs its own dialect — dialects are a runtime
@@ -68,31 +57,6 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   // wire services; wire your own `credentialService` here if you need one.
   const credentialService = existingServices?.credentialService
 
-  const litellmProxyUrl = process.env.LITELLM_PROXY_URL ?? null
-  const litellmApiKey = process.env.LITELLM_API_KEY ?? null
-  let agentRunner: VercelAgentRunner | undefined
-  if (litellmProxyUrl && litellmApiKey) {
-    // The AI SDKs (~3MB) are stubbed out of non-agent units at bundle time —
-    // only units with the `ai-model` capability keep them. So import them
-    // dynamically and guard on the module resolving to a real export; in a
-    // stubbed unit the import yields `{}` and the runner is simply not built.
-    const aiVercel = await import('@pikku/ai-vercel')
-    const aiSdk = await import('@ai-sdk/openai-compatible')
-    if (aiVercel.VercelAgentRunner && aiSdk.createOpenAICompatible) {
-      const litellmProvider = aiSdk.createOpenAICompatible({
-        name: 'litellm',
-        baseURL: litellmProxyUrl,
-        apiKey: litellmApiKey,
-      })
-      agentRunner = new aiVercel.VercelAgentRunner({
-        openai: (modelId: string) => litellmProvider.chatModel(modelId),
-        anthropic: (modelId: string) => litellmProvider.chatModel(modelId),
-        google: (modelId: string) => litellmProvider.chatModel(modelId),
-        deepseek: (modelId: string) => litellmProvider.chatModel(modelId),
-      })
-    }
-  }
-
   // Without a ScopeService no user can hold any scope, so every function that
   // requires one denies everybody — `defineScope`, `defineSystemRole` and the
   // role grants `pikku virtual user sync` writes all exist and none of them reach a
@@ -104,11 +68,9 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   // if they are missing. The cast is the app's own `DB` — which
   // includes the pikku_* tables — against the narrower shape the service
   // declares; the two differ only in kysely's internal builder generics.
-  let scopeService = existingServices?.scopeService
+  const scopeService = existingServices?.scopeService
   if (!scopeService) {
-    const kyselyScopes = new KyselyScopeService(kysely as unknown as Kysely<KyselyPikkuDB>)
-    await kyselyScopes.init()
-    scopeService = kyselyScopes
+    throw new Error('scopeService must come from the platform services')
   }
 
   // The definitions in scopes.ts and roles.ts are declarations until something
@@ -120,35 +82,15 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
 
   // Workflows are declared in this project, so a workflowService is not
   // optional — without one the CLI refuses to generate (PKU600) and a run has
-  // nowhere to keep its state between steps.
-  // The workflow service serialises orchestration and step claims on a lease, so
-  // it is built over the same lease service the app registers.
-  const leaseService =
-    existingServices?.leaseService ??
-    new KyselyLeaseService(kysely as unknown as Kysely<KyselyPikkuDB>)
-  await (leaseService as { init?: () => Promise<void> }).init?.()
-
-  const workflowService =
-    existingServices?.workflowService ??
-    new SQLiteKyselyWorkflowService(kysely as any, { leaseService })
-  await (workflowService as { init?: () => Promise<void> }).init?.()
-
-  // The shop assistant declares `memory`, and memory is only ever as durable as
-  // the storage behind it — with no `agentStorage` registered the agent still
-  // answers, it just forgets between turns. One instance covers `agentStorage`
-  // and `agentRunState`: KyselyAgentStorageService implements both, and threads
-  // and runs share the same tables, so splitting them across two instances would
-  // only duplicate the connection. `init()` requires the agent_* tables (created
-  // by the runtime migration `pikku db generate` writes) rather than creating them.
-  const agentStorage =
-    (existingServices?.agentStorage as KyselyAgentStorageService | undefined) ??
-    new KyselyAgentStorageService(kysely as unknown as Kysely<KyselyPikkuDB>)
-  await agentStorage.init()
-
-  // Read-only, and only the Console reads it — the agent itself never does.
-  const agentRunService =
-    existingServices?.agentRunService ??
-    new KyselyAgentRunService(kysely as unknown as Kysely<KyselyPikkuDB>)
+  // nowhere to keep its state between steps. The platform supplies it, with the
+  // lease service and the agent storage and run services that sit on the same
+  // database; the app does not construct them.
+  const { workflowService, agentStorage, agentRunService } = existingServices
+  if (!workflowService || !agentStorage || !agentRunService) {
+    throw new Error(
+      'workflowService, agentStorage and agentRunService must come from the platform services'
+    )
+  }
 
   // @snippet show
   return {
@@ -157,7 +99,6 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
     // @snippet hide
     scopeService,
     workflowService,
-    leaseService,
     variables,
     secrets,
     schema,
@@ -172,9 +113,7 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
     // `secrets` at all (every function-facing services type is bounded by
     // SecretlessServices).
     ...(credentialService ? { credentialService } : {}),
-    ...(agentRunner ? { agentRunner } : {}),
     agentStorage,
-    agentRunState: agentStorage,
     agentRunService,
   // @snippet show
   }

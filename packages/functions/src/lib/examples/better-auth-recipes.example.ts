@@ -205,7 +205,8 @@ export const credentialOAuthRecipe = async (
     logger: services.logger,
   })
 
-  // In services.ts: tokens are read (and refreshed) from better-auth's
+  // In the platform services module (credentialService is one of Pikku's own
+  // services, so the app's services.ts does not build it): tokens are read (and refreshed) from better-auth's
   // account table; every other credential goes to `fallback`.
   const credentialService = new BetterAuthCredentialService({
     getAuth: async () => services.auth!(),

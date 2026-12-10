@@ -58,7 +58,7 @@ for (const args of [
 }
 
 const children = [
-  spawn('bunx', ['--bun', 'pikku', 'dev', '--no-frontends'], { cwd: root, env, stdio: 'inherit' }),
+  spawn('bunx', ['--bun', 'pikku', 'dev', '--no-frontends', '--platform-services', 'packages/functions/servers/platform.ts'], { cwd: root, env, stdio: 'inherit' }),
   spawn('bun', ['run', '--filter', '@project/app', 'dev'], { cwd: root, env, stdio: 'inherit' }),
 ]
 
