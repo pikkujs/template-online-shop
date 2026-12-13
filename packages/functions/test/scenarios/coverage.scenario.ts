@@ -17,24 +17,29 @@ export const everyFunctionRuns = pikkuScenario<void, { checked: number }>({
   title: 'Every callable function runs',
   description: 'Invokes each callable function once, so an uncallable one fails loudly',
   tags: ['scenario', 'coverage'],
-  func: async ({ logger }, _data, { scenario, virtualUsers }) => {
+  func: async (_services, _data, { scenario, virtualUsers }) => {
     if (!virtualUsers?.alex) {
       throw new Error('needs the `alex` virtual user (admin) — run via `pikku scenario run <environment>`')
     }
     const admin = virtualUsers.alex
-    const shopper = virtualUsers.shopper ?? virtualUsers.alex
+    // Named, not `shopper ?? alex`: the graph names its virtual users.
+    if (!virtualUsers?.shopper) {
+      throw new Error('needs the `shopper` virtual user — run via `pikku scenario run <environment>`')
+    }
+    const shopper = virtualUsers.shopper
 
     const session = await scenario.do('reads the session', 'getSession', {}, { virtualUser: admin })
 
     // A unique suffix per run: this scenario executes once per surface, and the
     // second pass collided on the catalogue's unique slug index. The session id
-    // is stable across both passes, so it has to be the clock.
-    const stamp = String(Date.now()).slice(-8)
+    // is stable across both passes, so it has to be the clock, read in a step
+    // because a scenario body cannot read it.
+    const suffix = await scenario.given('picks a unique suffix', 'picksAUniqueSuffix', { digits: 8 }, { virtualUser: admin })
 
     const category = await scenario.do(
       'creates a category',
       'createCategory',
-      { name: `Coverage ${stamp}`, slug: `coverage-${stamp}`, description: 'Probe' },
+      { name: `Coverage ${suffix.stamp}`, slug: `coverage-${suffix.stamp}`, description: 'Probe' },
       { virtualUser: admin },
     )
 
@@ -44,7 +49,7 @@ export const everyFunctionRuns = pikkuScenario<void, { checked: number }>({
       {
         categoryId: category.categoryId,
         name: 'Coverage probe mug',
-        slug: `coverage-probe-mug-${stamp}`,
+        slug: `coverage-probe-mug-${suffix.stamp}`,
         priceCents: 1200,
         stock: 5,
       },
@@ -72,7 +77,7 @@ export const everyFunctionRuns = pikkuScenario<void, { checked: number }>({
     // Through the starter, not the workflow: a workflow invoked over plain RPC
     // gets no workflow context. This is the first thing ever to run the eight
     // checkout steps in a test.
-    const checkout = await scenario.do(
+    await scenario.do(
       'starts the checkout workflow',
       'startCheckout',
       {
@@ -137,7 +142,6 @@ export const everyFunctionRuns = pikkuScenario<void, { checked: number }>({
     await scenario.then('calls getItemForAI', 'callsMcpTool', { tool: 'getItemForAI', args: '{\"itemId\":\"itm_mug\"}' }, { virtualUser: virtualUsers.alex })
     await scenario.then('calls updateStockTool', 'callsMcpTool', { tool: 'updateStockTool', args: '{\"itemId\":\"itm_mug\",\"stock\":42}' }, { virtualUser: virtualUsers.alex })
 
-    logger.info({ event: 'coverage_pass', user: session.email, checkout: JSON.stringify(checkout) })
     return { checked: 12 }
   },
 })

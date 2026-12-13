@@ -3,6 +3,7 @@ import {
   pikkuAddonScenarioStep,
   pikkuPlatformScenarioStep,
   pikkuScenarioHook,
+  pikkuScenarioStep,
   pollUntil,
   postScenarioJson,
   readVirtualUserHttpResponse,
@@ -123,6 +124,38 @@ export const signsUpShopper = pikkuPlatformScenarioStep<
     // @snippet end scenarioCookieJar
     return { email: session.body?.user?.email }
   },
+})
+
+// @snippet start scenarioConverseStep
+// A scenario body cannot call a virtual user directly, so the conversation is a
+// step. It runs in the CLI process as the step's virtual user, answers the
+// agent's tool-approval requests, and fails the step when the verdict is no.
+export const asksTheShopAssistant = pikkuScenarioStep<
+  { task: string; evaluate: string },
+  { reasoning: string }
+>({
+  name: 'asksTheShopAssistant',
+  description: 'holds a conversation with the shop assistant and fails unless the task was met',
+  template: 'asks the shop assistant: {task}',
+  virtualUser: true,
+  default: async (_services, { task, evaluate }, { virtualUser }) => {
+    const verdict = await virtualUser.converse({ agent: 'shopAssistant', task, evaluate })
+    if (!verdict.passed) {
+      throw new Error(`Assistant flow failed: ${verdict.reasoning}\n${verdict.transcript.join('\n')}`)
+    }
+    return { reasoning: verdict.reasoning }
+  },
+})
+// @snippet end scenarioConverseStep
+
+// A scenario body cannot read the clock, so a value that must differ per run
+// comes from a step. A step records its result, so a replay sees the same one.
+export const picksAUniqueSuffix = pikkuScenarioStep<{ digits: number }, { stamp: string }>({
+  name: 'picksAUniqueSuffix',
+  description: 'picks a suffix that differs on every run',
+  template: 'picks a unique suffix',
+  virtualUser: true,
+  default: async (_services, { digits }) => ({ stamp: String(Date.now()).slice(-digits) }),
 })
 
 // @snippet start scenarioRunner

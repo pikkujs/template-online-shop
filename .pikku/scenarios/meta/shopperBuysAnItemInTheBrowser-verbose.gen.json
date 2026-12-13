@@ -12,189 +12,423 @@
   "virtualUsers": [
     "visitor"
   ],
+  "wireMethods": [
+    "then"
+  ],
   "nodes": {
     "step_0": {
       "nodeId": "step_0",
       "flow": "branch",
-      "branches": [],
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "!virtualUsers?.visitor"
+          },
+          "conditionExpr": [
+            "!",
+            [
+              "get?",
+              [
+                "wire",
+                "virtualUsers"
+              ],
+              "visitor"
+            ]
+          ],
+          "entry": "step_0_branch0_0"
+        }
+      ],
       "next": "opens the app"
+    },
+    "step_0_branch0_0": {
+      "nodeId": "step_0_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "needs the `visitor` virtual user — run via `pikku scenario run <environment>`"
     },
     "opens the app": {
       "nodeId": "opens the app",
-      "rpcName": "opensPage",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "opens the app",
-      "scenarioStepPhase": "then",
-      "next": "clicks through to the catalogue",
-      "virtualUser": "visitor",
-      "input": {
-        "path": "/app"
-      },
-      "stepHash": "bf1c24899051"
+      "args": [
+        "opens the app",
+        "opensPage",
+        [
+          "obj",
+          [
+            "path",
+            "/app"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "clicks through to the catalogue"
     },
     "clicks through to the catalogue": {
       "nodeId": "clicks through to the catalogue",
-      "rpcName": "clicks",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "clicks through to the catalogue",
-      "scenarioStepPhase": "then",
-      "next": "is on the catalogue",
-      "virtualUser": "visitor",
-      "input": {
-        "name": "Catalogue"
-      },
-      "stepHash": "ac34ef39c0cc"
+      "args": [
+        "clicks through to the catalogue",
+        "clicks",
+        [
+          "obj",
+          [
+            "name",
+            "Catalogue"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "is on the catalogue"
     },
     "is on the catalogue": {
       "nodeId": "is on the catalogue",
-      "rpcName": "restsOnPath",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "is on the catalogue",
-      "scenarioStepPhase": "then",
-      "next": "sees a mug for sale",
-      "virtualUser": "visitor",
-      "input": {
-        "path": "/app/catalogue"
-      },
-      "stepHash": "2ce381da8644"
+      "args": [
+        "is on the catalogue",
+        "restsOnPath",
+        [
+          "obj",
+          [
+            "path",
+            "/app/catalogue"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "sees a mug for sale"
     },
     "sees a mug for sale": {
       "nodeId": "sees a mug for sale",
-      "rpcName": "seesText",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "sees a mug for sale",
-      "scenarioStepPhase": "then",
-      "next": "adds it to the basket",
-      "virtualUser": "visitor",
-      "input": {
-        "text": "Enamel coffee mug"
-      },
-      "stepHash": "2aae7df5a56b"
+      "args": [
+        "sees a mug for sale",
+        "seesText",
+        [
+          "obj",
+          [
+            "text",
+            "Enamel coffee mug"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "adds it to the basket"
     },
     "adds it to the basket": {
       "nodeId": "adds it to the basket",
-      "rpcName": "clicksNear",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "adds it to the basket",
-      "scenarioStepPhase": "then",
-      "next": "opens the basket",
-      "virtualUser": "visitor",
-      "input": {
-        "near": "Enamel coffee mug",
-        "name": "Add to basket"
-      },
-      "stepHash": "3a6aa8f112de"
+      "args": [
+        "adds it to the basket",
+        "clicksNear",
+        [
+          "obj",
+          [
+            "near",
+            "Enamel coffee mug"
+          ],
+          [
+            "name",
+            "Add to basket"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "opens the basket"
     },
     "opens the basket": {
       "nodeId": "opens the basket",
-      "rpcName": "clicks",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "opens the basket",
-      "scenarioStepPhase": "then",
-      "next": "sees the mug in it",
-      "virtualUser": "visitor",
-      "input": {
-        "name": "Basket"
-      },
+      "args": [
+        "opens the basket",
+        "clicks",
+        [
+          "obj",
+          [
+            "name",
+            "Basket"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
       "outputVar": "basket",
-      "stepHash": "3296d3674a2c"
+      "next": "sees the mug in it"
     },
     "sees the mug in it": {
       "nodeId": "sees the mug in it",
-      "rpcName": "seesText",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "sees the mug in it",
-      "scenarioStepPhase": "then",
-      "next": "checks out",
-      "virtualUser": "visitor",
-      "input": {
-        "text": "Enamel coffee mug"
-      },
-      "stepHash": "1e606e3f57f7"
+      "args": [
+        "sees the mug in it",
+        "seesText",
+        [
+          "obj",
+          [
+            "text",
+            "Enamel coffee mug"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "checks out"
     },
     "checks out": {
       "nodeId": "checks out",
-      "rpcName": "clicks",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "checks out",
-      "scenarioStepPhase": "then",
-      "next": "sees the order confirmed",
-      "virtualUser": "visitor",
-      "input": {
-        "name": "Checkout"
-      },
-      "stepHash": "69617423cd64"
+      "args": [
+        "checks out",
+        "clicks",
+        [
+          "obj",
+          [
+            "name",
+            "Checkout"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "sees the order confirmed"
     },
     "sees the order confirmed": {
       "nodeId": "sees the order confirmed",
-      "rpcName": "seesText",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "sees the order confirmed",
-      "scenarioStepPhase": "then",
-      "next": "opens operations",
-      "virtualUser": "visitor",
-      "input": {
-        "text": "Order"
-      },
-      "stepHash": "3a7049c6a458"
+      "args": [
+        "sees the order confirmed",
+        "seesText",
+        [
+          "obj",
+          [
+            "text",
+            "Order"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "opens operations"
     },
     "opens operations": {
       "nodeId": "opens operations",
-      "rpcName": "clicks",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "opens operations",
-      "scenarioStepPhase": "then",
-      "next": "sees the live panel",
-      "virtualUser": "visitor",
-      "input": {
-        "name": "Manage"
-      },
-      "stepHash": "b8d1c8dd20a7"
+      "args": [
+        "opens operations",
+        "clicks",
+        [
+          "obj",
+          [
+            "name",
+            "Manage"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "sees the live panel"
     },
     "sees the live panel": {
       "nodeId": "sees the live panel",
-      "rpcName": "seesText",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "sees the live panel",
-      "scenarioStepPhase": "then",
-      "next": "is refused an unsigned payment webhook",
-      "virtualUser": "visitor",
-      "input": {
-        "text": "activity"
-      },
-      "stepHash": "307e158db39f"
+      "args": [
+        "sees the live panel",
+        "seesText",
+        [
+          "obj",
+          [
+            "text",
+            "activity"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "is refused an unsigned payment webhook"
     },
     "is refused an unsigned payment webhook": {
       "nodeId": "is refused an unsigned payment webhook",
-      "rpcName": "postsTo",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "is refused an unsigned payment webhook",
-      "scenarioStepPhase": "then",
-      "next": "posts to /api/analytics",
-      "virtualUser": "visitor",
-      "input": {
-        "path": "/api/webhooks/stripe",
-        "body": "{\"type\":\"payment_intent.succeeded\",\"data\":{\"object\":{\"id\":\"pi_coverage\"}}}",
-        "minStatus": 400,
-        "maxStatus": 499
-      },
-      "stepHash": "d505a35383c3"
+      "args": [
+        "is refused an unsigned payment webhook",
+        "postsTo",
+        [
+          "obj",
+          [
+            "path",
+            "/api/webhooks/stripe"
+          ],
+          [
+            "body",
+            "{\"type\":\"payment_intent.succeeded\",\"data\":{\"object\":{\"id\":\"pi_coverage\"}}}"
+          ],
+          [
+            "minStatus",
+            400
+          ],
+          [
+            "maxStatus",
+            499
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "posts to /api/analytics"
     },
     "posts to /api/analytics": {
       "nodeId": "posts to /api/analytics",
-      "rpcName": "postsTo",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "posts to /api/analytics",
-      "scenarioStepPhase": "then",
-      "next": "subscribes to the channel",
-      "virtualUser": "visitor",
-      "input": {
-        "path": "/api/analytics",
-        "body": "{\"events\":[{\"event\":{\"name\":\"page_viewed\",\"path\":\"/app/catalogue\"}}]}",
-        "minStatus": 0,
-        "maxStatus": 299
-      },
-      "stepHash": "f13e90d1da33"
+      "args": [
+        "posts to /api/analytics",
+        "postsTo",
+        [
+          "obj",
+          [
+            "path",
+            "/api/analytics"
+          ],
+          [
+            "body",
+            "{\"events\":[{\"event\":{\"name\":\"page_viewed\",\"path\":\"/app/catalogue\"}}]}"
+          ],
+          [
+            "minStatus",
+            0
+          ],
+          [
+            "maxStatus",
+            299
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "subscribes to the channel"
     },
     "subscribes to the channel": {
       "nodeId": "subscribes to the channel",
-      "rpcName": "subscribesToChannel",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "subscribes to the channel",
-      "scenarioStepPhase": "then",
-      "next": "step_15",
-      "virtualUser": "visitor",
-      "input": {
-        "route": "/orders/status",
-        "action": "subscribeToOrder"
-      },
-      "stepHash": "77ad7f7aed7e"
+      "args": [
+        "subscribes to the channel",
+        "subscribesToChannel",
+        [
+          "obj",
+          [
+            "route",
+            "/orders/status"
+          ],
+          [
+            "action",
+            "subscribeToOrder"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "step_15"
     },
     "step_15": {
       "nodeId": "step_15",
@@ -205,11 +439,22 @@
           "name": "basket",
           "path": "pathname"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "landed",
+          [
+            "step",
+            "basket",
+            "pathname"
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "step_0"
   ],
-  "graphHash": "9ec410636d42"
+  "graphHash": "da9892ded225"
 }

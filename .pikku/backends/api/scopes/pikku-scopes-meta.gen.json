@@ -14,7 +14,7 @@
         "description": "Decide that a virtual user keeps running on its own"
       }
     },
-    "sourceFile": "packages/functions/src/scaffold/virtual-user/virtual-user.gen.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/virtual-user/virtual-user.gen.ts",
     "origin": {
       "kind": "generated"
     }
@@ -31,7 +31,7 @@
         "description": "Create, edit and withdraw items"
       }
     },
-    "sourceFile": "packages/functions/src/scopes.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scopes.ts",
     "origin": {
       "kind": "app"
     }
@@ -57,7 +57,7 @@
         "description": "Delete an order record"
       }
     },
-    "sourceFile": "packages/functions/src/scopes.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scopes.ts",
     "origin": {
       "kind": "app"
     }
@@ -74,7 +74,7 @@
         "description": "Refunds, customers and everything else Stripe offers"
       }
     },
-    "sourceFile": "packages/functions/src/scopes.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scopes.ts",
     "origin": {
       "kind": "app"
     }
@@ -88,7 +88,7 @@
         "description": "Read sales and stock reports"
       }
     },
-    "sourceFile": "packages/functions/src/scopes.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scopes.ts",
     "origin": {
       "kind": "app"
     }

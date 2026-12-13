@@ -8,6 +8,7 @@
       "nodeId": "Validate basket",
       "rpcName": "validateBasket",
       "stepName": "Validate basket",
+      "stepNameExpr": "Validate basket",
       "next": "Create order",
       "input": {
         "basketId": {
@@ -15,6 +16,16 @@
           "path": "basketId"
         }
       },
+      "inputExpr": [
+        "obj",
+        [
+          "basketId",
+          [
+            "data",
+            "basketId"
+          ]
+        ]
+      ],
       "outputVar": "basket",
       "stepHash": "4aad9f8b729b"
     },
@@ -22,6 +33,7 @@
       "nodeId": "Create order",
       "rpcName": "createOrderRecord",
       "stepName": "Create order",
+      "stepNameExpr": "Create order",
       "next": "Process payment",
       "input": {
         "userId": {
@@ -41,6 +53,39 @@
           "path": "items"
         }
       },
+      "inputExpr": [
+        "obj",
+        [
+          "userId",
+          [
+            "data",
+            "userId"
+          ]
+        ],
+        [
+          "totalCents",
+          [
+            "step",
+            "basket",
+            "totalCents"
+          ]
+        ],
+        [
+          "shippingAddress",
+          [
+            "data",
+            "shippingAddress"
+          ]
+        ],
+        [
+          "items",
+          [
+            "step",
+            "basket",
+            "items"
+          ]
+        ]
+      ],
       "outputVar": "order",
       "stepHash": "1768d9a6771b"
     },
@@ -48,6 +93,7 @@
       "nodeId": "Process payment",
       "rpcName": "chargeCard",
       "stepName": "Process payment",
+      "stepNameExpr": "Process payment",
       "next": "step_3",
       "input": {
         "orderId": {
@@ -63,6 +109,32 @@
           "path": "cardToken"
         }
       },
+      "inputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "step",
+            "order",
+            "orderId"
+          ]
+        ],
+        [
+          "totalCents",
+          [
+            "step",
+            "basket",
+            "totalCents"
+          ]
+        ],
+        [
+          "cardToken",
+          [
+            "data",
+            "cardToken"
+          ]
+        ]
+      ],
       "outputVar": "payment",
       "stepHash": "4b23501abd50"
     },
@@ -75,6 +147,15 @@
             "type": "simple",
             "expression": "payment.status === 'succeeded'"
           },
+          "conditionExpr": [
+            "===",
+            [
+              "step",
+              "payment",
+              "status"
+            ],
+            "succeeded"
+          ],
           "entry": "Finalize"
         }
       ],
@@ -84,6 +165,7 @@
       "nodeId": "Finalize",
       "rpcName": "finalizeOrder",
       "stepName": "Finalize",
+      "stepNameExpr": "Finalize",
       "next": "step_3_branch0_1",
       "input": {
         "orderId": {
@@ -99,6 +181,35 @@
           "path": "userId"
         }
       },
+      "inputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "step",
+            "order",
+            "orderId"
+          ]
+        ],
+        [
+          "basketId",
+          [
+            "data",
+            "basketId"
+          ]
+        ],
+        [
+          "userId",
+          [
+            "data",
+            "userId"
+          ]
+        ],
+        [
+          "status",
+          "paid"
+        ]
+      ],
       "stepHash": "d934097a2178"
     },
     "step_3_branch0_1": {
@@ -119,12 +230,36 @@
           "name": "basket",
           "path": "totalCents"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "step",
+            "order",
+            "orderId"
+          ]
+        ],
+        [
+          "status",
+          "paid"
+        ],
+        [
+          "totalCents",
+          [
+            "step",
+            "basket",
+            "totalCents"
+          ]
+        ]
+      ]
     },
     "Finalize failed payment": {
       "nodeId": "Finalize failed payment",
       "rpcName": "finalizeOrder",
       "stepName": "Finalize failed payment",
+      "stepNameExpr": "Finalize failed payment",
       "next": "step_5",
       "input": {
         "orderId": {
@@ -140,6 +275,35 @@
           "path": "userId"
         }
       },
+      "inputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "step",
+            "order",
+            "orderId"
+          ]
+        ],
+        [
+          "basketId",
+          [
+            "data",
+            "basketId"
+          ]
+        ],
+        [
+          "userId",
+          [
+            "data",
+            "userId"
+          ]
+        ],
+        [
+          "status",
+          "payment_failed"
+        ]
+      ],
       "stepHash": "78c8cc28c0b4"
     },
     "step_5": {
@@ -160,13 +324,36 @@
           "name": "basket",
           "path": "totalCents"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "step",
+            "order",
+            "orderId"
+          ]
+        ],
+        [
+          "status",
+          "payment_failed"
+        ],
+        [
+          "totalCents",
+          [
+            "step",
+            "basket",
+            "totalCents"
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "Validate basket"
   ],
-  "graphHash": "1b2fc465592a",
+  "graphHash": "fe52ede10a3b",
   "deterministic": false,
   "plannedSteps": [
     {

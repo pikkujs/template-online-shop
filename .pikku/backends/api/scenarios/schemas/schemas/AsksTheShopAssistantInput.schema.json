@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"task":{"type":"string"},"evaluate":{"type":"string"}},"required":["task","evaluate"],"additionalProperties":false,"definitions":{}}

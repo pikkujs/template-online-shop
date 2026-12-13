@@ -253,6 +253,103 @@
         "files": []
       }
     },
+    "#pikku/addon/db": {
+      "ColumnAnnotation": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnConstraints": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnDefault": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnFields": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnOnUpdate": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnType": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "DbEngine": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "DeclareOnlyColumnDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "DeclareOnlyTableDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "defineTables": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "EngineSql": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "IndexDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ManagedTableDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "NamedConstraint": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "OnDelete": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "TableAnnotations": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "TableDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "TablesDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      }
+    },
     "#pikku/addon/error": {
       "addError": {
         "imports": 0,
@@ -305,6 +402,16 @@
         "files": []
       },
       "FeatureUnavailableError": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "FieldProblem": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "FieldRule": {
         "imports": 0,
         "seenIn": [],
         "files": []
@@ -1392,6 +1499,23 @@
         ]
       }
     },
+    "#pikku/caches": {
+      "CachesMap": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "defineCache": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "TypedCacheService": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      }
+    },
     "#pikku/channel": {
       "defineChannelRoutes": {
         "imports": 1,
@@ -1474,6 +1598,41 @@
       }
     },
     "#pikku/db": {
+      "ColumnAnnotation": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnConstraints": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnDefault": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnFields": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnOnUpdate": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ColumnType": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
       "DB": {
         "imports": 6,
         "seenIn": [
@@ -1488,6 +1647,51 @@
           "packages/functions/src/services.ts"
         ]
       },
+      "DbEngine": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "DeclareOnlyColumnDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "DeclareOnlyTableDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "defineTables": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "EngineSql": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "IndexDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "ManagedTableDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "NamedConstraint": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "OnDelete": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
       "RestockAlertInsertZ": {
         "imports": 1,
         "seenIn": [
@@ -1496,6 +1700,21 @@
         "files": [
           "packages/functions/src/functions/restock/request-restock-alert.function.ts"
         ]
+      },
+      "TableAnnotations": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "TableDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "TablesDeclaration": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
       }
     },
     "#pikku/error": {
@@ -1550,6 +1769,16 @@
         "files": []
       },
       "FeatureUnavailableError": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "FieldProblem": {
+        "imports": 0,
+        "seenIn": [],
+        "files": []
+      },
+      "FieldRule": {
         "imports": 0,
         "seenIn": [],
         "files": []
@@ -2326,11 +2555,12 @@
         "files": []
       },
       "pikkuScenarioStep": {
-        "imports": 1,
+        "imports": 2,
         "seenIn": [
           "@project/functions"
         ],
         "files": [
+          "packages/functions/src/wirings/shop.scenario-steps.ts",
           "packages/functions/test/scenarios/browser.steps.ts"
         ]
       },

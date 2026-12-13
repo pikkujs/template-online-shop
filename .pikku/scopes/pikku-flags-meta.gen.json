@@ -2,7 +2,7 @@
   "sandboxes": {
     "name": "sandboxes",
     "description": "Per-user sandbox environments",
-    "sourceFile": "packages/functions/src/flags.ts"
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/flags.ts"
   },
   "calendar": {
     "name": "calendar",
@@ -11,6 +11,6 @@
       "catalogue:read",
       "orders:read"
     ],
-    "sourceFile": "packages/functions/src/flags.ts"
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/flags.ts"
   }
 }

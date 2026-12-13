@@ -3,7 +3,7 @@
     "/api/auth{/*splat}": {
       "pikkuFuncId": "authHandler",
       "route": "/api/auth{/*splat}",
-      "sourceFile": "packages/functions/src/scaffold/auth/auth.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/auth/auth.gen.ts",
       "method": "get",
       "auth": false,
       "tags": [
@@ -20,7 +20,7 @@
     "/workflow/:workflowName/status/:runId": {
       "pikkuFuncId": "workflowStatusChecker",
       "route": "/workflow/:workflowName/status/:runId",
-      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
       "method": "get",
       "auth": false,
       "params": [
@@ -41,7 +41,7 @@
     "/workflow/:workflowName/status/:runId/stream": {
       "pikkuFuncId": "workflowStatusStream",
       "route": "/workflow/:workflowName/status/:runId/stream",
-      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
       "method": "get",
       "auth": false,
       "params": [
@@ -63,7 +63,7 @@
     "/workflow/:workflowName/status/:runId/stream/full": {
       "pikkuFuncId": "workflowStatusStreamFull",
       "route": "/workflow/:workflowName/status/:runId/stream/full",
-      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
       "method": "get",
       "auth": false,
       "params": [
@@ -85,7 +85,7 @@
     "/categories": {
       "pikkuFuncId": "listCategories",
       "route": "/categories",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": false,
       "middleware": [
@@ -99,7 +99,7 @@
     "/items": {
       "pikkuFuncId": "listItems",
       "route": "/items",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": false,
       "middleware": [
@@ -113,7 +113,7 @@
     "/items/:itemId": {
       "pikkuFuncId": "getItem@v2",
       "route": "/items/:itemId",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": false,
       "params": [
@@ -130,7 +130,7 @@
     "/profile": {
       "pikkuFuncId": "getProfile",
       "route": "/profile",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": true,
       "middleware": [
@@ -144,7 +144,7 @@
     "/basket": {
       "pikkuFuncId": "getBasket",
       "route": "/basket",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": false,
       "middleware": [
@@ -158,7 +158,7 @@
     "/orders": {
       "pikkuFuncId": "listOrders",
       "route": "/orders",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": true,
       "middleware": [
@@ -176,7 +176,7 @@
     "/orders/:orderId": {
       "pikkuFuncId": "getOrder",
       "route": "/orders/:orderId",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": true,
       "params": [
@@ -193,7 +193,7 @@
     "/orders/:orderId/preparation": {
       "pikkuFuncId": "streamOrderPreparation",
       "route": "/orders/:orderId/preparation",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": true,
       "params": [
@@ -211,7 +211,7 @@
     "/orders/:orderId/damage-photo": {
       "pikkuFuncId": "getDamagePhotoUrl",
       "route": "/orders/:orderId/damage-photo",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "get",
       "auth": true,
       "params": [
@@ -230,7 +230,7 @@
     "/webhooks/stripe": {
       "pikkuFuncId": "http:post:/webhooks/stripe",
       "route": "/webhooks/stripe",
-      "sourceFile": ".pikku/webhooks/pikku-webhook-sources.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/.pikku/webhooks/pikku-webhook-sources.gen.ts",
       "method": "post",
       "auth": false,
       "tags": [
@@ -247,7 +247,7 @@
     "/webhooks/warehouse": {
       "pikkuFuncId": "http:post:/webhooks/warehouse",
       "route": "/webhooks/warehouse",
-      "sourceFile": ".pikku/webhooks/pikku-webhook-sources.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/.pikku/webhooks/pikku-webhook-sources.gen.ts",
       "method": "post",
       "auth": false,
       "tags": [
@@ -264,7 +264,7 @@
     "/rpc/agent/:agentName": {
       "pikkuFuncId": "agentCaller",
       "route": "/rpc/agent/:agentName",
-      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/agent/agent.gen.ts",
       "method": "post",
       "auth": false,
       "params": [
@@ -284,7 +284,7 @@
     "/rpc/agent/:agentName/stream": {
       "pikkuFuncId": "agentStreamCaller",
       "route": "/rpc/agent/:agentName/stream",
-      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/agent/agent.gen.ts",
       "method": "post",
       "auth": false,
       "params": [
@@ -305,7 +305,7 @@
     "/rpc/agent/:agentName/approve": {
       "pikkuFuncId": "agentApproveCaller",
       "route": "/rpc/agent/:agentName/approve",
-      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/agent/agent.gen.ts",
       "method": "post",
       "auth": false,
       "params": [
@@ -325,7 +325,7 @@
     "/rpc/agent/:agentName/resume": {
       "pikkuFuncId": "agentResumeCaller",
       "route": "/rpc/agent/:agentName/resume",
-      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/agent/agent.gen.ts",
       "method": "post",
       "auth": false,
       "params": [
@@ -346,7 +346,7 @@
     "/api/auth{/*splat}": {
       "pikkuFuncId": "authHandler",
       "route": "/api/auth{/*splat}",
-      "sourceFile": "packages/functions/src/scaffold/auth/auth.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/auth/auth.gen.ts",
       "method": "post",
       "auth": false,
       "tags": [
@@ -363,7 +363,7 @@
     "/rpc/:rpcName": {
       "pikkuFuncId": "rpcCaller",
       "route": "/rpc/:rpcName",
-      "sourceFile": "packages/functions/src/scaffold/rpc/rpc-public.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/rpc/rpc-public.gen.ts",
       "method": "post",
       "auth": false,
       "params": [
@@ -383,7 +383,7 @@
     "/workflow/:workflowName/start": {
       "pikkuFuncId": "workflowStarter",
       "route": "/workflow/:workflowName/start",
-      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
       "method": "post",
       "auth": false,
       "params": [
@@ -403,7 +403,7 @@
     "/workflow/:workflowName/approve/:runId": {
       "pikkuFuncId": "workflowApprover",
       "route": "/workflow/:workflowName/approve/:runId",
-      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
       "method": "post",
       "auth": false,
       "params": [
@@ -424,7 +424,7 @@
     "/workflow/:workflowName/run": {
       "pikkuFuncId": "workflowRunner",
       "route": "/workflow/:workflowName/run",
-      "sourceFile": "packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/workflow/workflow-routes.gen.ts",
       "method": "post",
       "auth": false,
       "params": [
@@ -444,7 +444,7 @@
     "/analytics": {
       "pikkuFuncId": "recordAnalyticsEvents",
       "route": "/analytics",
-      "sourceFile": "packages/functions/src/wires/http/analytics.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wires/http/analytics.http.ts",
       "method": "post",
       "auth": false,
       "middleware": [
@@ -463,7 +463,7 @@
     "/checkout": {
       "pikkuFuncId": "startCheckout",
       "route": "/checkout",
-      "sourceFile": "packages/functions/src/wirings/checkout.workflow.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/checkout.workflow.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -477,7 +477,7 @@
     "/orders/:orderId/refund": {
       "pikkuFuncId": "startRefund",
       "route": "/orders/:orderId/refund",
-      "sourceFile": "packages/functions/src/wirings/checkout.workflow.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/checkout.workflow.ts",
       "method": "post",
       "auth": true,
       "params": [
@@ -494,7 +494,7 @@
     "/agents/shop": {
       "pikkuFuncId": "http:post:/agents/shop",
       "route": "/agents/shop",
-      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.bot.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -508,7 +508,7 @@
     "/agents/shop/stream": {
       "pikkuFuncId": "http:post:/agents/shop/stream",
       "route": "/agents/shop/stream",
-      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.bot.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -522,7 +522,7 @@
     "/agents/ops/approve": {
       "pikkuFuncId": "http:post:/agents/ops/approve",
       "route": "/agents/ops/approve",
-      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.bot.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -536,7 +536,7 @@
     "/agents/ops/resume": {
       "pikkuFuncId": "http:post:/agents/ops/resume",
       "route": "/agents/ops/resume",
-      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.bot.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -550,7 +550,7 @@
     "/agents/ops": {
       "pikkuFuncId": "http:post:/agents/ops",
       "route": "/agents/ops",
-      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.bot.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -564,7 +564,7 @@
     "/agents/checkout": {
       "pikkuFuncId": "http:post:/agents/checkout",
       "route": "/agents/checkout",
-      "sourceFile": "packages/functions/src/wirings/shop.bot.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.bot.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -578,7 +578,7 @@
     "/categories": {
       "pikkuFuncId": "createCategory",
       "route": "/categories",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -592,7 +592,7 @@
     "/items": {
       "pikkuFuncId": "createItem",
       "route": "/items",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -606,7 +606,7 @@
     "/basket/items": {
       "pikkuFuncId": "addToBasket",
       "route": "/basket/items",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": false,
       "middleware": [
@@ -620,7 +620,7 @@
     "/orders": {
       "pikkuFuncId": "createOrder",
       "route": "/orders",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -638,7 +638,7 @@
     "/orders/:orderId/cancel": {
       "pikkuFuncId": "cancelOrder",
       "route": "/orders/:orderId/cancel",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "params": [
@@ -655,7 +655,7 @@
     "/exports": {
       "pikkuFuncId": "startExport",
       "route": "/exports",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -669,7 +669,7 @@
     "/reports/conditional": {
       "pikkuFuncId": "conditionalReport",
       "route": "/reports/conditional",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "middleware": [
@@ -683,7 +683,7 @@
     "/items/:itemId/photo/upload": {
       "pikkuFuncId": "requestItemPhotoUpload",
       "route": "/items/:itemId/photo/upload",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "params": [
@@ -700,7 +700,7 @@
     "/items/:itemId/photo": {
       "pikkuFuncId": "saveItemPhoto",
       "route": "/items/:itemId/photo",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "params": [
@@ -717,7 +717,7 @@
     "/orders/:orderId/damage-photo/upload": {
       "pikkuFuncId": "requestDamagePhotoUpload",
       "route": "/orders/:orderId/damage-photo/upload",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "params": [
@@ -734,7 +734,7 @@
     "/orders/:orderId/damage-photo": {
       "pikkuFuncId": "saveDamagePhoto",
       "route": "/orders/:orderId/damage-photo",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "params": [
@@ -751,7 +751,7 @@
     "/orders/:orderId/damage-photo/describe": {
       "pikkuFuncId": "describeDamagePhoto",
       "route": "/orders/:orderId/damage-photo/describe",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "post",
       "auth": true,
       "params": [
@@ -771,7 +771,7 @@
     "/orders/:orderId": {
       "pikkuFuncId": "deleteOrder",
       "route": "/orders/:orderId",
-      "sourceFile": "packages/functions/src/wirings/shop.delete-order.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.delete-order.http.ts",
       "method": "delete",
       "auth": true,
       "params": [
@@ -788,7 +788,7 @@
     "/basket/items/:itemId": {
       "pikkuFuncId": "removeFromBasket",
       "route": "/basket/items/:itemId",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "delete",
       "auth": false,
       "params": [
@@ -808,7 +808,7 @@
     "/items/:itemId": {
       "pikkuFuncId": "updateItem",
       "route": "/items/:itemId",
-      "sourceFile": "packages/functions/src/wirings/shop.http.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.http.ts",
       "method": "patch",
       "auth": true,
       "params": [

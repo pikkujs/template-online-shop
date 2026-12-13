@@ -257,7 +257,7 @@ export class ProviderEmailService implements EmailService {
 
 // @snippet start em-provider-swap
 export const createProductionServices = pikkuServices(
-  async (config, existingServices) => {
+  async (config) => {
     // your provider renders nothing: the template service does that first
     const emailService = new TemplateEmailService({
       emails,
@@ -266,7 +266,7 @@ export const createProductionServices = pikkuServices(
         process.env.EMAIL_API_KEY!
       ),
     })
-    return { ...existingServices, config, emailService }
+    return { config, emailService }
   }
 )
 // @snippet end em-provider-swap

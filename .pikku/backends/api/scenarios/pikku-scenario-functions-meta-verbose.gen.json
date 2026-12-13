@@ -7,9 +7,7 @@
     "name": "sessionHealthScenario",
     "services": {
       "optimized": true,
-      "services": [
-        "logger"
-      ]
+      "services": []
     },
     "wires": {
       "optimized": true,
@@ -25,16 +23,16 @@
       "SessionHealthScenarioOutput"
     ],
     "scenario": true,
-    "implementationHash": "ecbe4c89af3fa850",
+    "implementationHash": "a2311836b19c43a1",
     "title": "Session health (scenario)",
     "tags": [
       "scenario"
     ],
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/src/functions/session-health.scenario.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/functions/session-health.scenario.ts",
     "exportedName": "sessionHealthScenario",
-    "bodyStart": 28,
-    "bodyEnd": 41,
+    "bodyStart": 24,
+    "bodyEnd": 35,
     "contractHash": "b28a58eb62a2c6fd",
     "inputHash": "bd605e05",
     "outputHash": "a130cbe6",
@@ -75,10 +73,10 @@
     "implementationHash": "d5e844e963054b43",
     "description": "delivers a payment_intent.succeeded event for an order",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/src/wirings/shop.scenario-steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.scenario-steps.ts",
     "exportedName": "stripeReportsPayment",
-    "bodyStart": 27,
-    "bodyEnd": 35,
+    "bodyStart": 28,
+    "bodyEnd": 36,
     "contractHash": "8c172d8c3b4d0de0",
     "inputHash": "c78aa573",
     "outputHash": "105f814a",
@@ -120,10 +118,10 @@
     "implementationHash": "e377ecb42b82aa11",
     "description": "ships an order, which is what tells the shopper it is on its way",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/src/wirings/shop.scenario-steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.scenario-steps.ts",
     "exportedName": "shipsTheOrder",
-    "bodyStart": 48,
-    "bodyEnd": 49,
+    "bodyStart": 49,
+    "bodyEnd": 50,
     "contractHash": "723bb33db5d5dc20",
     "inputHash": "8f40b086",
     "outputHash": "754a4399",
@@ -161,10 +159,10 @@
     "implementationHash": "6a6265225bfbc8ef",
     "description": "starts the checkout workflow over HTTP and waits for it to settle",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/src/wirings/shop.scenario-steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.scenario-steps.ts",
     "exportedName": "startsCheckoutOverHttp",
-    "bodyStart": 79,
-    "bodyEnd": 101,
+    "bodyStart": 80,
+    "bodyEnd": 102,
     "contractHash": "866abb5f257a846b",
     "inputHash": "de1a3978",
     "outputHash": "74f1e1bd",
@@ -202,13 +200,91 @@
     "implementationHash": "701680542e80d3dd",
     "description": "signs a new shopper up and reads the session back",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/src/wirings/shop.scenario-steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.scenario-steps.ts",
     "exportedName": "signsUpShopper",
-    "bodyStart": 113,
-    "bodyEnd": 124,
+    "bodyStart": 114,
+    "bodyEnd": 125,
     "contractHash": "b23fbca781bc58d7",
     "inputHash": "c31791f0",
     "outputHash": "4b8516da",
+    "singletonServicesOnly": true
+  },
+  "asksTheShopAssistant": {
+    "pikkuFuncId": "asksTheShopAssistant",
+    "functionType": "user",
+    "funcWrapper": "pikkuScenarioStep",
+    "sessionless": true,
+    "name": "asksTheShopAssistant",
+    "services": {
+      "optimized": true,
+      "services": []
+    },
+    "wires": {
+      "optimized": true,
+      "wires": [
+        "virtualUser"
+      ]
+    },
+    "inputSchemaName": "AsksTheShopAssistantInput",
+    "outputSchemaName": "AsksTheShopAssistantOutput",
+    "inputs": [
+      "AsksTheShopAssistantInput"
+    ],
+    "outputs": [
+      "AsksTheShopAssistantOutput"
+    ],
+    "scenarioStep": true,
+    "scenarioStepSurfaces": [
+      "default"
+    ],
+    "scenarioStepRequiresVirtualUser": true,
+    "scenarioStepTemplate": "asks the shop assistant: {task}",
+    "implementationHash": "32ef01d8cff725bc",
+    "description": "holds a conversation with the shop assistant and fails unless the task was met",
+    "isDirectFunction": false,
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.scenario-steps.ts",
+    "exportedName": "asksTheShopAssistant",
+    "bodyStart": 142,
+    "bodyEnd": 146,
+    "contractHash": "017a4947fe4403c4",
+    "inputHash": "d92a37b1",
+    "outputHash": "f37ef501",
+    "singletonServicesOnly": true
+  },
+  "picksAUniqueSuffix": {
+    "pikkuFuncId": "picksAUniqueSuffix",
+    "functionType": "user",
+    "funcWrapper": "pikkuScenarioStep",
+    "sessionless": true,
+    "name": "picksAUniqueSuffix",
+    "services": {
+      "optimized": true,
+      "services": []
+    },
+    "inputSchemaName": "PicksAUniqueSuffixInput",
+    "outputSchemaName": "PicksAUniqueSuffixOutput",
+    "inputs": [
+      "PicksAUniqueSuffixInput"
+    ],
+    "outputs": [
+      "PicksAUniqueSuffixOutput"
+    ],
+    "scenarioStep": true,
+    "scenarioStepSurfaces": [
+      "default"
+    ],
+    "scenarioStepRequiresVirtualUser": true,
+    "scenarioStepTemplate": "picks a unique suffix",
+    "implementationHash": "85e36fad816b063f",
+    "description": "picks a suffix that differs on every run",
+    "isDirectFunction": false,
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.scenario-steps.ts",
+    "exportedName": "picksAUniqueSuffix",
+    "bodyStart": 158,
+    "bodyEnd": 158,
+    "contractHash": "e8cf98ecfcce1156",
+    "inputHash": "c357cb16",
+    "outputHash": "c7505af9",
     "singletonServicesOnly": true
   },
   "shopperBuysAnItem": {
@@ -219,9 +295,7 @@
     "name": "shopperBuysAnItem",
     "services": {
       "optimized": true,
-      "services": [
-        "logger"
-      ]
+      "services": []
     },
     "wires": {
       "optimized": true,
@@ -237,17 +311,17 @@
       "ShopperBuysAnItemOutput"
     ],
     "scenario": true,
-    "implementationHash": "88095e193b9e042d",
+    "implementationHash": "4e2005cf605263f3",
     "title": "Shopper buys an item",
     "tags": [
       "checkout"
     ],
     "description": "Browse the catalogue, fill a basket and pay for an order.",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/src/wirings/shop.scenario.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.scenario.ts",
     "exportedName": "shopperBuysAnItem",
     "bodyStart": 15,
-    "bodyEnd": 73,
+    "bodyEnd": 72,
     "contractHash": "ec991de7ecbf3ec5",
     "inputHash": "c22138d6",
     "outputHash": "7f04e386",
@@ -261,9 +335,7 @@
     "name": "shopperAsksTheAssistant",
     "services": {
       "optimized": true,
-      "services": [
-        "logger"
-      ]
+      "services": []
     },
     "wires": {
       "optimized": true,
@@ -279,17 +351,17 @@
       "ShopperAsksTheAssistantOutput"
     ],
     "scenario": true,
-    "implementationHash": "8214d4e66f96119d",
+    "implementationHash": "c8304a7bca8d3e0d",
     "title": "Shopper gets help from the assistant",
     "tags": [
       "agents"
     ],
     "description": "The shop assistant finds a product and adds it to the basket.",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/src/wirings/shop.scenario.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.scenario.ts",
     "exportedName": "shopperAsksTheAssistant",
-    "bodyStart": 89,
-    "bodyEnd": 114,
+    "bodyStart": 88,
+    "bodyEnd": 111,
     "contractHash": "5bae8309c7cafd6e",
     "inputHash": "db130ce1",
     "outputHash": "2d895abd",
@@ -328,7 +400,7 @@
     ],
     "description": "The session cookie carries into the browser and the route guard admits it",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/auth.scenario.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/auth.scenario.ts",
     "exportedName": "signedInActorReachesTheAppScenario",
     "bodyStart": 32,
     "bodyEnd": 73,
@@ -370,7 +442,7 @@
     "implementationHash": "41dce6a13071f9c2",
     "description": "opens an app page as the signed-in virtual user",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "opensPage",
     "bodyStart": 56,
     "bodyEnd": 65,
@@ -412,7 +484,7 @@
     "implementationHash": "0502fc8fedaa333c",
     "description": "waits for text to appear on the current page",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "seesText",
     "bodyStart": 85,
     "bodyEnd": 86,
@@ -454,7 +526,7 @@
     "implementationHash": "acaeb63e6e6d470d",
     "description": "asserts the browser came to rest on an app path",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "restsOnPath",
     "bodyStart": 124,
     "bodyEnd": 132,
@@ -496,7 +568,7 @@
     "implementationHash": "e397ceb29cfda4e7",
     "description": "visits every static route and fails on any runtime error",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "sweepsAllPages",
     "bodyStart": 168,
     "bodyEnd": 171,
@@ -538,7 +610,7 @@
     "implementationHash": "47c08d2c61d87694",
     "description": "screenshots an app page as the signed-in virtual user",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "capturesPage",
     "bodyStart": 225,
     "bodyEnd": 279,
@@ -580,7 +652,7 @@
     "implementationHash": "2690ed6814d411e3",
     "description": "clicks a link or button by its visible label",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "clicks",
     "bodyStart": 309,
     "bodyEnd": 328,
@@ -622,7 +694,7 @@
     "implementationHash": "30bbde6a9c6f3ae1",
     "description": "asserts text is absent from the current page",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "doesNotSeeText",
     "bodyStart": 355,
     "bodyEnd": 365,
@@ -664,7 +736,7 @@
     "implementationHash": "6d62ea3daf5c062e",
     "description": "clicks a control inside the row or card containing some text",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "clicksNear",
     "bodyStart": 401,
     "bodyEnd": 411,
@@ -706,7 +778,7 @@
     "implementationHash": "68e0a43f42c2b32d",
     "description": "types text into a field found by its label",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "typesInto",
     "bodyStart": 439,
     "bodyEnd": 446,
@@ -748,7 +820,7 @@
     "implementationHash": "7f8ec8dab0a8b88c",
     "description": "posts to an app route from the signed-in browser",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "postsTo",
     "bodyStart": 503,
     "bodyEnd": 526,
@@ -790,7 +862,7 @@
     "implementationHash": "f5d24596ff84b298",
     "description": "opens an app channel and sends its subscribe action",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "subscribesToChannel",
     "bodyStart": 567,
     "bodyEnd": 607,
@@ -832,7 +904,7 @@
     "implementationHash": "af973d1db1c0066d",
     "description": "calls an MCP tool with a real MCP client, as the signed-in virtual user",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/browser.steps.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/browser.steps.ts",
     "exportedName": "callsMcpTool",
     "bodyStart": 647,
     "bodyEnd": 693,
@@ -849,9 +921,7 @@
     "name": "everyFunctionRuns",
     "services": {
       "optimized": true,
-      "services": [
-        "logger"
-      ]
+      "services": []
     },
     "wires": {
       "optimized": true,
@@ -867,7 +937,7 @@
       "EveryFunctionRunsOutput"
     ],
     "scenario": true,
-    "implementationHash": "8a5efcf420a0c780",
+    "implementationHash": "f565e7cb25512039",
     "title": "Every callable function runs",
     "tags": [
       "scenario",
@@ -875,10 +945,10 @@
     ],
     "description": "Invokes each callable function once, so an uncallable one fails loudly",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/coverage.scenario.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/coverage.scenario.ts",
     "exportedName": "everyFunctionRuns",
     "bodyStart": 21,
-    "bodyEnd": 141,
+    "bodyEnd": 145,
     "contractHash": "09ff5e63357ff1e4",
     "inputHash": "588222a5",
     "outputHash": "c7a53e2a",
@@ -916,7 +986,7 @@
     ],
     "description": "The journey the home page promises, performed by clicking rather than over RPC",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/journey.scenario.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/journey.scenario.ts",
     "exportedName": "shopperBuysAnItemInTheBrowser",
     "bodyStart": 24,
     "bodyEnd": 103,
@@ -958,7 +1028,7 @@
     ],
     "description": "The baseline reliability gate — no page errors for a signed-in user",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/pages.scenario.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/pages.scenario.ts",
     "exportedName": "everyPageLoadsScenario",
     "bodyStart": 21,
     "bodyEnd": 39,
@@ -975,9 +1045,7 @@
     "name": "capturesEveryPageScenario",
     "services": {
       "optimized": true,
-      "services": [
-        "logger"
-      ]
+      "services": []
     },
     "wires": {
       "optimized": true,
@@ -993,7 +1061,7 @@
       "CapturesEveryPageScenarioOutput"
     ],
     "scenario": true,
-    "implementationHash": "d4c98e0535e216ef",
+    "implementationHash": "ccb378fa07c1cdad",
     "title": "Capture every page for review",
     "tags": [
       "scenario",
@@ -1001,10 +1069,10 @@
     ],
     "description": "Screenshots the app as a signed-in user, at desktop and phone widths",
     "isDirectFunction": false,
-    "sourceFile": "packages/functions/test/scenarios/screenshots.scenario.ts",
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/test/scenarios/screenshots.scenario.ts",
     "exportedName": "capturesEveryPageScenario",
     "bodyStart": 52,
-    "bodyEnd": 81,
+    "bodyEnd": 80,
     "contractHash": "39556a8f17d52fd0",
     "inputHash": "1b1e7272",
     "outputHash": "87089750",

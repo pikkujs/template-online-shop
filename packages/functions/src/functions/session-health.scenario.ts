@@ -12,31 +12,25 @@ import { pikkuScenario } from '#pikku/scenarios'
  * session cookie, authed RPC, and session mapping in one pass — a ready-made
  * health check for staging or production.
  *
- * It is deliberately virtual user-AGNOSTIC: it uses the starter's `visitor` if present,
- * else the first virtual user the app defines. So when you replace the seeded `visitor`
- * with your own role virtual users (admin/operator/…), this keeps working untouched —
- * never edit it just to name a different virtualUser.
+ * It names the starter's `visitor`. A scenario compiles to a graph, and the graph
+ * names its virtual user, so it cannot pick "the first one the app defines" at run
+ * time. When you replace the seeded `visitor` with your own role virtual users,
+ * point this at one of them.
  */
 export const sessionHealthScenario = pikkuScenario<void, { email: string; userId: string }>({
   title: 'Session health (scenario)',
   tags: ['scenario'],
-  func: async ({ logger }, _input, { scenario, virtualUsers }) => {
-    // Virtual user-AGNOSTIC on purpose: use whatever virtual user the app defines (the starter's
-    // `visitor`, or your first role virtual user once you replace it). Never reference a
-    // specific virtual user by name here — that is what forces an edit when the virtual user set
-    // changes, and the fix is a robust scenario, not a renamed one.
-    const [virtualUser] = Object.values(virtualUsers ?? {})
-    if (!virtualUser) {
+  func: async (_services, _input, { scenario, virtualUsers }) => {
+    if (!virtualUsers?.visitor) {
       throw new Error(
-        'sessionHealthScenario needs at least one run virtual user — run via `pikku scenario run <environment>`',
+        'sessionHealthScenario needs the `visitor` virtual user — run via `pikku scenario run <environment>`',
       )
     }
-    logger.debug('session-health scenario starting')
     const session = await scenario.do(
       'a virtual user signs in and reads their session',
       'getSession',
       {},
-      { virtualUser },
+      { virtualUser: virtualUsers.visitor },
     )
     return { email: session.email, userId: session.userId }
   },

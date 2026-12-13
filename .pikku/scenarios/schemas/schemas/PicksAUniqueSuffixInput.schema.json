@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"digits":{"type":"number"}},"required":["digits"],"additionalProperties":false,"definitions":{}}

@@ -3,80 +3,264 @@
   "pikkuFuncId": "shopperBuysAnItem",
   "source": "scenario",
   "scenario": true,
+  "virtualUsers": [
+    "shopper"
+  ],
+  "wireMethods": [
+    "do",
+    "expectEventually"
+  ],
   "nodes": {
     "step_0": {
       "nodeId": "step_0",
       "flow": "branch",
-      "branches": [],
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "!virtualUsers?.shopper"
+          },
+          "conditionExpr": [
+            "!",
+            [
+              "get?",
+              [
+                "wire",
+                "virtualUsers"
+              ],
+              "shopper"
+            ]
+          ],
+          "entry": "step_0_branch0_0"
+        }
+      ],
       "next": "Shopper opens their basket"
+    },
+    "step_0_branch0_0": {
+      "nodeId": "step_0_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "shopperBuysAnItem needs the `shopper` virtual user — run via `pikku scenario run`"
     },
     "Shopper opens their basket": {
       "nodeId": "Shopper opens their basket",
-      "rpcName": "getBasket",
-      "next": "Shopper browses the catalogue",
+      "flow": "wireCall",
+      "method": "do",
+      "args": [
+        "Shopper opens their basket",
+        "getBasket",
+        [
+          "obj"
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "shopper"
+        ]
+      ],
       "outputVar": "basket",
-      "stepHash": "9fe83838e05d"
+      "next": "Shopper browses the catalogue"
     },
     "Shopper browses the catalogue": {
       "nodeId": "Shopper browses the catalogue",
-      "rpcName": "listItems",
-      "next": "step_3",
-      "input": {
-        "search": "mug"
-      },
+      "flow": "wireCall",
+      "method": "do",
+      "args": [
+        "Shopper browses the catalogue",
+        "listItems",
+        [
+          "obj",
+          [
+            "search",
+            "mug"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "shopper"
+        ]
+      ],
       "outputVar": "catalogue",
-      "stepHash": "524de6019dd4"
+      "next": "step_3"
     },
     "step_3": {
       "nodeId": "step_3",
       "flow": "branch",
-      "branches": [],
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "catalogue.items.length === 0"
+          },
+          "conditionExpr": [
+            "===",
+            [
+              "step",
+              "catalogue",
+              "items",
+              "length"
+            ],
+            0
+          ],
+          "entry": "step_3_branch0_0"
+        }
+      ],
       "next": "Shopper adds a mug to the basket"
+    },
+    "step_3_branch0_0": {
+      "nodeId": "step_3_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "Catalogue has no mugs to buy"
     },
     "Shopper adds a mug to the basket": {
       "nodeId": "Shopper adds a mug to the basket",
-      "rpcName": "addToBasket",
-      "next": "Shopper checks out",
-      "input": {
-        "basketId": {
-          "$ref": "basket",
-          "path": "basketId"
-        },
-        "quantity": 1
-      },
-      "stepHash": "cb1e9dc721d9"
+      "flow": "wireCall",
+      "method": "do",
+      "args": [
+        "Shopper adds a mug to the basket",
+        "addToBasket",
+        [
+          "obj",
+          [
+            "basketId",
+            [
+              "step",
+              "basket",
+              "basketId"
+            ]
+          ],
+          [
+            "itemId",
+            [
+              "step",
+              "catalogue",
+              "items",
+              0,
+              "itemId"
+            ]
+          ],
+          [
+            "quantity",
+            1
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "shopper"
+        ]
+      ],
+      "next": "Shopper checks out"
     },
     "Shopper checks out": {
       "nodeId": "Shopper checks out",
-      "rpcName": "createOrder",
-      "next": "Order is paid",
-      "input": {
-        "basketId": {
-          "$ref": "basket",
-          "path": "basketId"
-        },
-        "shippingAddress": {
-          "line1": "1 High Street",
-          "city": "London",
-          "postcode": "N1 1AA",
-          "country": "GB"
-        }
-      },
+      "flow": "wireCall",
+      "method": "do",
+      "args": [
+        "Shopper checks out",
+        "createOrder",
+        [
+          "obj",
+          [
+            "basketId",
+            [
+              "step",
+              "basket",
+              "basketId"
+            ]
+          ],
+          [
+            "shippingAddress",
+            [
+              "obj",
+              [
+                "line1",
+                "1 High Street"
+              ],
+              [
+                "city",
+                "London"
+              ],
+              [
+                "postcode",
+                "N1 1AA"
+              ],
+              [
+                "country",
+                "GB"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "shopper"
+        ]
+      ],
       "outputVar": "order",
-      "stepHash": "0b108c73b8f9"
+      "next": "Order is paid"
     },
     "Order is paid": {
       "nodeId": "Order is paid",
-      "rpcName": "getOrder",
-      "next": "step_7",
-      "expectEventually": true,
-      "input": {
-        "orderId": {
-          "$ref": "order",
-          "path": "orderId"
-        }
-      },
-      "stepHash": "5ca020f59c16"
+      "flow": "wireCall",
+      "method": "expectEventually",
+      "args": [
+        "Order is paid",
+        "getOrder",
+        [
+          "obj",
+          [
+            "orderId",
+            [
+              "step",
+              "order",
+              "orderId"
+            ]
+          ]
+        ],
+        [
+          "lambda",
+          [
+            "o"
+          ],
+          [
+            "===",
+            [
+              "item",
+              "o",
+              "status"
+            ],
+            "paid"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "shopper"
+        ],
+        [
+          "within",
+          "30s"
+        ],
+        [
+          "interval",
+          500
+        ]
+      ],
+      "next": "step_7"
     },
     "step_7": {
       "nodeId": "step_7",
@@ -92,11 +276,30 @@
           "name": "order",
           "path": "totalCents"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "step",
+            "order",
+            "orderId"
+          ]
+        ],
+        [
+          "totalCents",
+          [
+            "step",
+            "order",
+            "totalCents"
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "step_0"
   ],
-  "graphHash": "de1434d02df4"
+  "graphHash": "d8058654cc45"
 }

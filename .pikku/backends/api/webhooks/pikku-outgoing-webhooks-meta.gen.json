@@ -8,6 +8,6 @@
       "paidAt": "z.string()"
     },
     "exportedName": "orderPaid",
-    "sourceFile": "packages/functions/src/wirings/shop.webhooks.ts"
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.webhooks.ts"
   }
 }

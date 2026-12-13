@@ -13,52 +13,176 @@
   "virtualUsers": [
     "visitor"
   ],
+  "wireMethods": [
+    "do",
+    "then",
+    "when"
+  ],
   "nodes": {
     "step_0": {
       "nodeId": "step_0",
       "flow": "branch",
-      "branches": [],
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "!virtualUsers?.visitor"
+          },
+          "conditionExpr": [
+            "!",
+            [
+              "get?",
+              [
+                "wire",
+                "virtualUsers"
+              ],
+              "visitor"
+            ]
+          ],
+          "entry": "step_0_branch0_0"
+        }
+      ],
       "next": "opens the app"
+    },
+    "step_0_branch0_0": {
+      "nodeId": "step_0_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "signedInActorReachesTheAppScenario needs the visitor virtual user — run via `pikku scenario run <environment>`"
     },
     "opens the app": {
       "nodeId": "opens the app",
-      "rpcName": "opensPage",
+      "flow": "wireCall",
+      "method": "when",
       "stepName": "opens the app",
-      "scenarioStepPhase": "when",
-      "next": "step_2",
-      "virtualUser": "visitor",
-      "input": {
-        "path": "/app"
-      },
+      "args": [
+        "opens the app",
+        "opensPage",
+        [
+          "obj",
+          [
+            "path",
+            "/app"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
       "outputVar": "landed",
-      "stepHash": "bf1c24899051"
+      "next": "step_2"
     },
     "step_2": {
       "nodeId": "step_2",
       "flow": "branch",
-      "branches": [],
+      "branches": [
+        {
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "simple",
+                "expression": "landed.status != null"
+              },
+              {
+                "type": "simple",
+                "expression": "landed.status >= 400"
+              }
+            ]
+          },
+          "conditionExpr": [
+            "&&",
+            [
+              "!=",
+              [
+                "step",
+                "landed",
+                "status"
+              ],
+              null
+            ],
+            [
+              ">=",
+              [
+                "step",
+                "landed",
+                "status"
+              ],
+              400
+            ]
+          ],
+          "entry": "step_2_branch0_0"
+        }
+      ],
       "next": "stays in the app"
+    },
+    "step_2_branch0_0": {
+      "nodeId": "step_2_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": [
+        "tpl",
+        "",
+        "/app",
+        " answered HTTP ",
+        [
+          "step",
+          "landed",
+          "status"
+        ],
+        ""
+      ]
     },
     "stays in the app": {
       "nodeId": "stays in the app",
-      "rpcName": "restsOnPath",
+      "flow": "wireCall",
+      "method": "then",
       "stepName": "stays in the app",
-      "scenarioStepPhase": "then",
-      "next": "reads their own session",
-      "virtualUser": "visitor",
-      "input": {
-        "path": "/app"
-      },
-      "stepHash": "4c824ba1502e"
+      "args": [
+        "stays in the app",
+        "restsOnPath",
+        [
+          "obj",
+          [
+            "path",
+            "/app"
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
+      "next": "reads their own session"
     },
     "reads their own session": {
       "nodeId": "reads their own session",
-      "rpcName": "getSession",
+      "flow": "wireCall",
+      "method": "do",
       "stepName": "reads their own session",
-      "next": "step_5",
-      "virtualUser": "visitor",
+      "args": [
+        "reads their own session",
+        "getSession",
+        [
+          "obj"
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
       "outputVar": "session",
-      "stepHash": "8d8bdc44d242"
+      "next": "step_5"
     },
     "step_5": {
       "nodeId": "step_5",
@@ -74,11 +198,30 @@
           "name": "session",
           "path": "email"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "pathname",
+          [
+            "step",
+            "landed",
+            "pathname"
+          ]
+        ],
+        [
+          "email",
+          [
+            "step",
+            "session",
+            "email"
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "step_0"
   ],
-  "graphHash": "f6d1a19464c0"
+  "graphHash": "1794a69ed13d"
 }

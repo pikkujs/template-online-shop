@@ -1,0 +1,27 @@
+{
+  "package": "packages/emails",
+  "templates": {
+    "confirm-email": {
+      "variables": [
+        "confirmUrl",
+        "email"
+      ],
+      "locales": {
+        "en": {
+          "subject": "Confirm your email for Pikku Shop"
+        }
+      }
+    },
+    "reset-password": {
+      "variables": [
+        "email",
+        "resetUrl"
+      ],
+      "locales": {
+        "en": {
+          "subject": "Reset your Pikku Shop password"
+        }
+      }
+    }
+  }
+}

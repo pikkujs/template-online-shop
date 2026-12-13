@@ -3,6 +3,9 @@
   "pikkuFuncId": "capturesEveryPageScenario",
   "source": "scenario",
   "scenario": true,
+  "wireMethods": [
+    "then"
+  ],
   "context": {
     "files": {
       "type": "array",
@@ -17,8 +20,33 @@
     "step_0": {
       "nodeId": "step_0",
       "flow": "branch",
-      "branches": [],
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "!virtualUsers?.visitor"
+          },
+          "conditionExpr": [
+            "!",
+            [
+              "get?",
+              [
+                "wire",
+                "virtualUsers"
+              ],
+              "visitor"
+            ]
+          ],
+          "entry": "step_0_branch0_0"
+        }
+      ],
       "next": "step_1"
+    },
+    "step_0_branch0_0": {
+      "nodeId": "step_0_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "needs the `visitor` virtual user — run via `pikku scenario run <environment>`"
     },
     "step_1": {
       "nodeId": "step_1",
@@ -27,38 +55,751 @@
       "itemVar": "capture",
       "mode": "sequential",
       "childEntry": "captures ${capture.name}",
+      "sourceExpr": [
+        "arr",
+        [
+          "obj",
+          [
+            "path",
+            "/app"
+          ],
+          [
+            "name",
+            "home"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app"
+          ],
+          [
+            "name",
+            "home-dark"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "dark"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app"
+          ],
+          [
+            "name",
+            "home-switch"
+          ],
+          [
+            "width",
+            992
+          ],
+          [
+            "height",
+            900
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app"
+          ],
+          [
+            "name",
+            "home-tablet"
+          ],
+          [
+            "width",
+            768
+          ],
+          [
+            "height",
+            1024
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app"
+          ],
+          [
+            "name",
+            "home-mobile"
+          ],
+          [
+            "width",
+            375
+          ],
+          [
+            "height",
+            812
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/catalogue"
+          ],
+          [
+            "name",
+            "catalogue"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/catalogue"
+          ],
+          [
+            "name",
+            "catalogue-dark"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "dark"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/catalogue"
+          ],
+          [
+            "name",
+            "catalogue-switch"
+          ],
+          [
+            "width",
+            992
+          ],
+          [
+            "height",
+            900
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/catalogue"
+          ],
+          [
+            "name",
+            "catalogue-tablet"
+          ],
+          [
+            "width",
+            768
+          ],
+          [
+            "height",
+            1024
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/catalogue"
+          ],
+          [
+            "name",
+            "catalogue-mobile"
+          ],
+          [
+            "width",
+            375
+          ],
+          [
+            "height",
+            812
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/account"
+          ],
+          [
+            "name",
+            "account"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/account"
+          ],
+          [
+            "name",
+            "account-dark"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "dark"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/account"
+          ],
+          [
+            "name",
+            "account-switch"
+          ],
+          [
+            "width",
+            992
+          ],
+          [
+            "height",
+            900
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/account"
+          ],
+          [
+            "name",
+            "account-tablet"
+          ],
+          [
+            "width",
+            768
+          ],
+          [
+            "height",
+            1024
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/account"
+          ],
+          [
+            "name",
+            "account-mobile"
+          ],
+          [
+            "width",
+            375
+          ],
+          [
+            "height",
+            812
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/basket"
+          ],
+          [
+            "name",
+            "basket"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/basket"
+          ],
+          [
+            "name",
+            "basket-dark"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "dark"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/basket"
+          ],
+          [
+            "name",
+            "basket-switch"
+          ],
+          [
+            "width",
+            992
+          ],
+          [
+            "height",
+            900
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/basket"
+          ],
+          [
+            "name",
+            "basket-tablet"
+          ],
+          [
+            "width",
+            768
+          ],
+          [
+            "height",
+            1024
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/basket"
+          ],
+          [
+            "name",
+            "basket-mobile"
+          ],
+          [
+            "width",
+            375
+          ],
+          [
+            "height",
+            812
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/orders"
+          ],
+          [
+            "name",
+            "orders"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/orders"
+          ],
+          [
+            "name",
+            "orders-dark"
+          ],
+          [
+            "width",
+            1280
+          ],
+          [
+            "height",
+            720
+          ],
+          [
+            "scheme",
+            "dark"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/orders"
+          ],
+          [
+            "name",
+            "orders-switch"
+          ],
+          [
+            "width",
+            992
+          ],
+          [
+            "height",
+            900
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/orders"
+          ],
+          [
+            "name",
+            "orders-tablet"
+          ],
+          [
+            "width",
+            768
+          ],
+          [
+            "height",
+            1024
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ],
+        [
+          "obj",
+          [
+            "path",
+            "/app/orders"
+          ],
+          [
+            "name",
+            "orders-mobile"
+          ],
+          [
+            "width",
+            375
+          ],
+          [
+            "height",
+            812
+          ],
+          [
+            "scheme",
+            "light"
+          ]
+        ]
+      ],
       "next": "step_2"
     },
     "captures ${capture.name}": {
       "nodeId": "captures ${capture.name}",
-      "rpcName": "capturesPage",
-      "scenarioStepPhase": "then",
-      "virtualUser": "visitor",
-      "input": {
-        "path": {
-          "$ref": "$item",
-          "path": "path"
-        },
-        "name": {
-          "$ref": "$item",
-          "path": "name"
-        },
-        "outDir": "screenshots",
-        "width": {
-          "$ref": "$item",
-          "path": "width"
-        },
-        "height": {
-          "$ref": "$item",
-          "path": "height"
-        },
-        "scheme": {
-          "$ref": "$item",
-          "path": "scheme"
-        }
-      },
+      "flow": "wireCall",
+      "method": "then",
+      "args": [
+        [
+          "tpl",
+          "captures ",
+          [
+            "item",
+            "capture",
+            "name"
+          ],
+          ""
+        ],
+        "capturesPage",
+        [
+          "obj",
+          [
+            "path",
+            [
+              "item",
+              "capture",
+              "path"
+            ]
+          ],
+          [
+            "name",
+            [
+              "item",
+              "capture",
+              "name"
+            ]
+          ],
+          [
+            "outDir",
+            "screenshots"
+          ],
+          [
+            "width",
+            [
+              "item",
+              "capture",
+              "width"
+            ]
+          ],
+          [
+            "height",
+            [
+              "item",
+              "capture",
+              "height"
+            ]
+          ],
+          [
+            "scheme",
+            [
+              "item",
+              "capture",
+              "scheme"
+            ]
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
       "outputVar": "shot",
-      "stepHash": "deb87aa11231"
+      "next": "step_1_item_1"
+    },
+    "step_1_item_1": {
+      "nodeId": "step_1_item_1",
+      "flow": "set",
+      "variable": "files",
+      "expr": [
+        "arr",
+        [
+          "...",
+          [
+            "state",
+            "files"
+          ]
+        ],
+        [
+          "step",
+          "shot",
+          "file"
+        ]
+      ],
+      "next": "step_1_item_2"
+    },
+    "step_1_item_2": {
+      "nodeId": "step_1_item_2",
+      "flow": "set",
+      "variable": "problems",
+      "expression": "[...shot.consoleErrors, ...shot.pageErrors, ...shot.failedRequests, ...shot.apiErrors]",
+      "expr": [
+        "arr",
+        [
+          "...",
+          [
+            "step",
+            "shot",
+            "consoleErrors"
+          ]
+        ],
+        [
+          "...",
+          [
+            "step",
+            "shot",
+            "pageErrors"
+          ]
+        ],
+        [
+          "...",
+          [
+            "step",
+            "shot",
+            "failedRequests"
+          ]
+        ],
+        [
+          "...",
+          [
+            "step",
+            "shot",
+            "apiErrors"
+          ]
+        ]
+      ],
+      "next": "step_1_item_3"
+    },
+    "step_1_item_3": {
+      "nodeId": "step_1_item_3",
+      "flow": "branch",
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "problems.length > 0"
+          },
+          "conditionExpr": [
+            ">",
+            [
+              "state",
+              "problems",
+              "length"
+            ],
+            0
+          ],
+          "entry": "step_1_item_3_branch0_0"
+        }
+      ]
+    },
+    "step_1_item_3_branch0_0": {
+      "nodeId": "step_1_item_3_branch0_0",
+      "flow": "set",
+      "variable": "clean",
+      "value": false,
+      "expr": false
     },
     "step_2": {
       "nodeId": "step_2",
@@ -72,11 +813,28 @@
           "from": "stateVar",
           "name": "clean"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "files",
+          [
+            "state",
+            "files"
+          ]
+        ],
+        [
+          "clean",
+          [
+            "state",
+            "clean"
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "step_0"
   ],
-  "graphHash": "6fd54bac38ef"
+  "graphHash": "2f7c1889006d"
 }

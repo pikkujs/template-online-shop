@@ -7,6 +7,7 @@
       "nodeId": "Check order",
       "rpcName": "checkOrderRefundable",
       "stepName": "Check order",
+      "stepNameExpr": "Check order",
       "next": "step_1",
       "input": {
         "orderId": {
@@ -14,6 +15,16 @@
           "path": "orderId"
         }
       },
+      "inputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "data",
+            "orderId"
+          ]
+        ]
+      ],
       "outputVar": "check",
       "stepHash": "5167d79ffa2a"
     },
@@ -26,6 +37,14 @@
             "type": "simple",
             "expression": "!check.eligible"
           },
+          "conditionExpr": [
+            "!",
+            [
+              "step",
+              "check",
+              "eligible"
+            ]
+          ],
           "entry": "step_1_branch0_0"
         }
       ],
@@ -47,19 +66,39 @@
           "from": "literal",
           "value": "Order is not eligible for a refund."
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "data",
+            "orderId"
+          ]
+        ],
+        [
+          "refunded",
+          false
+        ],
+        [
+          "message",
+          "Order is not eligible for a refund."
+        ]
+      ]
     },
     "Cooling-off delay": {
       "nodeId": "Cooling-off delay",
       "flow": "sleep",
       "stepName": "Cooling-off delay",
       "duration": "5s",
+      "stepNameExpr": "Cooling-off delay",
       "next": "Issue refund"
     },
     "Issue refund": {
       "nodeId": "Issue refund",
       "rpcName": "issueRefund",
       "stepName": "Issue refund",
+      "stepNameExpr": "Issue refund",
       "next": "step_4",
       "input": {
         "orderId": {
@@ -67,6 +106,16 @@
           "path": "orderId"
         }
       },
+      "inputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "data",
+            "orderId"
+          ]
+        ]
+      ],
       "stepHash": "65c4ac1a7bad"
     },
     "step_4": {
@@ -85,13 +134,54 @@
           "from": "expression",
           "expression": "`Refunded ${(check.totalCents / 100).toFixed(2)} — reason: ${data.reason}`"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "orderId",
+          [
+            "data",
+            "orderId"
+          ]
+        ],
+        [
+          "refunded",
+          true
+        ],
+        [
+          "message",
+          [
+            "tpl",
+            "Refunded ",
+            [
+              "call",
+              "toFixed",
+              [
+                "/",
+                [
+                  "step",
+                  "check",
+                  "totalCents"
+                ],
+                100
+              ],
+              2
+            ],
+            " — reason: ",
+            [
+              "data",
+              "reason"
+            ],
+            ""
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "Check order"
   ],
-  "graphHash": "968e2d66a867",
+  "graphHash": "9bfcd728a1d8",
   "deterministic": false,
   "plannedSteps": [
     {

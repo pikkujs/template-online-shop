@@ -6,7 +6,8 @@
       "title": "Shop Item",
       "description": "Retrieve a single shop item by ID",
       "inputSchema": null,
-      "outputSchema": null
+      "outputSchema": null,
+      "wireName": "shop___items__itemId_"
     }
   },
   "toolsMeta": {
@@ -15,35 +16,40 @@
       "name": "listCategoriesTool",
       "description": "List all product categories in the shop",
       "inputSchema": null,
-      "outputSchema": "MCPToolResponse"
+      "outputSchema": "MCPToolResponse",
+      "wireName": "listCategoriesTool"
     },
     "listItemsTool": {
       "pikkuFuncId": "listItemsTool",
       "name": "listItemsTool",
       "description": "List shop items, optionally filtered by category or search query",
       "inputSchema": "ListItemsToolInput",
-      "outputSchema": "MCPToolResponse"
+      "outputSchema": "MCPToolResponse",
+      "wireName": "listItemsTool"
     },
     "getItemTool": {
       "pikkuFuncId": "getItemTool",
       "name": "getItemTool",
       "description": "Get full details for a specific shop item by ID",
       "inputSchema": "GetItemToolInput",
-      "outputSchema": "MCPToolResponse"
+      "outputSchema": "MCPToolResponse",
+      "wireName": "getItemTool"
     },
     "getItemForAI": {
       "pikkuFuncId": "getItemForAI",
       "name": "getItemForAI",
       "description": "Retrieve a shop item by its ID",
       "inputSchema": "GetItemForAIInput",
-      "outputSchema": "MCPToolResponse"
+      "outputSchema": "MCPToolResponse",
+      "wireName": "getItemForAI"
     },
     "update_stock": {
       "pikkuFuncId": "updateStockTool",
       "name": "update_stock",
       "description": "Update stock level for a shop item",
       "inputSchema": "UpdateStockToolInput",
-      "outputSchema": "MCPToolResponse"
+      "outputSchema": "MCPToolResponse",
+      "wireName": "update_stock"
     }
   },
   "promptsMeta": {
@@ -53,7 +59,15 @@
       "description": "Generate a product recommendation prompt for a given category and budget",
       "inputSchema": null,
       "outputSchema": null,
-      "arguments": []
+      "arguments": [],
+      "wireName": "product_recommendation"
     }
+  },
+  "wireNames": {
+    "tool": {},
+    "resource": {
+      "shop___items__itemId_": "shop://items/{itemId}"
+    },
+    "prompt": {}
   }
 }

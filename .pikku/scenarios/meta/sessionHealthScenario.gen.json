@@ -3,19 +3,64 @@
   "pikkuFuncId": "sessionHealthScenario",
   "source": "scenario",
   "scenario": true,
+  "virtualUsers": [
+    "visitor"
+  ],
+  "wireMethods": [
+    "do"
+  ],
   "nodes": {
     "step_0": {
       "nodeId": "step_0",
       "flow": "branch",
-      "branches": [],
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "!virtualUsers?.visitor"
+          },
+          "conditionExpr": [
+            "!",
+            [
+              "get?",
+              [
+                "wire",
+                "virtualUsers"
+              ],
+              "visitor"
+            ]
+          ],
+          "entry": "step_0_branch0_0"
+        }
+      ],
       "next": "a virtual user signs in and reads their session"
+    },
+    "step_0_branch0_0": {
+      "nodeId": "step_0_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "sessionHealthScenario needs the `visitor` virtual user — run via `pikku scenario run <environment>`"
     },
     "a virtual user signs in and reads their session": {
       "nodeId": "a virtual user signs in and reads their session",
-      "rpcName": "getSession",
-      "next": "step_2",
+      "flow": "wireCall",
+      "method": "do",
+      "args": [
+        "a virtual user signs in and reads their session",
+        "getSession",
+        [
+          "obj"
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
       "outputVar": "session",
-      "stepHash": "4e76dbf7e526"
+      "next": "step_2"
     },
     "step_2": {
       "nodeId": "step_2",
@@ -31,11 +76,30 @@
           "name": "session",
           "path": "userId"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "email",
+          [
+            "step",
+            "session",
+            "email"
+          ]
+        ],
+        [
+          "userId",
+          [
+            "step",
+            "session",
+            "userId"
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "step_0"
   ],
-  "graphHash": "f595583c1ddf"
+  "graphHash": "d7ec3f670af0"
 }

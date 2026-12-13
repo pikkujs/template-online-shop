@@ -6,24 +6,65 @@
   "virtualUsers": [
     "visitor"
   ],
+  "wireMethods": [
+    "then"
+  ],
   "nodes": {
     "step_0": {
       "nodeId": "step_0",
       "flow": "branch",
-      "branches": [],
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "!virtualUsers?.visitor"
+          },
+          "conditionExpr": [
+            "!",
+            [
+              "get?",
+              [
+                "wire",
+                "virtualUsers"
+              ],
+              "visitor"
+            ]
+          ],
+          "entry": "step_0_branch0_0"
+        }
+      ],
       "next": "every page loads without errors"
+    },
+    "step_0_branch0_0": {
+      "nodeId": "step_0_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "everyPageLoadsScenario needs the visitor virtual user — run via `pikku scenario run <environment>`"
     },
     "every page loads without errors": {
       "nodeId": "every page loads without errors",
-      "rpcName": "sweepsAllPages",
-      "scenarioStepPhase": "then",
-      "next": "step_2",
-      "virtualUser": "visitor",
-      "input": {
-        "repoRoot": "../.."
-      },
+      "flow": "wireCall",
+      "method": "then",
+      "args": [
+        "every page loads without errors",
+        "sweepsAllPages",
+        [
+          "obj",
+          [
+            "repoRoot",
+            "../.."
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "visitor"
+        ]
+      ],
       "outputVar": "swept",
-      "stepHash": "e5f9c60e8679"
+      "next": "step_2"
     },
     "step_2": {
       "nodeId": "step_2",
@@ -34,11 +75,22 @@
           "name": "swept",
           "path": "routes"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "routes",
+          [
+            "step",
+            "swept",
+            "routes"
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "step_0"
   ],
-  "graphHash": "f55c365b488b"
+  "graphHash": "d7df4f31631e"
 }

@@ -8,40 +8,127 @@
   "tags": [
     "agents"
   ],
+  "virtualUsers": [
+    "shopper"
+  ],
+  "wireMethods": [
+    "do",
+    "then"
+  ],
   "nodes": {
     "step_0": {
       "nodeId": "step_0",
       "flow": "branch",
-      "branches": [],
-      "next": "Shopper chats to the assistant"
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "!virtualUsers?.shopper"
+          },
+          "conditionExpr": [
+            "!",
+            [
+              "get?",
+              [
+                "wire",
+                "virtualUsers"
+              ],
+              "shopper"
+            ]
+          ],
+          "entry": "step_0_branch0_0"
+        }
+      ],
+      "next": "chats to the assistant until the mug is in the basket"
     },
-    "Shopper chats to the assistant": {
-      "nodeId": "Shopper chats to the assistant",
-      "flow": "inline",
-      "next": "step_2"
+    "step_0_branch0_0": {
+      "nodeId": "step_0_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "shopperAsksTheAssistant needs the `shopper` virtual user — run via `pikku scenario run`"
     },
-    "step_2": {
-      "nodeId": "step_2",
-      "flow": "branch",
-      "branches": [],
+    "chats to the assistant until the mug is in the basket": {
+      "nodeId": "chats to the assistant until the mug is in the basket",
+      "flow": "wireCall",
+      "method": "then",
+      "stepName": "chats to the assistant until the mug is in the basket",
+      "args": [
+        "chats to the assistant until the mug is in the basket",
+        "asksTheShopAssistant",
+        [
+          "obj",
+          [
+            "task",
+            "Find a coffee mug in the shop and add one to my basket."
+          ],
+          [
+            "evaluate",
+            "The assistant found a mug and confirmed it is in the basket."
+          ]
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "shopper"
+        ]
+      ],
       "next": "Basket really has the mug"
     },
     "Basket really has the mug": {
       "nodeId": "Basket really has the mug",
-      "rpcName": "getBasket",
+      "flow": "wireCall",
+      "method": "do",
       "stepName": "Basket really has the mug",
-      "next": "step_4",
+      "args": [
+        "Basket really has the mug",
+        "getBasket",
+        [
+          "obj"
+        ]
+      ],
+      "options": [
+        "obj",
+        [
+          "virtualUser",
+          "shopper"
+        ]
+      ],
       "outputVar": "basket",
-      "stepHash": "0926739f8ed3"
+      "next": "step_3"
+    },
+    "step_3": {
+      "nodeId": "step_3",
+      "flow": "branch",
+      "branches": [
+        {
+          "condition": {
+            "type": "simple",
+            "expression": "basket.itemCount === 0"
+          },
+          "conditionExpr": [
+            "===",
+            [
+              "step",
+              "basket",
+              "itemCount"
+            ],
+            0
+          ],
+          "entry": "step_3_branch0_0"
+        }
+      ],
+      "next": "step_4"
+    },
+    "step_3_branch0_0": {
+      "nodeId": "step_3_branch0_0",
+      "flow": "fail",
+      "errorName": "Error",
+      "messageExpr": "Assistant claimed success but the basket is empty"
     },
     "step_4": {
       "nodeId": "step_4",
-      "flow": "branch",
-      "branches": [],
-      "next": "step_5"
-    },
-    "step_5": {
-      "nodeId": "step_5",
       "flow": "return",
       "outputs": {
         "itemCount": {
@@ -49,11 +136,22 @@
           "name": "basket",
           "path": "itemCount"
         }
-      }
+      },
+      "outputExpr": [
+        "obj",
+        [
+          "itemCount",
+          [
+            "step",
+            "basket",
+            "itemCount"
+          ]
+        ]
+      ]
     }
   },
   "entryNodeIds": [
     "step_0"
   ],
-  "graphHash": "5031299ceb1d"
+  "graphHash": "2edfc43fdd65"
 }

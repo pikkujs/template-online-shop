@@ -796,8 +796,7 @@
     "implementationHash": "5f9d5175c29975ac",
     "contractHash": "cab01e9d68697d92",
     "inputHash": "0c5c3673",
-    "outputHash": "482f301b",
-    "singletonServicesOnly": true
+    "outputHash": "482f301b"
   },
   "sweepLowStock": {
     "pikkuFuncId": "sweepLowStock",
@@ -1985,9 +1984,9 @@
     "outputs": [
       "MCPResourceResponse"
     ],
-    "contractHash": "d7c96c291c14d1df",
+    "contractHash": "542c4152f0700622",
     "inputHash": "d87781af",
-    "outputHash": "c9008c4a"
+    "outputHash": "40218568"
   },
   "mcp:prompt:product_recommendation": {
     "pikkuFuncId": "mcp:prompt:product_recommendation",
@@ -1999,8 +1998,8 @@
     "outputs": [
       "MCPPromptResponse"
     ],
-    "contractHash": "f7f832b5faeca97b",
+    "contractHash": "07eb64acb17f753b",
     "inputHash": "d5f9aa98",
-    "outputHash": "c4c5caa0"
+    "outputHash": "15b67949"
   }
 }

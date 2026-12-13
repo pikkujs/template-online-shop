@@ -5,7 +5,7 @@
         "optimized": true,
         "services": []
       },
-      "sourceFile": "packages/functions/src/functions/media/damage-photo.permission.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/functions/media/damage-photo.permission.ts",
       "position": 317,
       "exportedName": "fileKeyIsUnderOrder"
     },
@@ -16,7 +16,7 @@
           "content"
         ]
       },
-      "sourceFile": "packages/functions/src/functions/media/damage-photo.permission.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/functions/media/damage-photo.permission.ts",
       "position": 497,
       "exportedName": "fileKeyIsStored"
     },
@@ -33,7 +33,7 @@
           "session"
         ]
       },
-      "sourceFile": "packages/functions/src/scaffold/agent/agent.gen.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/scaffold/agent/agent.gen.ts",
       "position": 813,
       "exportedName": "isThreadOwner"
     },
@@ -42,7 +42,7 @@
         "optimized": true,
         "services": []
       },
-      "sourceFile": "packages/functions/src/wirings/shop.security.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.security.ts",
       "position": 181,
       "exportedName": "isAuthenticated",
       "requiresData": false
@@ -60,7 +60,7 @@
           "session"
         ]
       },
-      "sourceFile": "packages/functions/src/wirings/shop.security.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.security.ts",
       "position": 373,
       "exportedName": "isOrderOwner"
     },
@@ -75,7 +75,7 @@
           "session"
         ]
       },
-      "sourceFile": "packages/functions/src/wirings/shop.security.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.security.ts",
       "position": 795,
       "exportedName": "hasProfileRole",
       "factory": true
@@ -85,7 +85,7 @@
         "optimized": true,
         "services": []
       },
-      "sourceFile": "packages/functions/src/wirings/shop.security.ts",
+      "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/wirings/shop.security.ts",
       "position": 1064,
       "exportedName": null,
       "requiresData": false,

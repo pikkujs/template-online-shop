@@ -12,7 +12,7 @@
       "SessionHealthScenarioOutput"
     ],
     "scenario": true,
-    "implementationHash": "ecbe4c89af3fa850",
+    "implementationHash": "a2311836b19c43a1",
     "contractHash": "b28a58eb62a2c6fd",
     "inputHash": "bd605e05",
     "outputHash": "a130cbe6",
@@ -119,6 +119,58 @@
     "outputHash": "4b8516da",
     "singletonServicesOnly": true
   },
+  "asksTheShopAssistant": {
+    "pikkuFuncId": "asksTheShopAssistant",
+    "functionType": "user",
+    "funcWrapper": "pikkuScenarioStep",
+    "sessionless": true,
+    "name": "asksTheShopAssistant",
+    "inputSchemaName": "AsksTheShopAssistantInput",
+    "outputSchemaName": "AsksTheShopAssistantOutput",
+    "inputs": [
+      "AsksTheShopAssistantInput"
+    ],
+    "outputs": [
+      "AsksTheShopAssistantOutput"
+    ],
+    "scenarioStep": true,
+    "scenarioStepSurfaces": [
+      "default"
+    ],
+    "scenarioStepRequiresVirtualUser": true,
+    "scenarioStepTemplate": "asks the shop assistant: {task}",
+    "implementationHash": "32ef01d8cff725bc",
+    "contractHash": "017a4947fe4403c4",
+    "inputHash": "d92a37b1",
+    "outputHash": "f37ef501",
+    "singletonServicesOnly": true
+  },
+  "picksAUniqueSuffix": {
+    "pikkuFuncId": "picksAUniqueSuffix",
+    "functionType": "user",
+    "funcWrapper": "pikkuScenarioStep",
+    "sessionless": true,
+    "name": "picksAUniqueSuffix",
+    "inputSchemaName": "PicksAUniqueSuffixInput",
+    "outputSchemaName": "PicksAUniqueSuffixOutput",
+    "inputs": [
+      "PicksAUniqueSuffixInput"
+    ],
+    "outputs": [
+      "PicksAUniqueSuffixOutput"
+    ],
+    "scenarioStep": true,
+    "scenarioStepSurfaces": [
+      "default"
+    ],
+    "scenarioStepRequiresVirtualUser": true,
+    "scenarioStepTemplate": "picks a unique suffix",
+    "implementationHash": "85e36fad816b063f",
+    "contractHash": "e8cf98ecfcce1156",
+    "inputHash": "c357cb16",
+    "outputHash": "c7505af9",
+    "singletonServicesOnly": true
+  },
   "shopperBuysAnItem": {
     "pikkuFuncId": "shopperBuysAnItem",
     "functionType": "user",
@@ -132,7 +184,7 @@
       "ShopperBuysAnItemOutput"
     ],
     "scenario": true,
-    "implementationHash": "88095e193b9e042d",
+    "implementationHash": "4e2005cf605263f3",
     "contractHash": "ec991de7ecbf3ec5",
     "inputHash": "c22138d6",
     "outputHash": "7f04e386",
@@ -151,7 +203,7 @@
       "ShopperAsksTheAssistantOutput"
     ],
     "scenario": true,
-    "implementationHash": "8214d4e66f96119d",
+    "implementationHash": "c8304a7bca8d3e0d",
     "contractHash": "5bae8309c7cafd6e",
     "inputHash": "db130ce1",
     "outputHash": "2d895abd",
@@ -501,7 +553,7 @@
       "EveryFunctionRunsOutput"
     ],
     "scenario": true,
-    "implementationHash": "8a5efcf420a0c780",
+    "implementationHash": "f565e7cb25512039",
     "contractHash": "09ff5e63357ff1e4",
     "inputHash": "588222a5",
     "outputHash": "c7a53e2a",
@@ -558,7 +610,7 @@
       "CapturesEveryPageScenarioOutput"
     ],
     "scenario": true,
-    "implementationHash": "d4c98e0535e216ef",
+    "implementationHash": "ccb378fa07c1cdad",
     "contractHash": "39556a8f17d52fd0",
     "inputHash": "1b1e7272",
     "outputHash": "87089750",

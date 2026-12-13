@@ -9,7 +9,7 @@
       "orders:read",
       "payments:charge"
     ],
-    "sourceFile": "packages/functions/src/roles.ts"
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/roles.ts"
   },
   "support": {
     "name": "support",
@@ -22,7 +22,7 @@
       "orders:refund",
       "payments:manage"
     ],
-    "sourceFile": "packages/functions/src/roles.ts"
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/roles.ts"
   },
   "admin": {
     "name": "admin",
@@ -35,6 +35,6 @@
       "reports",
       "virtualUser"
     ],
-    "sourceFile": "packages/functions/src/roles.ts"
+    "sourceFile": "/Users/yasser/git/pikkujs/template-online-shop-0.13/packages/functions/src/roles.ts"
   }
 }
